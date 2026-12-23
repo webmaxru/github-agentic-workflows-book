@@ -5,7 +5,7 @@
 
 <section data-slot="objective" data-title="Objective">
   <p>By the end of this chapter you can close the repository's <strong>quality loop</strong> with four more patterns &mdash; <strong>Review</strong>, <strong>Testing</strong>, <strong>CI-Doctor</strong>, and <strong>Refactoring</strong> &mdash; while keeping humans firmly on the merge decision. This is the second half of the Continuous-X library and the close of Part II.</p>
-  <p>This chapter targets <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7"><strong>gh aw v0.88.7</strong></a> (Public Preview), inspected for this update on 2026-09-15. The Repo Assistant graduates from tending the issue tracker to helping tend the <em>code</em>.</p>
+  <p>With <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8"><strong>gh aw v1.4.8</strong></a>, the Repo Assistant moves from the issue tracker to the <em>code</em>. A skipped review, a clean review and a failed review are three different outcomes. Learn to tell them apart before relying on the bot.</p>
 </section>
 
 <section data-slot="concept-closing-the-quality-loop" data-title="Concept: closing the quality loop">
@@ -13,14 +13,14 @@
   <p>Continuous-X patterns fill exactly those judgement gaps. Where <a class="xref" href="continuous-triage-and-docs.html">Chapter 9</a> kept the <em>inbox</em> honest, these keep the <em>codebase</em> honest &mdash; each one a mini-product owning one link in the quality loop.</p>
 
   <h3 id="human-merge-policy">Our policy: humans keep the merge</h3>
-  <p>For this pattern library, <strong>the agent proposes; a human decides</strong>. The review agent <em>comments</em> rather than approving; the test-improver proposes a <em>draft PR</em>. This is a deliberate human-in-the-loop policy, not a product prohibition: gh-aw also offers opt-in merge capabilities, including an experimental merge safe output (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs-pull-requests.md">v0.88.7 PR outputs</a>). We do not enable those capabilities in these recipes.</p>
+  <p>For this pattern library, <strong>the agent proposes; a human decides</strong>. The review agent <em>comments</em> rather than approving; the test-improver proposes a <em>draft PR</em>. This is a deliberate human-in-the-loop policy, not a product prohibition: gh-aw also offers opt-in merge capabilities, including an experimental merge safe output (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs-pull-requests.md">v1.4.8 PR outputs</a>). We do not enable those capabilities in these recipes.</p>
   <p>The <a class="xref" href="safe-outputs.html">Chapter 6</a> boundary constrains which requested effects can be applied. It does not make an allowed comment accurate or an allowed code change correct. Use <a href="#review-policy">COMMENT-only reviews</a> and <a href="#propose-a-diff">draft PRs</a> alongside repository review rules and human judgment, rather than treating either setting as a complete safety guarantee.</p>
 
   <h3 id="admission-and-enforcement">Choose the work, then constrain the effects</h3>
   <p><strong>Admission</strong> decides which events merit agent work; <strong>enforcement</strong> bounds what the resulting proposal can change. Filtering redundant PR events can reduce repeated reviews, but it is not a concurrency lock or a spending cap. Likewise, asking for &ldquo;tests only&rdquo; describes intent; enforcing changed-file scope requires a separate control. These distinctions connect the clock from <a class="xref" href="triggers.html">Chapter 4</a> to the mediated writes from Chapter 6.</p>
   <aside class="callout callout--leader" aria-label="Real adopters">
     <p class="callout-title">Historical adopters: quality agents at scale</p>
-    <p>The book's <a href="https://github.com/webmaxru/github-agentic-workflows-book/blob/content-v1.1/content/research/ch10-features.md">July 2026 research</a> records a PR-review agent originating in <code>clash-verge-rev</code> cloned across <strong>215+ repositories</strong>, a daily test-improver and e2e-healer in <code>backend.ai-webui</code>, and CI cost analysis in <code>camunda</code>. These are historical adoption examples, not measurements of v0.88.7 review quality, test improvements, or savings.</p>
+    <p>The book's <a href="https://github.com/webmaxru/github-agentic-workflows-book/blob/content-v1.1/content/research/ch10-features.md">July 2026 research</a> records a PR-review agent originating in <code>clash-verge-rev</code> cloned across <strong>215+ repositories</strong>, a daily test-improver and e2e-healer in <code>backend.ai-webui</code>, and CI cost analysis in <code>camunda</code>. These are historical adoption examples, not measurements of v1.4.8 review quality, test improvements, or savings.</p>
   </aside>
 </section>
 
@@ -39,14 +39,17 @@
   </table>
 
   <h3 id="review-policy">Review: comment, rather than approve</h3>
-  <p>The Review pattern reads a PR diff and leaves inline feedback. Keep <code>allowed-events: [COMMENT]</code> explicit under <code>safe-outputs.submit-pull-request-review</code>: the handler rejects <code>APPROVE</code> and <code>REQUEST_CHANGES</code> decisions for this output. Omitting the allowlist permits all three decisions; COMMENT-only is a recommended configuration, not the implicit default (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs-pull-requests.md#submit-pr-review-submit-pull-request-review">v0.88.7 review outputs</a>). This enforces a narrow review contract, not a promise that other required checks can never block a merge.</p>
+  <p>The Review pattern reads a PR diff and leaves inline feedback. Keep <code>allowed-events: [COMMENT]</code> explicit under <code>safe-outputs.submit-pull-request-review</code>: the handler rejects <code>APPROVE</code> and <code>REQUEST_CHANGES</code> decisions for this output. Omitting the allowlist permits all three decisions; COMMENT-only is a recommended configuration, not the implicit default (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs-pull-requests.md#submit-pr-review-submit-pull-request-review">v1.4.8 review outputs</a>). This enforces a narrow review contract, not a promise that other required checks can never block a merge.</p>
 
   <h3 id="stack-admission">Review admission: top of the stack by default</h3>
-  <p>A stack is a chain of PRs in which each successive PR targets the previous one's branch. In v0.88.7, <code>on.pull_request.max-stack</code> defaults to <strong>1</strong>: only the top-most PR is admitted by this filter; lower layers are skipped. The same default applies to <code>pull_request_review</code>. Ordinary, non-stacked PRs are unaffected by this setting. The unchanged review recipe below therefore has different admission behavior for stacks without gaining a new frontmatter line (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md#stacked-pr-filtering-max-stack">tagged trigger reference</a>).</p>
+  <p>A stack is a chain of PRs in which each successive PR targets the previous one's branch. In v1.4.8, <code>on.pull_request.max-stack</code> defaults to <strong>1</strong>: only the top-most PR is admitted by this filter; lower layers are skipped. The same default applies to <code>pull_request_review</code>. Ordinary, non-stacked PRs are unaffected. The review recipe below inherits that <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#stacked-pr-filtering-max-stack">default</a>.</p>
   <p>Leave the default when you want to avoid repeated reviews of related diffs. If every stack layer needs its own review, explicitly set <code>max-stack: -1</code> under <code>on.pull_request</code> to disable stack filtering. That chooses broader review coverage at the possible cost of more agent runs, AI-credit spend, and comment noise; it is not a measured savings comparison. As with the <a href="#admission-and-enforcement">admission principle</a>, keep concurrency and budgets separate. Existing role and fork guards still apply; disabling the stack filter does not bypass them.</p>
 
+  <p><strong>Why did a contributor get no review?</strong> Check the event type, fork and actor before changing the prompt. An ordinary <code>pull_request</code> workflow without <code>forks:</code> admits same-repository PRs only. Allowing a specific fork does not grant secrets, relax role checks or make the contributor's code safe to run. Do not switch to <code>pull_request_target</code> to get a token: it runs in the base context and strict mode rejects <code>all</code> or <code>read</code> roles there (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md">fork and role rules</a>).</p>
+  <p>On an admitted event, the inline comments are buffered for <code>submit-pull-request-review</code>. Check the published review on the expected revision, not just a successful tool call. A short COMMENT with no inline findings is still feedback, not approval.</p>
+
   <h3 id="ci-failure-admission">CI-Doctor: react to the failure</h3>
-  <p>CI-Doctor applies the same admission idea to the <code>workflow_run</code> trigger from <a class="xref" href="triggers.html">Chapter 4</a>. A named CI workflow completes; gh-aw's <strong>conclusion filter</strong> admits agent work only for <code>failure</code>. The compiler turns <code>conclusion</code> into a guarded <code>if:</code> condition &mdash; it is not a native Actions event filter, nor does it mean no Actions jobs can start for other conclusions (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md#conclusion-filtering-conclusion">v0.88.7 conclusion filtering</a>).</p>
+  <p>CI-Doctor applies the same admission idea to the <code>workflow_run</code> trigger from <a class="xref" href="triggers.html">Chapter 4</a>. A named CI workflow completes; gh-aw's <strong>conclusion filter</strong> admits agent work only for <code>failure</code>. The compiler turns <code>conclusion</code> into a guarded <code>if:</code> condition &mdash; it is not a native Actions event filter, nor does it mean no Actions jobs can start for other conclusions (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#conclusion-filtering-conclusion">v1.4.8 conclusion filtering</a>).</p>
   <figure class="code">
     <figcaption>Trigger excerpt from <code>examples/ch10/workflow-run-conclusion.md</code> &mdash; a compile-only fixture for CI-failure admission, not a complete CI-Doctor recipe</figcaption>
     <pre><code class="language-yaml">on:
@@ -56,11 +59,11 @@
     branches: [main]
     conclusion: [failure]</code></pre>
   </figure>
-  <p>The compiler also adds repository-ID and fork checks for <code>workflow_run</code>; the explicit branch filter further narrows admission. These controls do not make CI logs trusted instructions. A complete doctor would still need reviewed log-reading tools and a bounded diagnosis output such as <code>add-comment</code> or <code>create-issue</code>.</p>
+  <p>Strict compilation needs a nonempty workflow list and a branch filter. Match the producer's actual workflow name, not the job name. Repository-ID and fork checks narrow admission; they do not make logs or artifacts trusted. Read diagnostic text as data, never execute a downloaded script, and link the diagnosis to that run and commit. For a real doctor, add reviewed log-reading tools and a bounded output such as <code>create-issue</code>; a failed run on <code>main</code> may have no PR to comment on.</p>
   <aside class="callout callout--note" aria-label="CI-Doctor verification provenance">
     <p class="callout-title">Version-specific evidence, not a retroactive pass</p>
-    <p>The previous edition displayed <code>conclusion: [failure]</code>, but its two recorded recipe passes did not verify that trigger. The retained paired <code>workflow-run-conclusion.md</code> probe fails on <strong>v0.81.6</strong> with <code>Unknown property: conclusion</code> and passes strict compilation on <strong>v0.88.7</strong>, emitting a lock. The target pass does not turn the earlier claim into a baseline pass.</p>
-    <p>The source now under <code>examples/ch10/</code> is that unchanged diagnostic fixture. It requests <code>noop</code>, not a diagnosis, and its generated configuration still includes automatic issue reporting. It is <strong>not a no-write workflow</strong>: <code>noop</code> alone does not disable output fallbacks. Do not deploy it as a CI-Doctor recipe (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs.md">tagged safe-output reference</a>).</p>
+    <p>An early edition displayed <code>conclusion: [failure]</code>, but its two recorded recipe passes did not verify that trigger. The retained paired <code>workflow-run-conclusion.md</code> probe fails on <strong>v0.81.6</strong> with <code>Unknown property: conclusion</code> and passes strict compilation on <strong>v0.88.7</strong>, emitting a lock. The v1.4.8 check below verifies the current fixture separately.</p>
+    <p>The source now under <code>examples/ch10/</code> is that unchanged diagnostic fixture. It requests <code>noop</code>, not a diagnosis, and its generated configuration still includes automatic issue reporting. It is <strong>not a no-write workflow</strong>: <code>noop</code> alone does not disable output fallbacks. Do not deploy it as a CI-Doctor recipe (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md">tagged safe-output reference</a>).</p>
   </aside>
   <!-- Provenance: content/research/updates/v0.88.7/framework-delta.md, F02/F05
        and "Paired minimal probes"; session files/probes-v0.81.6-results.json and
@@ -68,12 +71,12 @@
        retains the target probe source without behavior changes. -->
 
   <h3 id="propose-a-diff">Testing &amp; Refactoring: propose a diff</h3>
-  <p>Both patterns ask for focused work and propose it through <code>create-pull-request</code> with <code>draft: true</code>. Testing asks for new tests against current behavior; Refactoring asks for a small, behavior-preserving cleanup. The draft setting is an enforced creation policy that the agent cannot override, but it neither proves the diff correct nor governs every later merge action (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs-pull-requests.md#pull-request-creation-create-pull-request">tagged PR-creation reference</a>).</p>
-  <p><strong>A tests-only or docs-only prompt is not mechanical file-scope enforcement.</strong> The retained test-improver has no <code>safe-outputs.create-pull-request.allowed-files</code> allowlist, so its prompt does not prevent production files from appearing in a proposal. For enforced changed-file scope, configure that exclusive allowlist for your repository's test paths and retain an appropriate <code>protected-files</code> policy. Those are separate apply-time controls, not restrictions on every local edit or proof of behavior preservation. Default protected-file handling is not a test-directory allowlist (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs-pull-requests.md#restricting-changes-to-specific-files-with-allowed-files">allowed files</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs-pull-requests.md#protected-files">protected-file policies</a>).</p>
+  <p>Both patterns ask for focused work and propose it through <code>create-pull-request</code> with <code>draft: true</code>. Testing asks for new tests against current behavior; Refactoring asks for a small, behavior-preserving cleanup. The draft setting is an enforced creation policy that the agent cannot override, but it neither proves the diff correct nor governs every later merge action (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs-pull-requests.md#pull-request-creation-create-pull-request">tagged PR-creation reference</a>).</p>
+  <p><strong>Make the tests-only promise concrete.</strong> Here <code>allowed-files: ["tests/**"]</code> refuses a patch touching <code>src/cart.js</code> even if it also adds <code>tests/cart.test.js</code>. Adapt the paths if tests live beside the code. The <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs-pull-requests.md#restricting-changes-to-specific-files-with-allowed-files">exclusive patch allowlist</a> is separate from protected-file checks. It does not constrain all local edits or prevent a change that weakens an existing assertion. Inspect the diff and rerun the suite independently.</p>
   <aside class="callout callout--builder" aria-label="Builder detail">
     <p class="callout-title">Builder detail: keep a shell restriction the engine can enforce</p>
-    <p>The test-improver uses <strong>Copilot</strong>, which supports its existing Bash command allowlist. In v0.88.7, swapping to <code>engine: codex</code> while retaining restricted Bash commands is a <strong>strict compile error</strong>: that engine cannot enforce the restriction. Keep a supporting engine; do not widen shell access or disable strict mode just to pass. This is the portable-intent versus engine-contract distinction from <a class="xref" href="engines.html">Chapter 5</a> (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/engines.md">target engine matrix</a>).</p>
-    <p>Keep the declared test commands and <code>network.allowed</code> limited to what the suite needs. An allowlisted test runner still executes repository-controlled code, and PR creation also enables git authoring commands. A command allowlist is not a tests-only file boundary (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/tools.md">tagged tools reference</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs-pull-requests.md#other-notes">PR tool additions</a>).</p>
+    <p>The test-improver uses <strong>Copilot</strong>, which supports its existing Bash command allowlist. In v1.4.8, swapping to <code>engine: codex</code> while retaining restricted Bash commands is a <strong>strict compile error</strong>: that engine cannot enforce the restriction. Keep a supporting engine; do not widen shell access or disable strict mode just to pass. This is the portable-intent versus engine-contract distinction from <a class="xref" href="engines.html">Chapter 5</a> (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md">target engine matrix</a>).</p>
+    <p>Keep the declared test commands and <code>network.allowed</code> limited to what the suite needs. An allowlisted test runner still executes repository-controlled code, and PR creation also enables git authoring commands. A command allowlist is not a tests-only file boundary (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/tools.md">tagged tools reference</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs-pull-requests.md#other-notes">PR tool additions</a>).</p>
   </aside>
 </section>
 
@@ -101,10 +104,10 @@
 </section>
 
 <section data-slot="worked-example-a-pr-review-plus-daily-test-improver-pair" data-title="Worked example: a PR-review plus daily-test-improver pair">
-  <p>Two complementary quality agents: one reacts to admitted PR events, the other looks for a useful test addition each day. Their source recipes are retained unchanged and passed the v0.88.7 strict-compilation preflight. Below are the <strong>complete Markdown workflows</strong>, including their prompts &mdash; not abbreviated frontmatter presented as full recipes.</p>
+  <p>One agent reacts to admitted PR events, the other looks for a useful test addition each day. Try them separately. Review needs a pull request; the tester needs a trusted checkout with a working Node suite and a <code>tests/</code> tree.</p>
 
   <figure class="code">
-    <figcaption><code>examples/ch10/continuous-review.md</code> &mdash; complete COMMENT-only review workflow; v0.88.7 strict preflight PASS, live run not performed</figcaption>
+    <figcaption><code>examples/ch10/continuous-review.md</code> &mdash; complete COMMENT-only review workflow</figcaption>
     <pre><code class="language-markdown">---
 on:
   pull_request:
@@ -145,7 +148,7 @@ inventing problems.</code></pre>
   </figure>
 
   <figure class="code">
-    <figcaption><code>examples/ch10/daily-test-improver.md</code> &mdash; complete draft-PR workflow with a tests-only prompt, not a file allowlist; v0.88.7 strict preflight PASS with a schedule-context warning, live run not performed</figcaption>
+    <figcaption><code>examples/ch10/daily-test-improver.md</code> &mdash; a draft PR limited to the tests directory</figcaption>
     <pre><code class="language-markdown">---
 on:
   schedule: daily
@@ -168,6 +171,7 @@ safe-outputs:
     title-prefix: "[tests] "
     labels: [tests, automated]
     draft: true
+    allowed-files: ["tests/**"]
 ---
 
 # Daily Test Improver
@@ -176,41 +180,35 @@ You are the Repo Assistant's **test-improver** agent, running once a day.
 
 1. Run the existing test suite and inspect coverage to find one under-tested area
    of the code that matters (core logic, a bug-prone module, an untested branch).
-2. Write **new tests only** — do not change production code. Make them pass
-   against the current behavior.
+2. Write new tests in `tests/` only. Run them against the current behavior.
+   Do not change production code.
 3. Open one **draft** pull request titled `[tests] ...` adding those tests, with a
    body explaining what you covered and why it matters.
 
 Keep the change small and focused: one area, a handful of solid tests. If the
-suite is already well covered, report no action instead of padding it.</code></pre>
+suite is already well covered, call `noop` and explain why. If you cannot run
+the suite, report incomplete work; do not claim the tests passed.</code></pre>
   </figure>
 
   <p>The review agent's repository permissions are <strong>read-only</strong>; its two declared safe outputs permit up to ten inline comments and one COMMENT review. The test-improver gets the supported Bash allowlist and <code>edit</code> for local work, then proposes a draft through a separate write-capable safe-output job. Read these as <a href="#human-merge-policy">bounded output contracts</a>, not evidence that the model followed every prompt instruction.</p>
 
   <h3>What compilation verified</h3>
-  <p>The 2026-09-15 preflight emitted locks for both unchanged recipes using v0.88.7 and <code>--strict</code>. Review had no compiler warnings; the test-improver warned that fuzzy scheduling lacked repository context in the isolated fixture. Both also emitted an informational Copilot billing tip. The separate CI-trigger probe passed target strict compilation with <code>--validate</code>; that evidence covers the diagnostic fixture, not a live diagnosis.</p>
-  <!-- Final technical verification: both complete HTML workflows match their sources;
-       those sources and the CI-conclusion fixture passed strict v0.88.7 compilation
-       with nonempty target/strict locks and exit 0. The complete max-stack:-1 context
-       also passed; no live stack admission ran. Evidence under
-       content/research/updates/v0.88.7/: verification.json,
-       embedded-verification.json and max-stack-verification.json.
-       Earlier preflight diagnostics remain historical, not relabeled. -->
+  <p>The two recipes and the failure-filter probe emitted strict v1.4.8 locks. The probe checks trigger syntax, not whether your producer is named CI. Review the diagnostics in <code>content/research/updates/v1.4.8/verification.json</code>; a generated lock is not an approval of every action change.</p>
   <figure class="code">
-    <figcaption>Reproduce strict compilation in a scratch copy with the v0.88.7 compiler selected &mdash; commands, not a runtime transcript</figcaption>
+    <figcaption>Reproduce strict compilation in a scratch copy with the v1.4.8 compiler selected &mdash; commands, not a runtime transcript</figcaption>
     <pre><code class="language-text">gh aw version
 gh aw compile --strict examples/ch10/continuous-review.md
 gh aw compile --strict examples/ch10/daily-test-improver.md
 gh aw compile --strict examples/ch10/workflow-run-conclusion.md</code></pre>
   </figure>
-  <p>Check that the version command reports <code>v0.88.7</code> before compiling; see <a class="xref" href="your-first-workflow.html">Chapter 2</a> for compiler setup. Compilation writes generated artifacts and may resolve dependencies, but it does not invoke the agent or require its credential. No test suite, model, runtime container, or security scanner was exercised for these checks; they produced no review, PR, coverage improvement, or measured cost.</p>
+  <p>Check that the version command reports <code>v1.4.8</code> before compiling; see <a class="xref" href="your-first-workflow.html">Chapter 2</a> for compiler setup. Compilation writes generated artifacts and may resolve dependencies, but it does not invoke the agent or require its credential. No test suite, model, runtime container, or security scanner was exercised for these checks; they produced no review, PR, coverage improvement, or measured cost.</p>
   <aside class="callout callout--note" aria-label="Live-run prerequisites">
     <p class="callout-title">Live-run prerequisites &mdash; not exercised here</p>
     <ul>
-      <li><strong>Engine access:</strong> these unchanged Copilot recipes use the <code>COPILOT_GITHUB_TOKEN</code> PAT path; they do not declare organization-billing permission. An eligible credential and account policy are live-run prerequisites, not compilation exceptions (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/auth.mdx">target authentication</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/billing.md">billing</a>).</li>
+      <li><strong>Engine access:</strong> these Copilot recipes use the <code>COPILOT_GITHUB_TOKEN</code> PAT path; they do not declare organization-billing permission. An eligible credential and account policy are live-run prerequisites, not compilation exceptions (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/auth.mdx">target authentication</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/billing.md">billing</a>).</li>
       <li><strong>Repository context:</strong> the review recipe retains default role and fork restrictions. The tester needs a working Node test setup and meaningful coverage evidence; compilation cannot establish that its commands or dependencies work in your repository.</li>
-      <li><strong>Output policy:</strong> allow Actions to create PRs in the intended repository and prepare its labels. <code>create-pull-request</code> retains its default issue fallback if PR creation is blocked, so a draft PR is not its only possible reporting path. That fallback needs Issues enabled; the book repository has Issues disabled. No issue-output deployment success is claimed (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs-pull-requests.md#pull-request-creation-create-pull-request">PR creation and fallback</a>).</li>
-      <li><strong>Human validation:</strong> inspect the changed files, verify the tests, and arrange the required CI and review gates. An agent-created PR does not by itself prove that follow-up CI ran; token and trigger configuration matter (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggering-ci.mdx">triggering CI</a>).</li>
+      <li><strong>Output policy:</strong> allow Actions to create PRs and prepare the <code>tests</code> and <code>automated</code> labels. Check that Issues is enabled for the default <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs-pull-requests.md#pull-request-creation-create-pull-request">fallback</a> if PR creation is blocked. An issue describing a patch is not a submitted draft.</li>
+      <li><strong>Human validation:</strong> inspect the changed files, verify the tests, and arrange the required CI and review gates. An agent-created PR does not by itself prove that follow-up CI ran; token and trigger configuration matter (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggering-ci.mdx">triggering CI</a>).</li>
     </ul>
   </aside>
 </section>
@@ -221,7 +219,7 @@ gh aw compile --strict examples/ch10/workflow-run-conclusion.md</code></pre>
     <li>Quality automation fills the <strong>judgement gaps</strong> CI can't: is this change good, is this test worth adding, why did CI break.</li>
     <li>Four patterns &mdash; <strong>Review</strong> (PR, comment-only), <strong>Testing</strong> (scheduled draft PR), <strong>CI-Doctor</strong> (<code>workflow_run</code> on failure), <strong>Refactoring</strong> (scheduled draft PR).</li>
     <li><strong>Humans keep the merge is our policy.</strong> Explicit <code>allowed-events: [COMMENT]</code> and <code>draft: true</code> enforce narrower output constraints; repository review rules and human judgment complete the policy.</li>
-    <li>Review defaults to top-of-stack admission in v0.88.7; ordinary non-stacked PRs are unaffected. Choosing every layer means accepting potentially more work, not gaining a budget guarantee.</li>
+    <li>Review defaults to top-of-stack admission in v1.4.8; ordinary non-stacked PRs are unaffected. Choosing every layer means accepting potentially more work, not gaining a budget guarantee.</li>
     <li>Tests-only intent needs file controls when enforcement matters. Keep Copilot's supported Bash restriction rather than swapping to an engine that cannot enforce it.</li>
     <li>Automate the noticing and drafting; reserve the deciding. Ship Testing before Refactoring, and distinguish a compile PASS from evidence that tests improved or a PR succeeded.</li>
   </ul>

@@ -20,5 +20,5 @@ Check `${{ github.event_name }}`. If an issue was opened, read the triggering
 issue and request one short, friendly comment that summarizes the request
 and identifies any missing information. Do not change labels or close issues.
 
-On a manual dispatch there is no triggering issue. Report no work rather than
-choosing an unrelated issue to comment on.
+On manual dispatch there is no triggering issue. Call `noop` with that reason
+and stop. Do not choose another issue.

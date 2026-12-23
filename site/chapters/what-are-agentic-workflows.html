@@ -6,8 +6,8 @@
   <title>What Are Agentic Workflows? | GitHub Agentic Workflows: An Interactive Book</title>
   <meta name="description" content="Explain what an agentic workflow is, why the outer loop matters, and when to reach for gh-aw instead of plain GitHub Actions.">
   <meta name="author" content="Maxim Salnikov">
-  <meta name="book-content-version" content="1.2">
-  <meta name="gh-aw-framework-version" content="v0.88.7">
+  <meta name="book-content-version" content="1.3">
+  <meta name="gh-aw-framework-version" content="v1.4.8">
   <link rel="canonical" href="https://aw.isainative.dev/chapters/what-are-agentic-workflows.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -46,7 +46,7 @@
   <script defer src="../assets/app.js"></script>
   <script>window.__APPINSIGHTS_CONNECTION_STRING__="";</script>
   <script defer src="../assets/analytics.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/what-are-agentic-workflows.html#article","headline":"What Are Agentic Workflows?","name":"What Are Agentic Workflows?","description":"Explain what an agentic workflow is, why the outer loop matters, and when to reach for gh-aw instead of plain GitHub Actions.","url":"https://aw.isainative.dev/chapters/what-are-agentic-workflows.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.2","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v0.88.7","url":"https://github.com/github/gh-aw/releases/tag/v0.88.7"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Individual (one workflow)","keywords":"Continuous AI (concept), inner-loop vs outer-loop automation, natural-language Markdown workflows, gh-aw vs GitHub Actions"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/what-are-agentic-workflows.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Individual (one workflow)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"What Are Agentic Workflows?","item":"https://aw.isainative.dev/chapters/what-are-agentic-workflows.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/what-are-agentic-workflows.html#article","headline":"What Are Agentic Workflows?","name":"What Are Agentic Workflows?","description":"Explain what an agentic workflow is, why the outer loop matters, and when to reach for gh-aw instead of plain GitHub Actions.","url":"https://aw.isainative.dev/chapters/what-are-agentic-workflows.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.3","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v1.4.8","url":"https://github.com/github/gh-aw/releases/tag/v1.4.8"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Individual (one workflow)","keywords":"Continuous AI (concept), inner-loop vs outer-loop automation, natural-language Markdown workflows, gh-aw vs GitHub Actions"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/what-are-agentic-workflows.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Individual (one workflow)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"What Are Agentic Workflows?","item":"https://aw.isainative.dev/chapters/what-are-agentic-workflows.html"}]}]}</script>
 </head>
 <body class="chapter-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -99,7 +99,7 @@
 
     <div class="content-shell">
       <header class="chapter-header">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 1 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.2</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 1 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.3</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></nav>
         <p class="fm"><span class="fm-k">chapter:</span> <span class="fm-v">01</span><span class="fm-sep">·</span><span class="fm-k">part:</span> <span class="fm-v">The Individual (one workflow)</span></p>
         <h1>What Are Agentic Workflows?</h1>
         <p class="lead">Explain what an agentic workflow is, why the outer loop matters, and when to reach for gh-aw instead of plain GitHub Actions.</p>
@@ -133,7 +133,7 @@
           <h2 id="objective"><a class="anchor-link" href="#objective" aria-label="Link to Objective section">Objective</a></h2>
           <div class="section-content" data-content-slot="objective">
 <p>By the end of this chapter you can say precisely what an <strong>agentic workflow</strong> is, explain why the repository's <em>outer loop</em> is where it earns its keep, and judge when to reach for GitHub Agentic Workflows (gh-aw) instead of plain GitHub Actions. This is the vocabulary chapter: the terms defined here &mdash; outer loop, Continuous AI, safe-by-default &mdash; are used as settled language for the rest of the book.</p>
-  <p>This chapter targets <strong>gh aw v0.88.7</strong> (Public Preview). You won't write a workflow yet &mdash; that is <a class="xref" href="your-first-workflow.html">Chapter 2</a>. First, the idea.</p>
+  <p>This chapter targets <strong>gh aw v1.4.8</strong>. You won't write a workflow yet &mdash; that is <a class="xref" href="your-first-workflow.html">Chapter 2</a>. First, the idea.</p>
   <aside class="callout callout--note" aria-label="How to read this chapter">
     <p class="callout-title">Concepts first, syntax later</p>
     <p>This chapter names gh-aw's building blocks &mdash; triggers, engines, safe outputs &mdash; only to anchor the ideas behind them. Each one gets a full, hands-on chapter later. Read this for the <em>why</em>; the <em>how</em> starts in Chapter 2.</p>
@@ -172,7 +172,7 @@
   <p>That makes it three things it is often confused with, but isn't:</p>
   <ul>
     <li><strong>Not a chatbot or an IDE assistant.</strong> Those are interactive and human-driven, turn by turn. An agentic workflow is <em>standing</em> and event-driven: it wakes on a repository event, does one job unattended, and proposes a result.</li>
-    <li><strong>Not a grant of unlimited authority.</strong> It gets a defined task and configured permissions, not a general mandate to maintain the repository. For proposed code changes, <strong>this book deliberately requires human review and merge</strong>. That is our policy, not a product limitation: v0.88.7 supports opt-in auto-merge and merge operations, which these recipes do not enable (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs-pull-requests.md">Safe Outputs: Pull Requests, v0.88.7</a>).</li>
+    <li><strong>Not a grant of unlimited authority.</strong> It gets a defined task and configured permissions, not a general mandate to maintain the repository. For proposed code changes, <strong>this book deliberately requires human review before merge</strong>. That is our policy, not a product limitation: these recipes leave the optional <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs-pull-requests.md">merge operations</a> disabled.</li>
     <li><strong>Not a replacement for GitHub Actions.</strong> Which brings us to how it actually runs.</li>
   </ul>
 
@@ -180,9 +180,9 @@
   <p>Here is the key architectural fact, and the reason gh-aw is additive rather than a competitor to your existing pipelines. You author a Markdown file; the <code>gh aw compile</code> command turns it into an ordinary, security-hardened GitHub Actions workflow that GitHub runs. &ldquo;The <code>.md</code> file is the editable source of truth, while <code>.lock.yml</code> is the compiled GitHub Actions workflow with security hardening&rdquo; (<a href="https://github.github.com/gh-aw/introduction/how-they-work/">How They Work</a>). Agentic workflows &ldquo;run on GitHub Actions because that is where GitHub provides the necessary infrastructure for permissions, logging, auditing, sandboxed execution, and rich repository context&rdquo; (<a href="https://github.blog/ai-and-ml/automate-repository-tasks-with-github-agentic-workflows/">launch blog</a>). So gh-aw adds three things Actions alone lacks &mdash; an <strong>agentic engine</strong> that reasons over context, a <strong>natural-language authoring surface</strong>, and a <strong>security model</strong> &mdash; on top of the substrate you already trust. The compile model is <a class="xref" href="anatomy-and-compile-model.html">Chapter 3</a>.</p>
 
   <h3>Safe by default (a first look)</h3>
-  <p>A standing agent needs a boundary between <em>reasoning about a change</em> and <em>having authority to apply it</em>. That is <strong>least privilege</strong>: give it only the authority its task needs. The agent's <strong>repository token is read-only by default</strong>, so that token cannot authorize direct pushes or issue edits (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs.md">Safe Outputs, v0.88.7</a>). This does not make the local workspace read-only: preparing a patch in checked-out files is different from having permission to publish it to GitHub.</p>
+  <p>A standing agent needs a boundary between <em>reasoning about a change</em> and <em>having authority to apply it</em>. That is <strong>least privilege</strong>: give it only the authority its task needs. The agent's <strong>repository token is read-only by default</strong>, so that token cannot authorize direct pushes or issue edits (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md">Safe Outputs, v1.4.8</a>). This does not make the local workspace read-only: preparing a patch in checked-out files is different from having permission to publish it to GitHub.</p>
   <p>To publish a change under this model, the agent <em>requests</em> a structured <strong>safe output</strong>. A separate, permission-scoped job checks the request against the configured output types and limits before applying it. This <strong>propose &rarr; validate &rarr; apply</strong> boundary separates reasoning from remote write authority. It does not mean a person approves every comment or label: authorized outputs can be applied automatically. The mechanism is <a class="xref" href="safe-outputs.html">Chapter 6</a>.</p>
-  <p><strong>Reduced authority is not a guarantee of harmless content.</strong> An allowed comment can still mislead a reporter or reveal private context; a proposed patch can still be wrong. The default threat detector adds AI analysis, not perfect detection (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/threat-detection.md">Threat Detection, v0.88.7</a>). Narrow permissions and mediated outputs reduce the blast radius; they do not guarantee zero damage or prevent every leak. Layered defenses and their limits are the subject of <a class="xref" href="defense-in-depth.html">Chapter 7</a>.</p>
+  <p><strong>Reduced authority is not a guarantee of harmless content.</strong> An allowed comment can still mislead a reporter or reveal private context; a proposed patch can still be wrong. The default threat detector adds AI analysis, not perfect detection (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/threat-detection.md">Threat Detection, v1.4.8</a>). Narrow permissions and mediated outputs reduce the blast radius; they do not guarantee zero damage or prevent every leak. Layered defenses and their limits are the subject of <a class="xref" href="defense-in-depth.html">Chapter 7</a>.</p>
 
   <aside class="callout callout--note" aria-label="Named patterns">
     <p class="callout-title">The &ldquo;Continuous X&rdquo; family</p>
@@ -235,11 +235,13 @@ safe-outputs:
   add-labels:
     allowed: [bug, enhancement, question, documentation]
     max: 1
+    max-labels: 1
 ---
 
 # Repo Assistant — triage a new issue
 
-You are the **Repo Assistant**. A new issue was just opened in this repository.
+You are the **Repo Assistant**. On manual dispatch there is no triggering
+issue: call `noop` with that reason and stop. Do not pick another issue.
 
 Read the triggering issue's title and body, then triage it:
 
@@ -267,12 +269,15 @@ applies from separate, permission-scoped jobs.</code></pre>
     <li><strong>(5) Least privilege and mediated effects.</strong> <code>permissions</code> gives the agent read-only access to repository contents and issues, not a ban on local workspace edits. The configured triage outputs are at most one comment and one allow-listed label, <em>requested</em> through <code>safe-outputs</code> and applied by permission-scoped jobs. These limits bound the requested operations, not their content's correctness or safety. Full mechanism in <a class="xref" href="safe-outputs.html">Chapter 6</a>.</li>
   </ul>
 
-  <p>The same least-privilege idea extends to network access: <code>network: defaults</code> selects the default allowed destinations, not an offline mode. Model inference normally uses a separate proxy path, and allowed destinations can still receive sensitive data (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/network.md">Network, v0.88.7</a>). That is another reason to treat the boundary as risk reduction, not a no-leakage promise.</p>
+  <h3>What if the assistant disagrees?</h3>
+  <p>Suppose a report sounds like both a bug and a question. The prompt asks for one label. Could the assistant send both in one request? <code>max: 1</code> alone limits calls, not the size of a batch. With <code>max-labels: 1</code> as well, the handler rejects a two-label call instead of silently choosing a winner. The distinction matters whenever you turn an editorial preference into a rule the system must enforce (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md#add-labels-add-labels">Add Labels</a>).</p>
+  <p>Now start the same workflow manually. There is no issue to judge. The assistant should record a <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md#no-op-logging-noop">no-op</a>, not pick an unrelated issue. That gives you two useful tests: a real event with an ambiguous report, and an intentional decision to do nothing.</p>
+  <p>The same least-privilege idea extends to network access: <code>network: defaults</code> selects the default allowed destinations, not an offline mode. Model inference normally uses a separate proxy path, and allowed destinations can still receive sensitive data (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/network.md">Network, v1.4.8</a>). That is another reason to treat the boundary as risk reduction, not a no-leakage promise.</p>
 
   <aside class="callout callout--note" aria-label="Compilation and live-run scope">
     <p class="callout-title">Compile evidence is not a live run</p>
-    <p>The unchanged source passed <strong>strict compilation with gh aw v0.88.7</strong> in the update preflight (<code>content/research/updates/v0.88.7/preflight-verification.json</code>). That is evidence of compilation, not evidence that an issue was triaged. No live run is claimed here; successful isolated compilation does not certify deployment in the book repository, whose Issues are disabled.</p>
-    <p><strong>For a live run</strong>, use a repository with Issues enabled and configure Copilot authentication through the <code>COPILOT_GITHUB_TOKEN</code> Actions secret, as explained in <a class="xref" href="your-first-workflow.html">Chapter 2</a>. Create the allowed labels first: <code>allowed</code> restricts label selection but does not create missing labels in this configuration (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs.md">Safe Outputs, v0.88.7</a>). These are runtime prerequisites, not reasons to skip strict compilation.</p>
+    <p>The source passed <strong>strict compilation with gh aw v1.4.8</strong> (<code>content/research/updates/v1.4.8/verification.json</code>). That proves the compiler emitted a lock, not that the workflow ran or that an issue was triaged.</p>
+    <p><strong>For a live run</strong>, use a repository with Issues enabled and configure Copilot authentication through the <code>COPILOT_GITHUB_TOKEN</code> Actions secret, as explained in <a class="xref" href="your-first-workflow.html">Chapter 2</a>. Create the allowed labels first: <code>allowed</code> restricts label selection but does not create missing labels in this configuration (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md">Safe Outputs, v1.4.8</a>). These are runtime prerequisites, not reasons to skip strict compilation.</p>
   </aside>
 
   <aside class="case-study" aria-label="Case study">
@@ -303,7 +308,7 @@ applies from separate, permission-scoped jobs.</code></pre>
       </main>
 
       <footer class="site-footer chapter-footer">
-        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.2</a> · <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></p>
+        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.3</a> · <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></p>
       </footer>
     </div>
   </div>

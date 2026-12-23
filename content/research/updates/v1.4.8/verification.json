@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "expected_version": "v1.4.8",
+  "compiler": [
+    "gh-aw.exe"
+  ],
+  "strict": true,
+  "inputs": [
+    "examples/ch02/repo-assistant-triage.md",
+    "examples/ch04/repo-assistant-cooldown.md",
+    "examples/ch04/repo-assistant-issue-shorthand.md",
+    "examples/ch04/repo-assistant-triggers.md",
+    "examples/ch05/repo-assistant-claude.md",
+    "examples/ch06/repo-assistant-open-pr.md",
+    "examples/ch07/no-network.md",
+    "examples/ch07/repo-assistant-hardened.md",
+    "examples/ch07/strict-policy/aw.json",
+    "examples/ch07/strict-policy/opt-out.md",
+    "examples/ch08/mcp-shape.md",
+    "examples/ch08/playwright-cli.md",
+    "examples/ch08/repo-assistant-tools.md",
+    "examples/ch09/continuous-docs.md",
+    "examples/ch09/continuous-triage.md",
+    "examples/ch09/triage-sweep.md",
+    "examples/ch10/continuous-review.md",
+    "examples/ch10/daily-test-improver.md",
+    "examples/ch10/workflow-run-conclusion.md",
+    "examples/ch11/repo-assistant-shared.md",
+    "examples/ch11/repo-memory-validation.md",
+    "examples/ch11/shared/triage-policy.md",
+    "examples/ch12/repo-assistant-observable.md",
+    "examples/ch13/apm-policy.excerpt.yml",
+    "examples/ch13/models-policy.md",
+    "examples/ch13/repo-assistant-budgeted.md",
+    "examples/ch13/strict-policy/aw.json",
+    "examples/ch13/strict-policy/opt-out.md",
+    "examples/ch13/verification-notes.txt",
+    "examples/ch14/fleet-triage.md",
+    "examples/ch14/shared/triage-policy.md"
+  ],
+  "fragments": [
+    "examples/ch11/shared/triage-policy.md",
+    "examples/ch14/shared/triage-policy.md"
+  ],
+  "results": [
+    {
+      "path": "examples/ch02/repo-assistant-triage.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-triage.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\repo-assistant-triage.md (166.9 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "b7a3de391f382e6a283d6a2e3a6f47748c3f5c977982e3dd7160d786e0ba2a47",
+        "body_hash": "483a7338337c73b2b4ff8c12ea6017c4b8c26b7d2db3f52f5dbc66efa92d16bf",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch04/repo-assistant-cooldown.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-cooldown.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-cooldown.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-cooldown.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-cooldown.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-cooldown.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-cooldown.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-cooldown.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\repo-assistant-cooldown.md (166.4 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "801e377666f95c0f1bb7fd3165ebbfe24620ccb0d31c7af8fed351f9dc628802",
+        "body_hash": "6da11158644f588cd6f59ce2dd3ac71dbb6fff4f391107147ffc7e6c631c219a",
+        "stop_time": "2027-01-22 02:09:11",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch04/repo-assistant-issue-shorthand.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-issue-shorthand.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-issue-shorthand.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-issue-shorthand.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-issue-shorthand.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-issue-shorthand.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-issue-shorthand.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-issue-shorthand.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\repo-assistant-issue-shorthand.md (166.7 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "86c75ed6e9a37949c6e0d59995a4d325b45ebfdcc38dcbb8fba70bef8bf45c52",
+        "body_hash": "f1accbad9b6ae6fd80658c6ee98e6265eb08aed07f33d7ea269284ee84cb082b",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch04/repo-assistant-triggers.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-triggers.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triggers.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triggers.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triggers.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triggers.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-triggers.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-triggers.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\repo-assistant-triggers.md (169.9 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "57a7cc2d977e0c8a770c77b6a46a9722627bcbd3a0fdb86c39c8c8153a807e2d",
+        "body_hash": "01d9dae15380dc3f3a9890b557b4f3237c7939ea7a216b189e3dbe43eabd5a40",
+        "stop_time": "2027-01-22 02:09:46",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch05/repo-assistant-claude.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-claude.md: warning: Could not validate engine.cooldown for claude@2.1.332 from public release metadata; validate the release age manually against every applicable engine.cooldown setting before running this workflow.\n\n.github\\workflows\\repo-assistant-claude.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-claude.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-claude.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-claude.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-claude.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-claude.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-claude.md: warning: safe update mode detected unapproved changes\n\nNew restricted secret(s):\n  - ANTHROPIC_API_KEY\n\nRemediation options:\n  1. Use the --approve flag to allow the changes.\n  2. Revert the unapproved changes.\n  3. Use an interactive coding agent to review and approve the changes.\n\n✓ .github\\workflows\\repo-assistant-claude.md (156.3 KB)\n⚠ ⚠️  SECURITY REVIEW REQUIRED — safe update mode detected unapproved changes:\n\nsafe update mode detected unapproved changes\n\nNew restricted secret(s):\n  - ANTHROPIC_API_KEY\n\nRemediation options:\n  1. Use the --approve flag to allow the changes.\n  2. Revert the unapproved changes.\n  3. Use an interactive coding agent to review and approve the changes.\n\nAction required for the calling agent:\n  1. Review every new secret and action listed above for potential malicious use\n     (e.g. credential exfiltration, supply-chain attacks, unexpected network access).\n  2. Add a security review note to the pull request description that:\n     - Lists any new or removed secrets, actions, and redirect changes from this compilation.\n     - Confirms you have reviewed each one and explains why it is safe to add.\n     - Flags any item you cannot fully verify so a human reviewer can inspect it.\n\n⚠ Compiled 1 workflow: 1 succeeded, 8 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "6a1f082e14525ade7c1a26a4f1f1740507631c6a47522523b2966d92508e391a",
+        "body_hash": "baedd0f86531b1320f2e3ac8352676cf1b74af46f2c7a99b8e018cbd4180ccf0",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "claude",
+        "agent_model": "sonnet",
+        "engine_versions": {
+          "claude": "2.1.332"
+        }
+      }
+    },
+    {
+      "path": "examples/ch06/repo-assistant-open-pr.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-open-pr.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-open-pr.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-open-pr.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-open-pr.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-open-pr.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-open-pr.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-open-pr.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\repo-assistant-open-pr.md (172.2 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "912749c04eb03fb0555280318011bed716baeee3d17248a9c1ea05b40cda923e",
+        "body_hash": "ad168b365b7c55e169f2d332ca2147420727f8e1c0e3d2d32b3f11332fec3e9c",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch07/no-network.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\no-network.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\no-network.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\no-network.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\no-network.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\no-network.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni no-network.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\no-network.md (157.5 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 5 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "16193b860a1fbf8a98fa4e598db81a52af91e708928a8865c9243e3c0767703c",
+        "body_hash": "1c630d8f2236d616968c65a6a8c1b2170318c98451f9ea400a833de393c0f0fb",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch07/repo-assistant-hardened.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-hardened.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-hardened.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-hardened.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-hardened.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-hardened.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-hardened.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-hardened.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\repo-assistant-hardened.md (168.3 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "a03a171ae52e9aecbc17df65f195535046f47813cfd0cbce66c2c1afc1f5c039",
+        "body_hash": "6f8f001e58f916b2fdf0dce23b5cc540761727e05af1f7c310595d0dc7563a3d",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch07/strict-policy/opt-out.md",
+      "compilation_mode": "repository-policy",
+      "repository_policy": {
+        "path": "examples/ch07/strict-policy/aw.json",
+        "staged_path": ".github/workflows/aw.json",
+        "sha256": "ac435ce17af7e52534d887ad321a7dd2ad128e449e95427aac8c4fa5e35fc4bd",
+        "strict": true
+      },
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni opt-out.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\opt-out.md (159.5 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 5 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "ab3825da3c669841461bdd23976d610257aa569161d98be1acaf5857264e9a2f",
+        "body_hash": "529efc06f01d588ce8af12b43c10fc62a5a80aa0b77c116f5f0366685b60fa42",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch08/mcp-shape.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\mcp-shape.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\mcp-shape.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\mcp-shape.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\mcp-shape.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\mcp-shape.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni mcp-shape.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\mcp-shape.md (162.6 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 5 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "da269a07ab69adfade0dceaca4909d202fa5e9cbb4686b477bb70dfc42e21d22",
+        "body_hash": "4439182882d6571dd2820251ba4cec6d9cde02b05d8486223e66cd2669aeb0a4",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch08/playwright-cli.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\playwright-cli.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\playwright-cli.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\playwright-cli.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\playwright-cli.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\playwright-cli.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni playwright-cli.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\playwright-cli.md (161.2 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 5 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "0d1e37248d29cbf471ed487cf92f5a491daedd9db68571d3eed7236a9367b61c",
+        "body_hash": "95f11e37cc4d44dc8cbf0db471476196884c379019c75954daa63cc1dfe28f04",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch08/repo-assistant-tools.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-tools.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-tools.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-tools.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-tools.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-tools.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-tools.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-tools.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\repo-assistant-tools.md (168.7 KB)\ni guard policy dry-run report for repo-assistant-tools.md:\n  allowed-repos: ${{ github.repository }}\n  min-integrity: approved\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "e5bc82cf6d2deeb82d438c6c825ab4e9f64cecd0773879d37f164ec5bf025f8e",
+        "body_hash": "46d6b4ca142bc2b9e23a1d0e2d8a7c3f844cddafc6c266483249e7d7b06904bb",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch09/continuous-docs.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\continuous-docs.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-docs.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-docs.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-docs.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-docs.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-docs.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni continuous-docs.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\continuous-docs.md (171.6 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "9a1e6ba6b4e8f68e011e1be89ead0cfb0adda9a1bdeb417fba7a4f28ad7c4548",
+        "body_hash": "680c7c3aab297cee51e32d97e6cbf321e0621fc98cbd7e8c09f1399cf97a71bf",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch09/continuous-triage.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\continuous-triage.md: warning: Could not validate engine.cooldown for copilot@1.0.115 from public release metadata; validate the release age manually against every applicable engine.cooldown setting before running this workflow.\n\n.github\\workflows\\continuous-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni continuous-triage.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\continuous-triage.md (168.4 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 7 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "3f27004a927a5526062caa1d26ec4302a8f410491eac85910e1f6014701970dd",
+        "body_hash": "dbd4e3c3db0f06b23ad6081a07ca956e6082cec99c713ad1200c17980789fd8a",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch09/triage-sweep.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\triage-sweep.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\triage-sweep.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\triage-sweep.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\triage-sweep.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\triage-sweep.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni triage-sweep.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\triage-sweep.md (163.6 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 5 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "2a9fe56d78798f595b30278c80979203805812c166f6d8f79806f3fc4d527df4",
+        "body_hash": "a7d4da8a2568cec2a31b533fb80997731a59fc744a05242677d5d78067927deb",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch10/continuous-review.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\continuous-review.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-review.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-review.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-review.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-review.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\continuous-review.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni continuous-review.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\continuous-review.md (169.3 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "ceafec436596445cb41bd989ed996ae1b4b8f3adaef39b6c244986a93f1d56ca",
+        "body_hash": "a011ca16bafe1007a998b84b49fff3c13c600a4ee07c5b1902056093599414bb",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch10/daily-test-improver.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\daily-test-improver.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\daily-test-improver.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\daily-test-improver.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\daily-test-improver.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\daily-test-improver.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni daily-test-improver.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\daily-test-improver.md (170.8 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 5 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "d0824daf05cdb5230520526691c01819a32526839e37a26421476b0d24dfb8c8",
+        "body_hash": "ff8221b5e312bf132ad2042795b9801f2828a2ab2db898dd5eb2f7fd5c776f33",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch10/workflow-run-conclusion.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\workflow-run-conclusion.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\workflow-run-conclusion.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\workflow-run-conclusion.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\workflow-run-conclusion.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\workflow-run-conclusion.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\workflow-run-conclusion.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni workflow-run-conclusion.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\workflow-run-conclusion.md (163.3 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "4665c368664643c13c631013deb70eff8be4d509e8e3c8854068e891e1af382e",
+        "body_hash": "43473bb69e263803e50ab9c0406f659638201a140ddb991087a8c94b91d4f224",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch11/repo-assistant-shared.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-shared.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-shared.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-shared.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-shared.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-shared.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-shared.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.push_repo_memory.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-shared.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-shared.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\repo-assistant-shared.md (179.0 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 7 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "a6825d9c06c636c9e380d5ac095f21671ee8b07c58626bd5d10f1e14c01a7125",
+        "body_hash": "75a2f0608285953aa36ca1f4aa2d6f961b686e3d6b6da6341a09985d1d1173b8",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch11/repo-memory-validation.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-memory-validation.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-memory-validation.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-memory-validation.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-memory-validation.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-memory-validation.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.push_repo_memory.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-memory-validation.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-memory-validation.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n.github\\workflows\\repo-memory-validation.md: warning: safe update mode detected unapproved changes\n\nMemory validation script changes:\n  - repo-memory:default (added)\n\nRemediation options:\n  1. Use the --approve flag to allow the changes.\n  2. Revert the unapproved changes.\n  3. Use an interactive coding agent to review and approve the changes.\n\n✓ .github\\workflows\\repo-memory-validation.md (174.6 KB)\n⚠ ⚠️  SECURITY REVIEW REQUIRED — safe update mode detected unapproved changes:\n\nsafe update mode detected unapproved changes\n\nMemory validation script changes:\n  - repo-memory:default (added)\n\nRemediation options:\n  1. Use the --approve flag to allow the changes.\n  2. Revert the unapproved changes.\n  3. Use an interactive coding agent to review and approve the changes.\n\nAction required for the calling agent:\n  1. Review every new secret and action listed above for potential malicious use\n     (e.g. credential exfiltration, supply-chain attacks, unexpected network access).\n  2. Add a security review note to the pull request description that:\n     - Lists any new or removed secrets, actions, and redirect changes from this compilation.\n     - Confirms you have reviewed each one and explains why it is safe to add.\n     - Flags any item you cannot fully verify so a human reviewer can inspect it.\n\n⚠ Compiled 1 workflow: 1 succeeded, 7 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "c8c8775adeb0c597b0a8f67ef58100f32384737ac8e759e6e1b49d66f1e7554d",
+        "body_hash": "4d8ffc34c67afc8e96df115a2460a694c1942172d69cac4226999fbf511024c0",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch12/repo-assistant-observable.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-observable.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-observable.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-observable.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-observable.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-observable.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-observable.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-observable.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n.github\\workflows\\repo-assistant-observable.md: warning: safe update mode detected unapproved changes\n\nNew restricted secret(s):\n  - OTLP_ENDPOINT\n  - OTLP_TOKEN\n\nRemediation options:\n  1. Use the --approve flag to allow the changes.\n  2. Revert the unapproved changes.\n  3. Use an interactive coding agent to review and approve the changes.\n\n✓ .github\\workflows\\repo-assistant-observable.md (167.1 KB)\n⚠ ⚠️  SECURITY REVIEW REQUIRED — safe update mode detected unapproved changes:\n\nsafe update mode detected unapproved changes\n\nNew restricted secret(s):\n  - OTLP_ENDPOINT\n  - OTLP_TOKEN\n\nRemediation options:\n  1. Use the --approve flag to allow the changes.\n  2. Revert the unapproved changes.\n  3. Use an interactive coding agent to review and approve the changes.\n\nAction required for the calling agent:\n  1. Review every new secret and action listed above for potential malicious use\n     (e.g. credential exfiltration, supply-chain attacks, unexpected network access).\n  2. Add a security review note to the pull request description that:\n     - Lists any new or removed secrets, actions, and redirect changes from this compilation.\n     - Confirms you have reviewed each one and explains why it is safe to add.\n     - Flags any item you cannot fully verify so a human reviewer can inspect it.\n\n⚠ Compiled 1 workflow: 1 succeeded, 7 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "0f942b2daa673f2866c66f9c371d7593db2c11a9b73186924091f46035ed12c9",
+        "body_hash": "92504019ecbc8a1f228af0543d038397081e7a31f34ccbd06f62640b369a5743",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch13/models-policy.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\models-policy.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\models-policy.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\models-policy.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\models-policy.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\models-policy.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.evals.steps[0].uses (script line 0)\n\n.github\\workflows\\models-policy.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.push_routing_history.steps[0].uses (script line 0)\n\n.github\\workflows\\models-policy.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\n✓ .github\\workflows\\models-policy.md (166.4 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 7 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "d75bda3ff0fc37d001a59991f45825e7e432a0e669b811ce756725fa34d6b9a1",
+        "body_hash": "016a579991f2dcddf74b8b09c2c4c5ff278446aa35c1737fe20c76391c8e132d",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch13/repo-assistant-budgeted.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\repo-assistant-budgeted.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-budgeted.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-budgeted.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-budgeted.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-budgeted.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\repo-assistant-budgeted.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni repo-assistant-budgeted.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\repo-assistant-budgeted.md (168.8 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 6 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "051154b51a7c6bcf43972880be783abaef9c1f81a6951696f4832d1a18cf79c5",
+        "body_hash": "62ea6c9b726d28efd4ea5df37b82afaddf0689f237e740177b2f18d6559d6353",
+        "stop_time": "2027-01-22 02:16:59",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch13/strict-policy/opt-out.md",
+      "compilation_mode": "repository-policy",
+      "repository_policy": {
+        "path": "examples/ch13/strict-policy/aw.json",
+        "staged_path": ".github/workflows/aw.json",
+        "sha256": "ac435ce17af7e52534d887ad321a7dd2ad128e449e95427aac8c4fa5e35fc4bd",
+        "strict": true
+      },
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\opt-out.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni opt-out.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\opt-out.md (159.5 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 5 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "ab3825da3c669841461bdd23976d610257aa569161d98be1acaf5857264e9a2f",
+        "body_hash": "529efc06f01d588ce8af12b43c10fc62a5a80aa0b77c116f5f0366685b60fa42",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    },
+    {
+      "path": "examples/ch14/fleet-triage.md",
+      "compilation_mode": "cli-strict",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ".github\\workflows\\fleet-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.activation.steps[0].uses (script line 0)\n\n.github\\workflows\\fleet-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.agent.steps[0].uses (script line 0)\n\n.github\\workflows\\fleet-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.conclusion.steps[0].uses (script line 0)\n\n.github\\workflows\\fleet-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.detection.steps[0].uses (script line 0)\n\n.github\\workflows\\fleet-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.pre_activation.steps[0].uses (script line 0)\n\n.github\\workflows\\fleet-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.push_repo_memory.steps[0].uses (script line 0)\n\n.github\\workflows\\fleet-triage.md: warning: CTR-002: [action-pin] Remote action or reusable-workflow reference is mutable or abbreviated; pin it to a full 40-character commit SHA at jobs.safe_outputs.steps[0].uses (script line 0)\n\ni fleet-triage.md: no model or routing configuration is set, so the copilot engine uses model routing with goal cost and mode auto on GitHub Copilot inference. Set model-routing: false to opt out, or choose a model. A nonempty vars.GH_AW_MODEL_AGENT_COPILOT or vars.GH_AW_DEFAULT_MODEL_COPILOT bypasses routing at run time. See https://github.github.com/gh-aw/reference/model-routing/\n✓ .github\\workflows\\fleet-triage.md (179.4 KB)\n⚠ Compiled 1 workflow: 1 succeeded, 7 warnings\n",
+      "lock_emitted": true,
+      "lock_metadata": {
+        "schema_version": "v4",
+        "frontmatter_hash": "d08d8dce8399538370d95bc0b3f8fde6d6113fb20580e30c2491682796c2b492",
+        "body_hash": "afec46d39ba245b8f30e56ebeb78d72ece542533dfb2cb733ddafe4f6bb794c8",
+        "compiler_version": "v1.4.8",
+        "strict": true,
+        "agent_id": "copilot",
+        "engine_versions": {
+          "copilot": "1.0.115"
+        }
+      }
+    }
+  ],
+  "environment_errors": [],
+  "compiler_version": "v1.4.8",
+  "version_output": "gh aw version v1.4.8\n",
+  "repository_context": {
+    "url": "https://github.com/webmaxru/github-agentic-workflows-book.git",
+    "source": "source-origin"
+  },
+  "passed": 25,
+  "failed": 0,
+  "status": "PASS"
+}

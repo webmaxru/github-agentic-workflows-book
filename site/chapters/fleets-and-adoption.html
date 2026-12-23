@@ -6,8 +6,8 @@
   <title>Fleets &amp; Adoption: From One Repo to the Org | GitHub Agentic Workflows: An Interactive Book</title>
   <meta name="description" content="Scale the Repo Assistant into a governed multi-repo fleet and follow an enterprise adoption playbook to roll it out.">
   <meta name="author" content="Maxim Salnikov">
-  <meta name="book-content-version" content="1.2">
-  <meta name="gh-aw-framework-version" content="v0.88.7">
+  <meta name="book-content-version" content="1.3">
+  <meta name="gh-aw-framework-version" content="v1.4.8">
   <link rel="canonical" href="https://aw.isainative.dev/chapters/fleets-and-adoption.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -46,7 +46,7 @@
   <script defer src="../assets/app.js"></script>
   <script>window.__APPINSIGHTS_CONNECTION_STRING__="";</script>
   <script defer src="../assets/analytics.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/fleets-and-adoption.html#article","headline":"Fleets \u0026 Adoption: From One Repo to the Org","name":"Fleets \u0026 Adoption: From One Repo to the Org","description":"Scale the Repo Assistant into a governed multi-repo fleet and follow an enterprise adoption playbook to roll it out.","url":"https://aw.isainative.dev/chapters/fleets-and-adoption.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.2","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v0.88.7","url":"https://github.com/github/gh-aw/releases/tag/v0.88.7"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Organization (fleet at scale)","keywords":"multi-repo fleets, dispatcher agent pattern, cross-repo composition, enterprise adoption playbook, gh-aw-fleet (community), aw.yml packages and recursive includes, reviewed consumer updates and action-bump semantics"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/fleets-and-adoption.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Organization (fleet at scale)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"Fleets \u0026 Adoption: From One Repo to the Org","item":"https://aw.isainative.dev/chapters/fleets-and-adoption.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/fleets-and-adoption.html#article","headline":"Fleets \u0026 Adoption: From One Repo to the Org","name":"Fleets \u0026 Adoption: From One Repo to the Org","description":"Scale the Repo Assistant into a governed multi-repo fleet and follow an enterprise adoption playbook to roll it out.","url":"https://aw.isainative.dev/chapters/fleets-and-adoption.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.3","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v1.4.8","url":"https://github.com/github/gh-aw/releases/tag/v1.4.8"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Organization (fleet at scale)","keywords":"multi-repo fleets, dispatcher agent pattern, work queues, task issues and retry-safe effects, cross-repo composition, enterprise adoption playbook, gh-aw-fleet (community), aw.yml packages and recursive includes, reviewed consumer updates and action-bump semantics"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/fleets-and-adoption.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Organization (fleet at scale)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"Fleets \u0026 Adoption: From One Repo to the Org","item":"https://aw.isainative.dev/chapters/fleets-and-adoption.html"}]}]}</script>
 </head>
 <body class="chapter-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -99,7 +99,7 @@
 
     <div class="content-shell">
       <header class="chapter-header">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 14 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.2</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 14 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.3</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></nav>
         <p class="fm"><span class="fm-k">chapter:</span> <span class="fm-v">14</span><span class="fm-sep">·</span><span class="fm-k">part:</span> <span class="fm-v">The Organization (fleet at scale)</span></p>
         <h1>Fleets &amp; Adoption: From One Repo to the Org</h1>
         <p class="lead">Scale the Repo Assistant into a governed multi-repo fleet and follow an enterprise adoption playbook to roll it out.</p>
@@ -123,6 +123,7 @@
             <ul class="tag-list">
             <li>multi-repo fleets</li>
             <li>dispatcher agent pattern</li>
+            <li>work queues, task issues and retry-safe effects</li>
             <li>cross-repo composition</li>
             <li>enterprise adoption playbook</li>
             <li>gh-aw-fleet (community)</li>
@@ -142,16 +143,16 @@
           <h2 id="objective"><a class="anchor-link" href="#objective" aria-label="Link to Objective section">Objective</a></h2>
           <div class="section-content" data-content-slot="objective">
 <p>By the end of this chapter you can take the Repo Assistant from <strong>one repo to a governed, multi-repo fleet</strong> &mdash; choosing a distribution format, reviewing consumer updates, coordinating cross-repo work, and planning a phased rollout.</p>
-  <p>The inspected target is <strong><a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">gh aw v0.88.7</a></strong>. The assistant that triaged one issue in Chapter 2 becomes an organization-wide practice, with centrally maintained intent and deliberately deployed consumers.</p>
+  <p>The inspected target is <strong><a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">gh aw v1.4.8</a></strong>. The assistant that triaged one issue in Chapter 2 becomes an organization-wide practice, with centrally maintained intent and deliberately deployed consumers.</p>
   <p>Build on <a class="xref" href="reuse-and-memory.html">Chapter 11: reuse and memory</a>, <a class="xref" href="observability-and-debugging.html">Chapter 12: observability</a>, and <a class="xref" href="governance-and-finops.html">Chapter 13: governance and FinOps</a>.</p>
           </div>
         </section>
         <section class="chapter-section" data-section="concept-from-one-assistant-to-a-governed-fleet">
           <h2 id="concept-from-one-assistant-to-a-governed-fleet"><a class="anchor-link" href="#concept-from-one-assistant-to-a-governed-fleet" aria-label="Link to Concept: from one assistant to a governed fleet section">Concept: from one assistant to a governed fleet</a></h2>
           <div class="section-content" data-content-slot="concept-from-one-assistant-to-a-governed-fleet">
-<p>Beyond a single repository, workflows can coordinate organization-wide maintenance, assess code quality across repositories, or aggregate issue tracking into a control repository (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/guides/using-at-scale.mdx">Using at Scale</a>). A fleet isn't just many copies of one workflow; it's a <em>managed practice</em>.</p>
+<p>Beyond a single repository, workflows can coordinate organization-wide maintenance, assess code quality across repositories, or aggregate issue tracking into a control repository (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/guides/using-at-scale.mdx">Using at Scale</a>). A fleet isn't just many copies of one workflow; it's a <em>managed practice</em>.</p>
   <p>This is the arc the whole book has followed: <strong>the Individual</strong> (one workflow), <strong>the Team</strong> (safe, reviewed, patterned), and now <strong>the Organization</strong> (a fleet at scale). Each level reused everything below it &mdash; the fleet is just Parts I and II, governed and multiplied.</p>
-  <p id="reviewed-distribution">Separate three decisions: <strong>what intent you share</strong>, <strong>which revision each consumer accepts</strong>, and <strong>when you authorize its effects</strong>. Central maintenance reduces duplicated work; it does not remove consumer review. Pinned imports and vendored copies need deliberate dependency updates, recompilation, and deployment before a central change reaches them (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/imports.md">imports</a>).</p>
+  <p id="reviewed-distribution">Separate three decisions: <strong>what intent you share</strong>, <strong>which revision each consumer accepts</strong>, and <strong>when you authorize its effects</strong>. Central maintenance reduces duplicated work; it does not remove consumer review. Pinned imports and vendored copies need deliberate dependency updates, recompilation, and deployment before a central change reaches them (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/imports.md">imports</a>).</p>
   <p>Governance has the same boundary: a default supplies a preference, a compiler policy constrains generated workflows, and a runtime gate controls a supported capability. None is shorthand for &ldquo;every repository inherited every control.&rdquo; This is the scoped-policy model from Chapter 13.</p>
   <aside class="callout callout--leader" aria-label="Real impact">
     <p class="callout-title">A historical example of fleet impact</p>
@@ -171,16 +172,16 @@
       <tr><th scope="col">Format</th><th scope="col">What it controls</th><th scope="col">Do not confuse it with&hellip;</th></tr>
     </thead>
     <tbody>
-      <tr><td>Package <code>aw.yml</code></td><td>The installable bundle at a publisher's repository root or nested package root: <code>includes</code>, resources, and setup configuration.</td><td>Workflow frontmatter. Recursive package composition uses <code>includes</code>, <strong>not <code>imports</code></strong> (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/parser/schemas/aw_manifest_schema.json">package schema</a>).</td></tr>
-      <tr><td>Repository <code>.github/workflows/aw.json</code></td><td>Consumer project settings, including repository-wide strict compilation.</td><td>A package manifest or a per-workflow import (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/parser/schemas/repo_config_schema.json">repository schema</a>).</td></tr>
-      <tr><td>Workflow Markdown <code>imports:</code></td><td>Composition of shared workflow configuration and prompt dependencies; remote gh-aw refs use <code>@ref</code>.</td><td>Package installation or a guarantee that all prompt content is inlined into the lock. See <a class="xref" href="reuse-and-memory.html">Chapter 11</a> and the <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/imports.md">imports reference</a>.</td></tr>
-      <tr><td>APM <code>apm.yml</code></td><td>The independently versioned APM dependency graph under <code>dependencies.apm</code>, using <code>#ref</code> constraints and <code>apm.lock.yaml</code>.</td><td>Any of the three gh-aw formats. The separately pinned APM bridge runs package preparation in Actions; local gh-aw compilation does not install that graph (<a href="https://github.com/microsoft/apm/blob/v0.28.0/docs/src/content/docs/reference/manifest-schema.md">APM 0.28.0 manifest</a>, <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/dependencies.md">gh-aw integration</a>).</td></tr>
+      <tr><td>Package <code>aw.yml</code></td><td>The installable bundle at a publisher's repository root or nested package root: <code>includes</code>, resources, and setup configuration.</td><td>Workflow frontmatter. Recursive package composition uses <code>includes</code>, <strong>not <code>imports</code></strong> (<a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/parser/schemas/aw_manifest_schema.json">package schema</a>).</td></tr>
+      <tr><td>Repository <code>.github/workflows/aw.json</code></td><td>Consumer project settings, including repository-wide strict compilation.</td><td>A package manifest or a per-workflow import (<a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/parser/schemas/repo_config_schema.json">repository schema</a>).</td></tr>
+      <tr><td>Workflow Markdown <code>imports:</code></td><td>Composition of shared workflow configuration and prompt dependencies; remote gh-aw refs use <code>@ref</code>.</td><td>Package installation or a guarantee that all prompt content is inlined into the lock. See <a class="xref" href="reuse-and-memory.html">Chapter 11</a> and the <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/imports.md">imports reference</a>.</td></tr>
+      <tr><td>APM <code>apm.yml</code></td><td>The independently versioned APM dependency graph under <code>dependencies.apm</code>, using <code>#ref</code> constraints and <code>apm.lock.yaml</code>.</td><td>Any of the three gh-aw formats. The documented APM bridge prepares packages in Actions; local gh-aw compilation does not install that graph (<a href="https://github.com/microsoft/apm/blob/v0.28.0/docs/src/content/docs/reference/manifest-schema.md">APM 0.28.0 manifest</a>, <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/dependencies.md">gh-aw integration</a>).</td></tr>
     </tbody>
   </table>
 
   <p>A package can keep workflow sources inert outside the publisher's <code>.github/workflows/</code> while mapping them into that directory in a consumer. It can also assemble child packages rather than maintaining one long file list.</p>
   <figure class="code">
-    <figcaption>Package <code>aw.yml</code> excerpt &mdash; v0.88.7 schema/reference syntax, not an installable package or a workflow; package name, README, child manifests, and payload files are omitted.</figcaption>
+    <figcaption>Package <code>aw.yml</code> excerpt &mdash; v1.4.8 manifest syntax, not an installable package or a workflow; package name, README, child manifests, and payload files are omitted.</figcaption>
     <pre><code class="language-yaml">includes:
   - sub/aw.yml
   - source: payload/workflows/reviewer.md
@@ -189,20 +190,20 @@
   - source: payload/extra-workflows/*
     destination: .github/workflows/</code></pre>
   </figure>
-  <p>The <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/aw-yml-package-manifest.md">tagged package reference</a> and schema define the boundaries:</p>
+  <p>The <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/aw-yml-package-manifest.md">tagged package reference</a> and schema define the boundaries:</p>
   <ul>
-    <li><strong>Recursive includes:</strong> a child <code>aw.yml</code> path is relative to the declaring manifest and must remain within the top-level package root. Child assets are combined; metadata and <code>config</code> still come from the top-level manifest. An include-only manifest does not also auto-discover workflows in its own directory.</li>
-    <li><strong>Mappings:</strong> <code>source</code> is package-relative; <code>destination</code> is consumer-repository-relative. An individual workflow destination must be a direct child of <code>.github/workflows/</code>. Markdown workflows are compiled; raw Actions <code>.yml</code> files are copied verbatim, not compiled as agentic workflows.</li>
+    <li><strong>Recursive includes:</strong> a child <code>aw.yml</code> path is relative to the declaring manifest. It may reach a parent directory but not escape the repository. Child assets are combined; metadata and <code>config</code> still come from the top-level manifest. An include-only manifest doesn't also discover workflows in its own directory.</li>
+    <li><strong>Mappings:</strong> if the manifest lives in <code>factory/</code>, the source above is <code>factory/payload/workflows/reviewer.md</code>. Its destination is <code>.github/workflows/reviewer.md</code> in the consumer, not under <code>factory/</code>. Individual workflow destinations must be direct children of <code>.github/workflows/</code>. Markdown workflows are compiled; raw Actions <code>.yml</code> files are copied verbatim. Review both, including the raw YAML that bypasses gh-aw compilation.</li>
     <li><strong>Wildcards:</strong> only a trailing <code>/*</code> is supported. It selects supported direct children, not an entire recursive tree. A wildcard mapping targets the <code>.github/workflows/</code> folder and preserves source filenames.</li>
     <li><strong>Validation:</strong> cycles and case-insensitive destination collisions are rejected. Mappings reject absolute paths, traversal, symlinks, unsupported extensions, and <code>.lock.yml</code> sources; source and destination extensions must agree. A package needs a nonempty <code>name</code> and a package-root <code>README.md</code>.</li>
   </ul>
-  <p>Installation can change more than one <code>.md</code>. Package resources can supply issue templates, <code>.github/CODEOWNERS</code>, and files under <code>.github/aw/</code>. Packaged <code>.github/workflows/aw.json</code> settings can be merged into the consumer, with <strong>added-package settings taking precedence</strong> (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/cli/add_command.go#L36-L41">v0.88.7 add contract</a>). Review the resulting project configuration as well as the workflow (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/setup/cli.md#add">CLI installation contract</a>).</p>
+  <p>Installation can change more than one <code>.md</code>. Package resources can supply issue templates, <code>.github/CODEOWNERS</code>, and files under <code>.github/aw/</code>. Packaged <code>.github/workflows/aw.json</code> settings can be merged into the consumer, with <strong>added-package settings taking precedence</strong>. Review the resulting project configuration as well as the workflow (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md#add">CLI installation contract</a>; <code>gh aw add --help</code>).</p>
   <p><code>gh aw add</code> is the non-interactive installer. It rejects packages requiring interactive <code>config</code> steps rather than silently leaving setup incomplete. <code>gh aw add-wizard</code> is the distinct guided path for those experimental setup actions; it is not just another spelling of <code>add</code> (<a href="https://github.com/github/gh-aw/commit/f8a0b360e107fef803bb3565890c79f65bf837e7">interactive-config change</a>).</p>
 
   <h3 id="reviewed-consumer-updates">2. Update consumers deliberately</h3>
   <p>An installed workflow records its origin in <code>source:</code>. A tag or SHA constrains the revision you installed; it is <strong>not a promise that an explicit <code>gh aw update</code> will leave that ref unchanged</strong>. The target's update behavior depends on the recorded ref:</p>
   <table>
-    <caption>Ref advancement during an explicit update, not automatic fleet propagation (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/cli/update_command.go#L35-L46">v0.88.7 update contract</a>)</caption>
+    <caption>Ref advancement during an explicit update, not automatic fleet propagation (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md#update">v1.4.8 update</a>; <code>gh aw update --help</code>)</caption>
     <thead>
       <tr><th scope="col">Recorded source ref</th><th scope="col">What update seeks</th></tr>
     </thead>
@@ -213,24 +214,52 @@
     </tbody>
   </table>
   <p>By default, <code>update</code> uses a three-way merge to preserve local workflow edits while bringing in upstream changes. It also refreshes package resources, skills, and plugins; it can bump action major versions. Inspect conflicts and the complete source, resource, settings, and lock diff. <code>--no-release-bump</code> <strong>still permits core <code>actions/*</code> bumps</strong>: it does not freeze every action.</p>
-  <p><code>gh aw upgrade</code> is broader repository maintenance: it can apply codemods, update actions and local agent files, recompile workflows, and upgrade the extension. In contrast, <code>gh aw compile</code> applies codemods only when you request <code>--fix</code>. These are mutating operations, not observational checks (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/setup/cli.md">v0.88.7 CLI reference</a>). No add, wizard, update, or upgrade operation was executed for this chapter.</p>
+  <p><code>gh aw upgrade</code> is broader repository maintenance: it can apply codemods, update actions and local agent files, recompile workflows, and upgrade the extension. In contrast, <code>gh aw compile</code> applies codemods only when you request <code>--fix</code>. These are mutating operations, not observational checks (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md">v1.4.8 CLI reference</a>). No add, wizard, update, or upgrade operation was executed for this chapter.</p>
+  <figure class="code">
+    <figcaption>Review dependency health locally, then preview a limited organization rollout. Replace the organization and glob; these are not deployment commands.</figcaption>
+    <pre><code class="language-text">gh aw upgrade --audit --json
+gh aw upgrade --org MY_ORG --repos '*-service' --dry-run</code></pre>
+  </figure>
+  <p>Compare the <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md#upgrade">upgrade preview</a> with your consumer inventory. A missing repo may be inaccessible or outside the filter. For each pilot, record the previous source and lock, check the actual compiler version against your approved target, and review the regenerated diff. <code>--no-fix</code> skips action updates and compilation as well as codemods; it doesn't mean &ldquo;preview.&rdquo; Request change PRs only after choosing the cohort.</p>
 
   <h3 id="consumer-governance">3. Govern the consumer, not just the publisher</h3>
   <figure class="code">
-    <figcaption>Repository <code>.github/workflows/aw.json</code> settings excerpt &mdash; not workflow frontmatter; this shape was exercised by the v0.88.7 repository-strict probe.</figcaption>
+    <figcaption>Repository <code>.github/workflows/aw.json</code> excerpt &mdash; the Chapter 13 strict-policy setting, not workflow frontmatter</figcaption>
     <pre><code class="language-json">{"strict": true}</code></pre>
   </figure>
-  <p>This setting only accepts <code>true</code> and forces effective strict compilation even if a workflow declares <code>strict: false</code>. It does not repair already-deployed locks: regenerate and deploy them in each governed consumer (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/parser/schemas/repo_config_schema.json">repository schema</a>, <a href="https://github.com/github/gh-aw/commit/25fb43e7898db2c8bcd6a9cdbadffed38242c03e">strict-policy implementation</a>).</p>
-  <p>Keep that compile-time policy separate from overridable <code>GH_AW_DEFAULT_*</code> preferences and supported <code>GH_AW_POLICY_*</code> runtime capability gates. For example, a default budget can be a runtime Actions-variable fallback, while <code>GH_AW_DEFAULT_MAX_TURNS</code> is read from the compiler process environment. Setting an organization Actions variable does not inject it into every developer's compiler. Review variable visibility, resolution time, workflow overrides, and deployed locks; the scopes from <a class="xref" href="governance-and-finops.html">Chapter 13</a> still apply (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md">enterprise controls</a>).</p>
+  <p>This setting only accepts <code>true</code> and forces effective strict compilation even if a workflow declares <code>strict: false</code>. It does not repair already-deployed locks: regenerate and deploy them in each governed consumer (<a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/parser/schemas/repo_config_schema.json">repository schema</a>, <a href="https://github.com/github/gh-aw/commit/25fb43e7898db2c8bcd6a9cdbadffed38242c03e">strict-policy implementation</a>).</p>
+  <p>Keep that compile-time policy separate from overridable <code>GH_AW_DEFAULT_*</code> preferences and supported <code>GH_AW_POLICY_*</code> runtime capability gates. For example, a default budget can be a runtime Actions-variable fallback, while <code>GH_AW_DEFAULT_MAX_TURNS</code> is read from the compiler process environment. Setting an organization Actions variable does not inject it into every developer's compiler. Review variable visibility, resolution time, workflow overrides, and deployed locks; the scopes from <a class="xref" href="governance-and-finops.html">Chapter 13</a> still apply (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md">enterprise controls</a>).</p>
 
   <h3>4. Coordinate across repos (the dispatcher pattern)</h3>
-  <p>Distribution and coordination solve different problems. <strong>CentralRepoOps</strong> uses a control repository to dispatch work or aggregate issues; <strong>OrchestratorOps</strong> dispatches parallel workers for multi-repo operations (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/guides/using-at-scale.mdx">Using at Scale</a>). Cross-repo writes retain the safe-outputs boundary, with output-specific <code>target-repo</code> and <code>allowed-repos</code> configuration plus authorization for those repositories. GitHub Apps are preferred for token rotation and fine-grained scope (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/cross-repository.md">cross-repository reference</a>). The local recipe below is a fleet consumer, not a verified dispatcher or cross-repository credential setup.</p>
+  <p>Distribution and coordination solve different problems. <strong>CentralRepoOps</strong> uses a control repository to dispatch work or aggregate issues; <strong>OrchestratorOps</strong> dispatches parallel workers for multi-repo operations (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/guides/using-at-scale.mdx">Using at Scale</a>). Suppose a worker reads issues in one repository and files a summary in another. Review three separate boundaries:</p>
+  <ol>
+    <li><strong>GitHub tool reads.</strong> The <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/github-tools.md">GitHub tools</a> can normally read public repositories as well as the current one, subject to the firewall. To narrow them to the workflow repository, set <code>tools.github.allowed-repos</code> to <code>${{ github.repository }}</code> as in <a class="xref" href="tools-and-mcp.html">Chapter 8</a>. This doesn't restrict every other tool.</li>
+    <li><strong>Files on disk.</strong> If you need code, review <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/checkout.md">checkout</a> separately. A <code>multi: true</code> entry expands a newline-separated list of explicit repository names. Set a trusted <code>allowed-repos</code> list and bound <code>max-repos</code> (default ten). The allowlist filters the supplied names; it doesn't discover repositories. Don't let the caller supply both the request and the policy.</li>
+    <li><strong>Writes.</strong> Set the handler's <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/cross-repository.md"><code>target-repo</code></a> to the tracking repository, with a credential scoped to that destination. Where supported, <code>allowed-repos</code> adds choices; the default target remains allowed. Neither a checkout nor a read allowlist grants write access.</li>
+  </ol>
 
-  <h3>5. Roll out safely</h3>
-  <p>Don't flip a fleet to production writes on day one. Start with report-only or staged behavior, then authorize a small production pilot before widening. The <code>staged: true</code> safe-output preview from <a class="xref" href="safe-outputs.html">Chapter 6</a> is one evaluation tool, not a replacement for deployment review (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/guides/using-at-scale.mdx">Safe Rollout guidance</a>). <strong>Human review of promotion and human merge of change PRs are this book's rollout policy</strong>, not a claim that gh-aw prohibits opt-in automation.</p>
+  <h3 id="queue-retries">5. What if a worker has to try again?</h3>
+  <p>For a few independent issues, keep the direct trigger. When work has dependencies or several workers compete for it, <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/work-queue.md"><code>tools.work-queue</code></a> gives you a Git-backed queue. The authoritative record is <code>work-queue.jsonl</code> on the <code>work-queue</code> branch. One <em>Work</em> is the task; a <em>Claim</em> is one attempt, launched through a <em>Dispatch</em>. Issues and boards are views, not storage.</p>
+  <p><strong>Upgrading from work-queue v4?</strong> The v1.4.8 release uses <strong>protocol v5</strong>. A <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/work-queue.md#version-4-ledgers">v4 ledger</a> stops jobs with <code>unsupported_protocol</code>; it isn't converted automatically. Pause submissions, drain workers and reconcile outstanding work with effects already delivered. Have the operator archive and verify the branch before the documented reset, then resubmit only pending tasks. Resetting loses the live deduplication history. Don't apply the separate v3 conversion instructions to v4.</p>
+  <figure class="code">
+    <figcaption>Repository <code>aw.json</code> excerpt for a separate queue worker, not the direct triage workflow below. Three attempts include the first.</figcaption>
+    <pre><code class="language-json">{
+  "work_queue": {
+    "issues": true,
+    "retry": { "max_attempts": 3 },
+    "pools": { "triage": { "mode": "project" } }
+  }
+}</code></pre>
+  </figure>
+  <p>Recompile consumers after changing <code>aw.json</code>. The default is one attempt (no retries). This example allows two retries. A worker sets <code>tools.work-queue.worker</code> and <code>require-assignment</code> to <code>true</code>, handles only assigned Claims and calls <code>work_queue_claim_finish</code>. Don't turn the local example below into a worker by adding those keys: standalone <code>tools.repo-memory</code> isn't supported in queue workers, and their effect scope is the current repository.</p>
+  <p><strong>Make the effect safe to repeat.</strong> The handler can post a comment and the job can stop <em>before</em> the <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/work-queue.md#claim-scoped-effects">finish commit</a>. One comment per run could now mean two comments. Use a stable key such as repository, issue number and Work ID, not the attempt number. Before posting, reconcile an existing comment from the trusted publisher against that key. If you can't tell whether it landed, stop for review. A check followed by a post isn't atomic; prefer a handler that enforces uniqueness or updates the same resource.</p>
+  <p>In <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/work-queue.md#project-mode">project mode</a>, the queue creates labelled task Issues, not Project items through the Projects API. Enable Issue tracking explicitly as above; <code>issues: false</code> isn't supported. No <code>GH_AW_PROJECT_GITHUB_TOKEN</code> is needed for this projection. Give the publisher Issue access, create the Project, sync issue status where supported and auto-add <code>is:issue label:work:triage</code> (the default label plus the pool). Add existing Issues once by hand. Closing a task Issue can cancel unfinished work; reopening it doesn't requeue the task.</p>
+
+  <h3>6. Roll out safely</h3>
+  <p>Don't flip a fleet to production writes on day one. Start with report-only or staged behavior, then authorize a small production pilot before widening. The <code>staged: true</code> safe-output preview from <a class="xref" href="safe-outputs.html">Chapter 6</a> is one evaluation tool, not a replacement for deployment review (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/guides/using-at-scale.mdx">Safe Rollout guidance</a>). <strong>Human review of promotion and human merge of change PRs are this book's rollout policy</strong>, not a claim that gh-aw prohibits opt-in automation.</p>
   <aside class="callout callout--builder" aria-label="Builder detail">
     <p class="callout-title">Builder detail: metadata helps; it does not enforce governance</p>
-    <p><code>tracker-id:</code> supplies hidden markers on supported body-bearing outputs, such as triage comments. It is not a marker on every label operation or a complete activity ledger. Use search alongside the run evidence from Chapter 12. <code>private: true</code> can block workflow installation through <code>gh aw add</code>; repository access settings, not that field, control source visibility (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/frontmatter.md">frontmatter reference</a>).</p>
+    <p><code>tracker-id:</code> supplies hidden markers on supported body-bearing outputs, such as triage comments. It is not a marker on every label operation or a complete activity ledger. Use search alongside the run evidence from Chapter 12. <code>private: true</code> can block workflow installation through <code>gh aw add</code>; repository access settings, not that field, control source visibility (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/frontmatter.md">frontmatter reference</a>).</p>
   </aside>
           </div>
         </section>
@@ -260,7 +289,7 @@
     <li><strong>Don't approve an update just because its merge succeeded.</strong> Review settings, resources, actions, secrets, and generated locks. Preserve security-review warnings rather than blanket-approving them.</li>
   </ul>
   <p><strong>Phased adoption:</strong> evaluate in one repository; review a limited production pilot; widen in small cohorts only after checking each consumer's revision, lock, and outcomes. Keep the prior reviewed sources and deployment artifacts for rollback, and remember that rolling back a workflow does not undo comments or labels it already applied.</p>
-  <p><strong>Compatibility is a separate check.</strong> The target's inspected compatibility list blocks <strong>v0.82.8&ndash;v0.85.3 inclusive</strong>; the book's previous v0.81.6 baseline is <strong>not</strong> in that range. Remediate affected deployed locks through a reviewed target upgrade, recompilation, and deployment, not by weakening strict mode or disabling compatibility checks (<a href="https://github.com/github/gh-aw/blob/v0.88.7/.github/aw/compat.json">v0.88.7 compatibility list</a>).</p>
+  <p><strong>Compatibility is a separate check.</strong> Compare deployed compiler versions with the <a href="https://github.com/github/gh-aw/blob/v1.4.8/.github/aw/compat.json">v1.4.8 compatibility list</a>. The previous v0.88.7 baseline isn't listed as blocked, but that doesn't update an old lock or migrate its queue. Review, recompile and deploy each consumer without weakening strictness or disabling compatibility checks.</p>
           </div>
         </section>
         <section class="chapter-section" data-section="worked-example-cloning-the-repo-assistant-across-a-fleet">
@@ -296,7 +325,8 @@ tools:
 This example demonstrates governed policy reuse with repository-scoped memory.
 Use the imported triage policy's tools, labels, and safe outputs.
 
-Apply the shared policy to the triggering issue.
+On manual dispatch, call `noop` to explain that there is no triggering issue
+and stop. Otherwise, apply the shared policy to the triggering issue.
 
 The `source:` value is synthetic, unexercised origin metadata, not proof of an
 installation from a real publisher. The import is a local vendored fragment.
@@ -318,7 +348,8 @@ safe-outputs:
     max: 1
   add-labels:
     allowed: [bug, enhancement, question, documentation, duplicate, needs-info]
-    max: 3
+    max: 1
+    max-labels: 3
 ---
 
 ## Shared triage policy
@@ -328,28 +359,21 @@ importing workflow. It does not distribute updates or share repository memory.
 
 - Categorize the issue and summarize it in one sentence.
 - Note any missing information the reporter should add.
-- Apply at most three labels from the allowed set; skip anything ambiguous.
+- Request up to three allowed labels in one `add_labels` call. Skip ambiguous labels.
 - Post exactly one triage comment. Be concise and kind.</code></pre>
   </figure>
-  <p>The shared policy supplies the <a class="xref" href="safe-outputs.html">Chapter 6</a> write boundary: at most one comment and three allowed labels, while the main agent's repository permissions remain read-only. <code>repo-memory</code> retains repository-scoped state; importing this policy elsewhere does not share that state (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/repo-memory.md">repo-memory reference</a>).</p>
+  <p>The shared policy supplies the <a class="xref" href="safe-outputs.html">Chapter 6</a> write boundary: at most one comment and one <code>add_labels</code> call with up to three allowed labels per run. The agent's repository permissions remain read-only. <code>repo-memory</code> retains repository-scoped state; importing this policy elsewhere does not share that state (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/repo-memory.md">repo-memory reference</a>).</p>
   <p><strong>This policy permits real outputs once deployed; it is not staged.</strong> Use Chapter 6's staged evaluation before a pilot. That evaluates safe-output proposals, not the absence of all runtime effects: inference, Actions compute, and memory still require review. No custom budget or organization-wide policy is declared in these two files.</p>
 
   <figure class="code">
-    <figcaption>Compile-only check &mdash; use a confirmed v0.88.7 CLI in an isolated Git checkout that preserves the relative import; this is not installation or fleet validation.</figcaption>
+    <figcaption>Compile-only check &mdash; copy both files into a test repository under <code>.github/workflows/</code>, preserving <code>shared/</code>. Confirm v1.4.8 first.</figcaption>
     <pre><code class="language-text">gh aw version
-gh aw compile examples/ch14/fleet-triage.md --strict --no-check-update</code></pre>
+gh aw compile fleet-triage --strict --no-check-update</code></pre>
   </figure>
-  <!-- Final technical verification: fleet-triage.md and its local shared fragment
-       passed through the importer with v0.88.7, exit 0 and a nonempty strict target
-       lock. The complete workflow/shared HTML copies match their sources and the
-       embedded importer also passed. Evidence under content/research/updates/v0.88.7/:
-       verification.json and embedded-verification.json. Historical reports are preserved.
-       Package mappings remain schema/reference excerpts, not installation probes;
-       no remote installation, runtime result or editorial acceptance is claimed. -->
   <aside class="callout callout--note" aria-label="Compilation and live-run limits">
     <p class="callout-title">Compilation is not fleet validation</p>
-    <p>The current fleet workflow and its embedded copy both have strict-compilation <strong>PASS</strong> results, with the shared fragment compiled through the importer. Both checks exited with code <code>0</code> and emitted nonempty <code>.lock.yml</code> files whose metadata records compiler <code>v0.88.7</code> and <code>strict: true</code> (<code>verification.json</code> and <code>embedded-verification.json</code>, under <code>content/research/updates/v0.88.7/</code>). Compilation invokes no engine, but dependency resolution or validators can require network access.</p>
-    <p><strong>Live run: not performed.</strong> The unchanged Copilot authentication path needs a suitable <code>COPILOT_GITHUB_TOKEN</code> secret. A deployment also needs Issues enabled, the allowed labels already present, and reviewed runner, permission, and policy settings. The book repository has Issues disabled. No package installation, consumer update, multi-repo dispatch, or fleet propagation was tested, and no fleet metrics were collected here.</p>
+    <p>Strict v1.4.8 compilation produced a lock for this importer and its shared fragment. A separate worker probe accepted the project-pool configuration. Neither check installed a package, launched a worker, posted an Issue, or tested a retry. Review action pins and any compiler warnings before deployment.</p>
+    <p><strong>Live run: not performed.</strong> The direct example needs a suitable <code>COPILOT_GITHUB_TOKEN</code> secret, Issues enabled, the allowed labels already present, and reviewed runner, memory-branch and permission settings. Use an opened or reopened issue for a pilot; manual dispatch asks for no work.</p>
   </aside>
 
   <figure class="code">
@@ -365,7 +389,7 @@ gh aw update</code></pre>
     <figcaption>Illustrative GitHub issue/PR search for marked triage comments &mdash; replace the organization qualifier; no live results were collected.</figcaption>
     <pre><code class="language-text">org:my-org "gh-aw-tracker-id: repo-assistant-triage" in:comments</code></pre>
   </figure>
-  <p>Use <code>in:body</code> when searching markers in issue or PR bodies instead. Neither query accounts for every label operation; combine search with workflow run evidence (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/footers.md">footer and search reference</a>).</p>
+  <p>Use <code>in:body</code> when searching markers in issue or PR bodies instead. Neither query accounts for every label operation; combine search with workflow run evidence (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/footers.md">footer and search reference</a>).</p>
   <aside class="callout callout--note" aria-label="The whole book in one file">
     <p class="callout-title">The whole book is a practice, not one magic field</p>
     <p>The recipe brings together triggers, an engine, safe outputs, read-only scopes, network limits, tools, reuse, memory, and output tracking. The remaining work is operational: inspect the generated lock, check scoped budgets and policy, review consumer changes, and earn trust before widening. <code>source:</code> does not do that work for you.</p>
@@ -380,6 +404,7 @@ gh aw update</code></pre>
     <li>Beyond one repo, workflows <strong>coordinate and scale across dozens</strong> &mdash; org-wide rollouts, cross-repo quality, a single issue-tracking control plane.</li>
     <li>Keep <strong>package <code>aw.yml</code>, repository <code>aw.json</code>, workflow <code>imports</code>, and APM <code>apm.yml</code></strong> distinct. Installing a bundle can change resources and project settings, not just one Markdown file.</li>
     <li>Maintain intent centrally, but <strong>review updates and deploy each consumer deliberately</strong>. Pins constrain installed revisions; explicit updates can advance them. Recompile and inspect the resulting locks.</li>
+    <li>Scope tool reads, checkouts and writes separately. For queued tasks, make effects safe to retry and check the queue ledger when a task Issue lags behind.</li>
     <li><strong>Roll out safely</strong> (report-only or staged &rarr; small production pilot &rarr; wider cohorts). Combine body-marker searches with run evidence, and verify governance at its actual compiler/runtime scope.</li>
     <li>A fleet is Parts I&ndash;II, <strong>governed and multiplied</strong>. Measure its accepted outcomes and costs rather than treating installation count as impact.</li>
   </ul>
@@ -395,7 +420,7 @@ gh aw update</code></pre>
       </main>
 
       <footer class="site-footer chapter-footer">
-        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.2</a> · <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></p>
+        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.3</a> · <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></p>
       </footer>
     </div>
   </div>

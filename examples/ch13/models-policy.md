@@ -1,7 +1,10 @@
 ---
 on:
   workflow_dispatch:
-model: auto
+model: router
+model-routing:
+  allowed-models: [claude-haiku-4.5, claude-sonnet-4.6]
+  learning: observe
 models:
   allowed: ["claude-*"]
   blocked: ["claude-opus-*"]
@@ -9,4 +12,5 @@ safe-outputs:
   noop:
 ---
 
-Report no work. This compile-only probe demonstrates model access policy, not a price cap.
+Call `noop` to report that there is no task. This compile-only probe separates
+the router's shortlist from model access policy. Neither is a price cap.

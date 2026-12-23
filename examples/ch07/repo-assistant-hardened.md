@@ -22,6 +22,7 @@ safe-outputs:
   add-labels:
     allowed: [bug, enhancement, question, documentation]
     max: 1
+    max-labels: 1
 ---
 
 # Repo Assistant — hardened, least-privilege triage

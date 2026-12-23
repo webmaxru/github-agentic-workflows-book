@@ -113,7 +113,7 @@ chapters:
       - "Concept: event-driven work (the outer loop's clock)"
       - "In gh-aw: the on: block and its events"
       - "When to use which trigger (and safe defaults)"
-      - "Worked example: Repo Assistant on issues plus a nightly schedule"
+      - "Worked example: Repo Assistant on issues plus a daily sweep"
       - "Recap & what's next"
     features:
       - "triggers (on:)"
@@ -132,7 +132,7 @@ chapters:
     slug: "engines"
     part: "Part I — The Individual"
     title: "Engines: Choosing the Agent's Brain"
-    objective: "Select and configure Copilot, Claude, Codex, Gemini, or Pi, control CLI/model selection, and distinguish portable intent from engine-specific runtime requirements."
+    objective: "Compare the six built-in engines, choose between model routing and pinning, and distinguish portable intent from engine-specific runtime requirements."
     sections:
       - "Objective"
       - "Concept: engine-neutral by design"
@@ -145,9 +145,10 @@ chapters:
       - "Copilot engine"
       - "Claude engine"
       - "Codex engine"
-      - "Gemini engine"
+      - "Gemini engine (deprecated)"
       - "Pi engine"
-      - "model selection"
+      - "Agy engine (experimental)"
+      - "model routing and pinning"
       - "model / engine.model precedence"
       - "authentication and tool portability"
     depends_on: ["ch04-triggers"]
@@ -173,7 +174,7 @@ chapters:
       - "create-pull-request"
       - "add-labels"
       - "sanitized write boundary"
-      - "label provisioning versus allowed labels"
+      - "label provisioning, call limits and batch size"
       - "staged execution and explicit review constraints"
     depends_on: ["ch04-triggers", "ch05-engines"]
 
@@ -240,7 +241,7 @@ chapters:
     features:
       - "Continuous Triage pattern"
       - "Continuous Docs pattern"
-      - "scheduled + event triggers"
+      - "event targets versus label-gated scheduled sweeps"
       - "safe-outputs in patterns"
       - "githubnext/agentics samples"
       - "deployment prerequisites and bounded operation"
@@ -265,7 +266,7 @@ chapters:
       - "Continuous Testing pattern"
       - "CI-Doctor pattern"
       - "Continuous Refactoring pattern"
-      - "pull_request triggers"
+      - "pull_request fork and stack admission"
       - "workflow_run conclusion filtering"
       - "prompt intent versus enforced file scope"
     depends_on: ["ch09-continuous-triage-and-docs"]
@@ -288,7 +289,7 @@ chapters:
       - "imports:"
       - "shared components"
       - "APM dependencies (shared/apm.md)"
-      - "memory / persistence"
+      - "memory, persistence and ledgers"
       - "AGENTS.md context"
       - "DRY workflows"
       - "native skills and experimental Agent Plugins"
@@ -312,7 +313,7 @@ chapters:
     features:
       - "gh aw logs"
       - "gh aw audit"
-      - "OpenTelemetry (OTel)"
+      - "OpenTelemetry (OTel) and OTLP export"
       - "Actions run summary"
       - "human-in-the-loop review"
       - "bounded log downloads and cached audits"
@@ -330,7 +331,7 @@ chapters:
       - "Concept: agentic work has a budget and a policy surface"
       - "In gh-aw: max-ai-credits, AI Credits, token efficiency, policy"
       - "When to cap, meter, and gate (cost and risk trade-offs)"
-      - "Worked example: a budgeted, policy-compliant Repo Assistant"
+      - "Worked example: a budgeted Repo Assistant and policy probes"
       - "Recap & what's next"
     features:
       - "max-ai-credits"
@@ -340,6 +341,7 @@ chapters:
       - "APM governance (apm-policy.yml)"
       - "cost controls (FinOps)"
       - "models.allowed / models.blocked"
+      - "router candidates versus request policy"
       - "forecast uncertainty"
       - "repository strict policy and default-resolution timing"
     depends_on: ["ch12-observability-and-debugging"]
@@ -360,6 +362,7 @@ chapters:
     features:
       - "multi-repo fleets"
       - "dispatcher agent pattern"
+      - "work queues, task issues and retry-safe effects"
       - "cross-repo composition"
       - "enterprise adoption playbook"
       - "gh-aw-fleet (community)"

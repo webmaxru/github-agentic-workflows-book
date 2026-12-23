@@ -6,8 +6,8 @@
   <title>Triggers: When Workflows Wake Up | GitHub Agentic Workflows: An Interactive Book</title>
   <meta name="description" content="Choose repository events and admission controls for the Repo Assistant&#x27;s intended work without assuming punctual or exclusive execution.">
   <meta name="author" content="Maxim Salnikov">
-  <meta name="book-content-version" content="1.2">
-  <meta name="gh-aw-framework-version" content="v0.88.7">
+  <meta name="book-content-version" content="1.3">
+  <meta name="gh-aw-framework-version" content="v1.4.8">
   <link rel="canonical" href="https://aw.isainative.dev/chapters/triggers.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -46,7 +46,7 @@
   <script defer src="../assets/app.js"></script>
   <script>window.__APPINSIGHTS_CONNECTION_STRING__="";</script>
   <script defer src="../assets/analytics.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/triggers.html#article","headline":"Triggers: When Workflows Wake Up","name":"Triggers: When Workflows Wake Up","description":"Choose repository events and admission controls for the Repo Assistant's intended work without assuming punctual or exclusive execution.","url":"https://aw.isainative.dev/chapters/triggers.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.2","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v0.88.7","url":"https://github.com/github/gh-aw/releases/tag/v0.88.7"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Individual (one workflow)","keywords":"triggers (on:), issues / pull_request events, schedule, workflow_dispatch, command / alias triggers, workflow_run, on.cooldown admission, stack filtering (max-stack), stop-time preservation and explicit refresh"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/triggers.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Individual (one workflow)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"Triggers: When Workflows Wake Up","item":"https://aw.isainative.dev/chapters/triggers.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/triggers.html#article","headline":"Triggers: When Workflows Wake Up","name":"Triggers: When Workflows Wake Up","description":"Choose repository events and admission controls for the Repo Assistant's intended work without assuming punctual or exclusive execution.","url":"https://aw.isainative.dev/chapters/triggers.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.3","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v1.4.8","url":"https://github.com/github/gh-aw/releases/tag/v1.4.8"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Individual (one workflow)","keywords":"triggers (on:), issues / pull_request events, schedule, workflow_dispatch, command / alias triggers, workflow_run, on.cooldown admission, stack filtering (max-stack), stop-time preservation and explicit refresh"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/triggers.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Individual (one workflow)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"Triggers: When Workflows Wake Up","item":"https://aw.isainative.dev/chapters/triggers.html"}]}]}</script>
 </head>
 <body class="chapter-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -99,7 +99,7 @@
 
     <div class="content-shell">
       <header class="chapter-header">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 4 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.2</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 4 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.3</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></nav>
         <p class="fm"><span class="fm-k">chapter:</span> <span class="fm-v">04</span><span class="fm-sep">·</span><span class="fm-k">part:</span> <span class="fm-v">The Individual (one workflow)</span></p>
         <h1>Triggers: When Workflows Wake Up</h1>
         <p class="lead">Choose repository events and admission controls for the Repo Assistant&#x27;s intended work without assuming punctual or exclusive execution.</p>
@@ -114,7 +114,7 @@
               <li><a href="#concept-event-driven-work-the-outer-loop-s-clock">Concept: event-driven work (the outer loop&#x27;s clock)</a></li>
               <li><a href="#in-gh-aw-the-on-block-and-its-events">In gh-aw: the on: block and its events</a></li>
               <li><a href="#when-to-use-which-trigger-and-safe-defaults">When to use which trigger (and safe defaults)</a></li>
-              <li><a href="#worked-example-repo-assistant-on-issues-plus-a-nightly-schedule">Worked example: Repo Assistant on issues plus a nightly schedule</a></li>
+              <li><a href="#worked-example-repo-assistant-on-issues-plus-a-daily-sweep">Worked example: Repo Assistant on issues plus a daily sweep</a></li>
               <li><a href="#recap-and-what-s-next">Recap &amp; what&#x27;s next</a></li>
             </ol>
           </nav>
@@ -144,7 +144,7 @@
           <h2 id="objective"><a class="anchor-link" href="#objective" aria-label="Link to Objective section">Objective</a></h2>
           <div class="section-content" data-content-slot="objective">
 <p>By the end of this chapter you can choose reactive and proactive <code>on:</code> events for the Repo Assistant and use gh-aw's admission controls to reduce redundant work without mistaking them for a concurrency lock or a spending cap.</p>
-  <p>This chapter targets the inspected <strong>gh aw v0.88.7</strong>. We keep evolving the same Repo Assistant from <a class="xref" href="anatomy-and-compile-model.html">Chapter 3</a> &mdash; this time teaching it to wake up both on a new issue <em>and</em> on a daily sweep.</p>
+  <p>This chapter targets <strong>gh aw v1.4.8</strong>. We keep evolving the same Repo Assistant from <a class="xref" href="anatomy-and-compile-model.html">Chapter 3</a> &mdash; this time teaching it to wake up both on a new issue <em>and</em> on a daily sweep.</p>
           </div>
         </section>
         <section class="chapter-section" data-section="concept-event-driven-work-the-outer-loop-s-clock">
@@ -159,7 +159,7 @@
     <li><strong>Proactive</strong> &mdash; on a rhythm, go look for work. A nightly sweep for stale issues, a weekly docs audit. Nothing &ldquo;happened&rdquo;; the schedule itself is the prompt.</li>
   </ul>
   <p>Great agentic teammates use both. A human maintainer answers issues as they arrive <em>and</em> does a Friday-afternoon cleanup; the Repo Assistant should too. The rest of this chapter is about expressing those two shapes precisely &mdash; and about the fact that <strong>choosing a trigger is also a security and cost decision</strong>, because it decides who and what can make your agent run.</p>
-  <p id="admission-versus-enforcement"><strong>Admission is not enforcement of a resource ceiling.</strong> A trigger creates an opportunity to work; admission checks decide whether the agent should take it. A recent sweep or another layer of the same PR stack may make another pass unnecessary. The <a href="#cooldown">cooldown</a> and <a href="#stack-filtering">stack filters</a> below implement that idea. They do not reserve credits or serialize competing runs: review <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/concurrency.md">concurrency</a> separately, and use the scoped budgets in <a class="xref" href="governance-and-finops.html">Chapter 13</a> for spending controls.</p>
+  <p id="admission-versus-enforcement"><strong>Admission is not enforcement of a resource ceiling.</strong> A trigger creates an opportunity to work; admission checks decide whether the agent should take it. A recent sweep or another layer of the same PR stack may make another pass unnecessary. The <a href="#cooldown">cooldown</a> and <a href="#stack-filtering">stack filters</a> below implement that idea. They do not reserve credits or serialize competing runs: review <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/concurrency.md">concurrency</a> separately, and use the scoped budgets in <a class="xref" href="governance-and-finops.html">Chapter 13</a> for spending controls.</p>
   <aside class="callout callout--leader" aria-label="Leader takeaway">
     <p class="callout-title">Leader lens: the trigger is the risk surface</p>
     <p>Every trigger is a door into paid, autonomous execution. &ldquo;Who can open a PR from a fork?&rdquo; and &ldquo;how often does the nightly job run?&rdquo; are governance questions, not just engineering ones. Know which defaults restrict admission, and which controls are only best-effort noise reduction.</p>
@@ -169,7 +169,7 @@
         <section class="chapter-section" data-section="in-gh-aw-the-on-block-and-its-events">
           <h2 id="in-gh-aw-the-on-block-and-its-events"><a class="anchor-link" href="#in-gh-aw-the-on-block-and-its-events" aria-label="Link to In gh-aw: the on: block and its events section">In gh-aw: the on: block and its events</a></h2>
           <div class="section-content" data-content-slot="in-gh-aw-the-on-block-and-its-events">
-<p>Triggers live in the <code>on:</code> block of the frontmatter. gh-aw builds on standard GitHub Actions events with enhancements for reactions, cost control, and filtering (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md">v0.88.7 Triggers</a>). The simplest reactive form is ordinary Actions syntax:</p>
+<p>Triggers live in the <code>on:</code> block of the frontmatter. gh-aw builds on standard GitHub Actions events with enhancements for reactions, cost control, and filtering (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md">v1.4.8 Triggers</a>). The simplest reactive form is ordinary Actions syntax:</p>
 
   <figure class="code">
     <figcaption>Trigger excerpt from <code>examples/ch04/repo-assistant-triggers.md</code> &mdash; the complete workflow appears below</figcaption>
@@ -194,17 +194,17 @@
       <tr><td><code>workflow_run:</code></td><td>another workflow (e.g. CI) completes</td><td>react to build failures</td></tr>
     </tbody>
   </table>
-  <p>For a <code>pull_request</code> event, or a comment on a PR, the coding agent can access both the PR branch and the default branch &mdash; the context it needs to review the change (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md">trigger context</a>).</p>
+  <p>A PR event identifies a change. It doesn't tell you which revision the agent will read or which code is safe to run. Review the generated <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/checkout.md">checkout</a> separately. A maintainer can trigger a review of someone else's untrusted code.</p>
 
   <h3>Human-friendly schedules</h3>
-  <p>For proactive work, gh-aw improves on raw cron. Human-friendly expressions compile to cron; <strong>fuzzy scheduling</strong> scatters those cron times to reduce load spikes (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/schedule-syntax.md">v0.88.7 Schedule Syntax</a>):</p>
+  <p>For proactive work, gh-aw improves on raw cron. Human-friendly expressions compile to cron; <strong>fuzzy scheduling</strong> scatters those cron times to reduce load spikes (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/schedule-syntax.md">v1.4.8 Schedule Syntax</a>):</p>
   <figure class="code">
-    <figcaption>Schedule excerpt from <code>examples/ch04/repo-assistant-triggers.md</code> &mdash; daily, not necessarily at night</figcaption>
-    <pre><code class="language-yaml">on:
-  schedule: daily</code></pre>
+    <figcaption>One line inside <code>on:</code> from <code>examples/ch04/repo-assistant-triggers.md</code> &mdash; daily, not necessarily at night</figcaption>
+    <pre><code class="language-yaml">  schedule: daily</code></pre>
   </figure>
   <p>The schedule reference also covers preferred-time windows, business-hour windows, and fixed cron. Choose a window when the time of day matters; <code>daily</code> alone does not promise a nightly run.</p>
-  <p>Scattering is <strong>repository-aware</strong>: the compiler uses a repository seed as well as the workflow's repository-relative identity. The CLI normally obtains the repository slug from the Git remote; <code>--schedule-seed</code> explicitly overrides it. With the same inputs, recompilation keeps the scattered cron stable; copying a workflow into a different repository or changing its identity can change the result. This distributes load; it does not guarantee collision-free times or punctual execution by GitHub Actions (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/cli/compile_workflow_processor.go">per-file schedule context</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/cli/compile_config.go">compiler configuration</a>).</p>
+  <p>What happens at midnight? Cron steps reset. In v1.4.8, minute intervals must divide 60 evenly and be at least five minutes; hour intervals must divide 24 evenly. A scratch compile accepted <code>every 2h</code> and rejected <code>every 5h</code>. <code>every 90 minutes</code> is no longer valid either. Multi-day and multi-week steps restart each month, so they aren't elapsed-time timers. Check the regenerated dates too: <code>every 1w</code> now scatters the weekday and <code>every 1mo</code> the day of the month (1&ndash;28) (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/schedule-syntax.md#interval-schedules">interval rules</a>).</p>
+  <p>Scattering is <strong>repository-aware</strong>: the compiler uses a repository seed as well as the workflow's repository-relative identity. The CLI normally obtains the repository slug from the Git remote; <code>--schedule-seed</code> explicitly overrides it. With the same inputs, recompilation keeps the scattered cron stable; copying a workflow into a different repository or changing its identity can change the result. This distributes load; it does not guarantee collision-free times or punctual execution by GitHub Actions (<a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/cli/compile_workflow_processor.go">per-file schedule context</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/cli/compile_config.go">compiler configuration</a>).</p>
 
   <h3>Shorthands: the one-line trigger</h3>
   <p>Many triggers have a natural-language shorthand that expands into Actions syntax and automatically includes <code>workflow_dispatch</code>. A separate, one-comment triager in <code>examples/ch04/repo-assistant-issue-shorthand.md</code> demonstrates the reactive form:</p>
@@ -212,21 +212,21 @@
     <figcaption>Trigger excerpt from <code>examples/ch04/repo-assistant-issue-shorthand.md</code> &mdash; an alternative triager, not the daily-sweep recipe</figcaption>
     <pre><code class="language-yaml">on: issue opened</code></pre>
   </figure>
-  <p>Other shorthands cover label matching, path-filtered PR events, pushes to a branch, and fuzzy daily schedules. Treat them as alternatives for the <code>on:</code> field, not several <code>on:</code> keys in one YAML mapping (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md">trigger shorthand reference</a>).</p>
-  <p>For an explicit human request, the preferred key is <code>on.slash_command</code>, with an underscore; its command name has <strong>no leading slash</strong>. The slash belongs in the user's comment. The shorter <code>on: /triage</code> form is also supported, while <code>on.command</code> is a deprecated alias, not the spelling to teach in new workflows (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/parser/schemas/main_workflow_schema.json">v0.88.7 schema</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/command-triggers.md">command reference</a>).</p>
+  <p>Other shorthands cover label matching, path-filtered PR events, pushes to a branch, and fuzzy daily schedules. Treat them as alternatives for the <code>on:</code> field, not several <code>on:</code> keys in one YAML mapping (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md">trigger shorthand reference</a>).</p>
+  <p>For an explicit human request, the preferred key is <code>on.slash_command</code>, with an underscore; its command name has <strong>no leading slash</strong>. The slash belongs in the user's comment. The shorter <code>on: /triage</code> form is also supported, while <code>on.command</code> is a deprecated alias, not the spelling to teach in new workflows (<a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/parser/schemas/main_workflow_schema.json">v1.4.8 schema</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/command-triggers.md">command reference</a>).</p>
 
   <h3>Feedback and cost controls attached to the trigger</h3>
   <p>These enhancements implement the clock's feedback and lifetime controls in the same <code>on:</code> block:</p>
   <ul>
-    <li><strong><code>reaction:</code></strong> adds an emoji to a triggering issue, PR, comment, or discussion so a human sees the workflow noticed. A schedule has no such triggering item (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md#reactions-reaction">reactions</a>).</li>
+    <li><strong><code>reaction:</code></strong> adds an emoji to a triggering issue, PR, comment, or discussion so a human sees the workflow noticed. A schedule has no such triggering item (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#reactions-reaction">reactions</a>).</li>
     <li id="stop-deadline">
       <p><strong><code>stop-after:</code></strong> gives an experiment a deadline rather than an indefinite lifetime. For the literal <code>"+30d"</code> used below, a fresh compile with no existing lock resolves a time 30 days ahead. <strong>Ordinary recompilation preserves an existing stop time.</strong> Deliberately renew a relative deadline with <code>gh aw compile</code>'s <code>--refresh-stop-time</code> flag.</p>
-      <p>A fresh lock with no time to preserve is a different case, not evidence that every recompile renews the deadline. This corrects the older explanation; do not read it as guaranteed suppression of every dispatch path (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/cli/compile_config.go">preservation/refresh contract</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/setup/cli.md#compile">compile flags</a>).</p>
+      <p>A fresh lock with no time to preserve is a different case, not evidence that every recompile renews the deadline. This corrects the older explanation; do not read it as guaranteed suppression of every dispatch path (<a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/cli/compile_config.go">preservation/refresh contract</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md#compile">compile flags</a>).</p>
     </li>
   </ul>
 
   <h3 id="cooldown">Cooldown: admit work less often than events arrive</h3>
-  <p>For <a href="#admission-versus-enforcement">admission control</a>, the new <code>on.cooldown</code> lets a frequent schedule check for eligibility without starting the agent every time. It takes a <strong>literal Go duration of at least <code>5m</code></strong>, such as <code>1h30m</code> or <code>4h</code>, not a GitHub Actions expression. The separate <a href="#cooldown-example">maintenance-digest example</a> uses this trigger block:</p>
+  <p>For <a href="#admission-versus-enforcement">admission control</a>, <code>on.cooldown</code> lets a frequent schedule check for eligibility without starting the agent every time. It takes a <strong>literal Go duration of at least <code>5m</code></strong>, such as <code>1h30m</code> or <code>4h</code>, not a GitHub Actions expression. The separate <a href="#cooldown-example">maintenance-digest example</a> uses this trigger block:</p>
   <figure class="code">
     <figcaption>Trigger excerpt from <code>examples/ch04/repo-assistant-cooldown.md</code> &mdash; cooldown applies to both the schedule and manual dispatch</figcaption>
     <pre><code class="language-yaml">on:
@@ -235,14 +235,17 @@
   cooldown: 4h
   stop-after: "+30d"</code></pre>
   </figure>
-  <p>The check measures from the <strong>completion of the latest completed workflow run whose <code>agent</code> job started</strong>. Failure counts too: an agent that started and then failed still consumed work. A run whose agent was skipped does <strong>not</strong> reset the interval. The compiler gives the pre-activation job <code>actions: read</code> so it can inspect that history (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md#cooldown-cooldown">cooldown reference</a>; <a href="https://github.com/github/gh-aw/commit/91c53ccc9e0c408546b384ad2e8cb3484b5e15d8">cooldown implementation change</a>).</p>
+  <p>The check measures from the <strong>completion of the latest completed workflow run whose <code>agent</code> job started</strong>. Failure counts too: an agent that started and then failed still consumed work. A run whose agent was skipped does <strong>not</strong> reset the interval. The compiler gives the pre-activation job <code>actions: read</code> so it can inspect that history (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#cooldown-cooldown">cooldown reference</a>).</p>
   <p><strong>History lookup failure fails open.</strong> If history cannot be queried, the cooldown check allows execution to proceed, subject to other gates. It is a best-effort noise/cost control, <strong>not a lock, a reservation, or a hard spend cap</strong>. It skips ineligible agent executions rather than holding each event for a later retry.</p>
   <p>For a hypothetical example, if an agent-started run finishes at 10:20 UTC, a four-hour cooldown remains active until 14:20 UTC even if that run failed. A skipped agent at 11:20 does not move that time. Passing the check after 14:20 is eligibility, not a promise that GitHub Actions launches the agent then. No scheduler run is being reported here.</p>
 
   <h3 id="stack-filtering">Stacked PRs: avoid reviewing the same work at every layer</h3>
-  <p>A stack is a chain of PRs in which each targets the previous one. Reviewing every layer can repeat the same judgment work &mdash; another <a href="#admission-versus-enforcement">admission problem</a>. In v0.88.7, both <code>on.pull_request.max-stack</code> and <code>on.pull_request_review.max-stack</code> default to <strong>1: the top-most PR only</strong>.</p>
-  <p>A positive integer <em>N</em> admits the top <em>N</em> layers; <code>-1</code> disables <strong>only stack filtering</strong>. Non-stacked PRs are unaffected. Fork, role, branch, and other applicable checks still apply when stack filtering is disabled (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md#stacked-pr-filtering-max-stack">v0.88.7 stack filtering</a>).</p>
+  <p>A stack is a chain of PRs in which each targets the previous one. Reviewing every layer can repeat the same judgment work &mdash; another <a href="#admission-versus-enforcement">admission problem</a>. Both <code>on.pull_request.max-stack</code> and <code>on.pull_request_review.max-stack</code> default to <strong>1: the top-most PR only</strong>.</p>
+  <p>A positive integer <em>N</em> admits the top <em>N</em> layers; <code>-1</code> disables <strong>only stack filtering</strong>. Non-stacked PRs are unaffected. Fork, role, branch, and other applicable checks still apply when stack filtering is disabled (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#stacked-pr-filtering-max-stack">v1.4.8 stack filtering</a>).</p>
 
+  <h3>Centralized admission is opt-in</h3>
+  <p>The checks above don't require an admission service. A team that wants a central authority to approve work can enable <code>on.admission: true</code> and recompile. Our scratch variant added <code>Check workflow admission</code> in activation and <code>Report admission conclusion</code> in conclusion. An explicit <code>admission</code> setting in <code>.github/workflows/aw.json</code> takes precedence. By default neither step is generated.</p>
+  <p>Enabling those steps doesn't change job permissions or configure the service. An empty <code>GH_AW_DEFAULT_ADMISSION_URL</code> skips both; the default outage policy is <code>ignore</code>. Review the authority's OIDC trust, audience and outage policy before relying on it (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/enterprise-configuration.md#centralized-activation-admission">centralized activation admission</a>).</p>
   <aside class="callout callout--builder" aria-label="Builder detail">
     <p class="callout-title">Builder detail: <code>gh aw run</code> needs a dispatch trigger</p>
     <p>To run a workflow manually with <code>gh aw run</code>, it must declare <code>workflow_dispatch:</code>. Shorthands add it for you; if you write the long form, add <code>workflow_dispatch:</code> explicitly so you can test on demand without waiting for an event.</p>
@@ -256,10 +259,11 @@
 
   <h3>Safe defaults you get for free</h3>
   <ul>
-    <li><strong>Forks are blocked by default.</strong> Pull request workflows admit same-repository PRs by default; opt specific forks in with <code>on.pull_request.forks</code>. This is a front-line check against untrusted PRs reaching your agent (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md#fork-filtering-forks">fork filtering</a>).</li>
-    <li><strong>Who can trigger is an allowlist.</strong> Unsafe triggers (<code>push</code>, <code>issues</code>, <code>pull_request</code>) automatically enforce permission checks. <code>on.roles</code> defaults to <code>[admin, maintainer, write]</code>. Keep <code>roles</code> <strong>inside <code>on</code></strong>, not at the frontmatter's top level. Matching is exact, not a minimum privilege threshold: listing only <code>write</code> does not also admit admins. Failed checks cancel the workflow with a warning (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md#filtering-by-repository-access-roles-onroles-onskip-roles">role filtering</a>).</li>
+    <li><strong>Both <code>pull_request</code> and <code>pull_request_target</code> default to same-repository PRs.</strong> Their fork filters become job conditions. Prefer <code>pull_request</code>; if needed, admit specific forks by repository pattern or, for <code>pull_request</code>, by an explicit author-association list. This neither grants secrets to a fork run nor makes the PR safe. The association describes the PR author, not necessarily the actor who triggered this run (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#fork-filtering-forks">fork filtering</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/fork-support.md#author-associations">author associations</a>).</li>
+    <li><strong>Protect the base repository.</strong> Strict mode rejects <code>pull_request_target</code> with <code>read</code> or <code>all</code> in <code>on.roles</code>, even with checkout disabled or risk acknowledged. It also rejects an all-forks wildcard by default. Keep the trusted roles and never run untrusted fork code with base-repository credentials (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#pull-request-target-triggers-pull_request_target">target trigger restrictions</a>).</li>
+    <li><strong>Who can trigger is an allowlist.</strong> Unsafe triggers (<code>push</code>, <code>issues</code>, <code>pull_request</code>) automatically enforce permission checks. <code>on.roles</code> defaults to <code>[admin, maintainer, write]</code>. Keep <code>roles</code> <strong>inside <code>on</code></strong>, not at the frontmatter's top level. Matching is exact, not a minimum privilege threshold: listing only <code>write</code> does not also admit admins. Failed checks cancel the workflow with a warning (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#filtering-by-repository-access-roles-onroles-onskip-roles">role filtering</a>).</li>
     <li><strong>Stacked PRs default to the top layer.</strong> If a lower-stack PR appears not to wake the agent, inspect the <a href="#stack-filtering"><code>max-stack</code> admission rule</a> before widening permissions.</li>
-    <li><strong><code>workflow_run</code> is hardened.</strong> Name at least one upstream workflow in <code>workflows</code> and scope <code>branches</code>; omitting branches warns, or errors in strict mode. The compiler adds repository-ID and fork checks. At this target, <code>on.workflow_run.conclusion</code> also accepts <code>[failure]</code> for CI-failure-only admission. This is v0.88.7-valid syntax, not a filter proven on v0.81.6 &mdash; the baseline compiler rejected it (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md#workflow-run-triggers-workflow_run">workflow-run reference</a>). The CI-doctor pattern returns in <a class="xref" href="continuous-review-and-testing.html">Chapter 10</a>.</li>
+    <li><strong><code>workflow_run</code> is hardened.</strong> Name at least one upstream workflow in <code>workflows</code> and scope <code>branches</code>; omitting branches warns, or errors in strict mode. The compiler adds repository-ID and fork checks. Use <code>on.workflow_run.conclusion</code> with <code>[failure]</code> for CI-failure-only admission. Treat downloaded artifacts as untrusted even if the producer passed its checks (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#workflow-run-triggers-workflow_run">workflow-run reference</a>). The CI-doctor pattern returns in <a class="xref" href="continuous-review-and-testing.html">Chapter 10</a>.</li>
   </ul>
 
   <h3>A quick decision guide</h3>
@@ -286,10 +290,11 @@
   </ul>
           </div>
         </section>
-        <section class="chapter-section" data-section="worked-example-repo-assistant-on-issues-plus-a-nightly-schedule">
-          <h2 id="worked-example-repo-assistant-on-issues-plus-a-nightly-schedule"><a class="anchor-link" href="#worked-example-repo-assistant-on-issues-plus-a-nightly-schedule" aria-label="Link to Worked example: Repo Assistant on issues plus a nightly schedule section">Worked example: Repo Assistant on issues plus a nightly schedule</a></h2>
-          <div class="section-content" data-content-slot="worked-example-repo-assistant-on-issues-plus-a-nightly-schedule">
-<p>Let's give the Repo Assistant both shapes at once: it triages new or reopened issues reactively <em>and</em> runs a daily stale-issue sweep proactively. The existing trigger configuration stays intact, with <strong>no global cooldown</strong>. The Markdown body selects its job from <code>github.event_name</code>.</p>
+        <section class="chapter-section" data-section="worked-example-repo-assistant-on-issues-plus-a-daily-sweep">
+          <h2 id="worked-example-repo-assistant-on-issues-plus-a-daily-sweep"><a class="anchor-link" href="#worked-example-repo-assistant-on-issues-plus-a-daily-sweep" aria-label="Link to Worked example: Repo Assistant on issues plus a daily sweep section">Worked example: Repo Assistant on issues plus a daily sweep</a></h2>
+          <div class="section-content" data-content-slot="worked-example-repo-assistant-on-issues-plus-a-daily-sweep">
+<p id="worked-example-repo-assistant-on-issues-plus-a-nightly-schedule">Let's give the Repo Assistant both shapes at once, with <strong>no global cooldown</strong>. A new or reopened issue supplies a target. A schedule doesn't, and here manual dispatch deliberately runs the same sweep as the schedule. Unlike <a class="xref" href="your-first-workflow.html">Chapter 2</a>, dispatch can now produce real writes.</p>
+  <p>Both handlers normally target the triggering item. For a sweep, we allow <code>target: "*"</code> on both and ask the agent to supply the same explicit <code>item_number</code>. This widens both handlers for <em>every</em> trigger, including intake. The handlers can reach other issues and PRs in this repository even though the brief says not to. Use a practice repository. <a class="xref" href="continuous-triage-and-docs.html">Chapter 9</a> separates intake from the sweep and requires <code>triage-ready</code> on sweep targets (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md#comment-creation-add-comment">comment targets</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md#add-labels-add-labels">label targets</a>).</p>
 
   <figure class="code" id="repo-assistant-workflow">
     <figcaption><code>examples/ch04/repo-assistant-triggers.md</code> &mdash; complete workflow: reactive triage plus a proactive daily sweep</figcaption>
@@ -308,10 +313,13 @@ engine: copilot
 network: defaults
 safe-outputs:
   add-comment:
+    target: "*"
     max: 1
   add-labels:
+    target: "*"
     allowed: [bug, enhancement, question, documentation, needs-info, stale]
-    max: 3
+    max: 1
+    max-labels: 1
 ---
 
 # Repo Assistant — triage on open, sweep on a schedule
@@ -321,18 +329,21 @@ your job depends on which one fired. Check `${{ github.event_name }}` first.
 
 ## If an issue was just opened or reopened (`issues`)
 
-A single issue triggered this run. Read its title and body, then:
+Read only the triggering issue. Use its number as `item_number` in both requests:
 
 1. Post **one** short, friendly triage comment that restates the request in a
    sentence and names any missing information the reporter should add.
-2. Apply the single best-matching label from the allowed set.
+2. Request at most one matching triage label. Do not use `stale` for intake.
 
 ## If this is the daily schedule (`schedule`) or a manual run (`workflow_dispatch`)
 
-No single issue triggered this run — you are doing a **daily sweep**. Look at the
-open issues that have seen no activity in the last 30 days and, for the few most
-clearly abandoned, add the `stale` label and a gentle comment asking whether the
-issue is still relevant. Be conservative: when in doubt, leave the issue alone.
+Choose **at most one** open issue in this repository (not a pull request)
+with no activity in the last 30 days and no `stale` label. Recheck its number,
+state, labels and last activity. If none qualifies or you are unsure, call
+`noop` with the reason and stop.
+
+Use that same issue number as `item_number` for both `add_labels` (only
+`stale`) and `add_comment` (ask gently whether the issue is still relevant).
 
 This example demonstrates **triggers**: the same Repo Assistant responds to a
 per-issue event *and* runs on a recurring `daily` schedule, reacts with :eyes: on
@@ -342,7 +353,7 @@ the existing stop time. Renew it deliberately with `--refresh-stop-time`, not by
 assuming every compile extends it.</code></pre>
   </figure>
 
-  <p>Read the <code>on:</code> block as the assistant's clock. It wakes up three ways &mdash; a new/reopened issue, a fuzzy daily schedule, or a manual dispatch. The reaction applies when there is a triggering item; the relative deadline follows the <a href="#stop-deadline">preserve-versus-refresh rule</a>. Everything else is the posture from earlier chapters: read-only agent permissions, Copilot, curated network access, and proposed writes routed through <a class="xref" href="safe-outputs.html">Chapter 6's safe outputs</a>. The configured limit is one comment per run, not one comment for every issue found in a sweep.</p>
+  <p>Suppose two issues qualify. The brief asks for one, not one comment per issue. The handlers enforce separate limits: one comment, one label call, one allowed label in that call. They don't force the two numbers to match, verify inactivity or reserve the issue. Check both target numbers and outcomes when reviewing a run. The <code>eyes</code> reaction applies only when there's a triggering item; the deadline follows the <a href="#stop-deadline">preserve-versus-refresh rule</a>. See <a class="xref" href="safe-outputs.html">Chapter 6</a> for the write boundary.</p>
 
   <h3 id="cooldown-example">A separate maintenance digest with cooldown</h3>
   <p>This small companion implements the <a href="#cooldown">less-frequent admission</a> policy without slowing the reactive triager. It checks eligibility hourly and permits at most one new digest issue per admitted run. Its manual dispatch is subject to the same cooldown. It is a <strong>write-capable report recipe</strong>, not a no-write diagnostic probe.</p>
@@ -379,37 +390,28 @@ If there are actionable candidates not already covered by an open
 maintenance-digest issue, request **at most one** new issue summarizing them.
 Use a title beginning with `[maintenance-digest] `, link to each candidate,
 and suggest a next step for a human. Do not close, label, or comment on the
-candidate issues. If there is nothing new to report, report no work.
+candidate issues. If there is nothing new to report, call `noop` with the reason.
 
 Cooldown is best-effort admission, not a concurrency lock or a spending cap.
 History lookup failure fails open. The relative stop deadline is preserved
 on ordinary recompilation; renewing it requires `--refresh-stop-time`.</code></pre>
   </figure>
-  <p>The explicit <code>create-issue</code> output bounds the report to one issue per run in this repository (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs.md#issue-creation-create-issue">target safe-output reference</a>). The prompt asks the agent to avoid duplicate digests; that request is not an atomic duplicate-prevention mechanism, just as cooldown is not a reservation.</p>
+  <p>The explicit <code>create-issue</code> output bounds the report to one issue per run in this repository (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md#issue-creation-create-issue">target safe-output reference</a>). The prompt asks the agent to avoid duplicate digests; that request is not an atomic duplicate-prevention mechanism, just as cooldown is not a reservation.</p>
 
   <h3>Compile the sources, then inspect the generated gates</h3>
-  <p>Use the v0.88.7 compiler selected in <a class="xref" href="your-first-workflow.html">Chapter 2</a>, and check its version first. Compile copies in a scratch Git repository: compilation emits adjacent locks and can write dependency caches or resolve network-backed data. It invokes no AI engine and needs no engine credential, but it is not universally offline (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/compilation-process.md">target compilation process</a>).</p>
+  <p>Copy the three Markdown files from <code>examples/ch04/</code> into <code>.github/workflows/</code> in a scratch Git repository. Use the v1.4.8 compiler from <a class="xref" href="your-first-workflow.html">Chapter 2</a>. The explicit seed lets you try the schedules without a Git remote. Use your own repository identity when preparing deployment. Compilation needs no AI credential but may resolve dependencies over the network (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/compilation-process.md">compilation process</a>).</p>
   <figure class="code">
     <figcaption>Compile-time checks for all three source workflows &mdash; commands, not a captured success transcript</figcaption>
     <pre><code class="language-text">gh aw version
-gh aw compile examples/ch04/repo-assistant-triggers.md --strict
-gh aw compile examples/ch04/repo-assistant-issue-shorthand.md --strict
-gh aw compile examples/ch04/repo-assistant-cooldown.md --strict</code></pre>
+gh aw compile repo-assistant-triggers repo-assistant-issue-shorthand repo-assistant-cooldown --strict --schedule-seed practice/assistant</code></pre>
   </figure>
   <p>Only when you deliberately want to renew the combined assistant's relative deadline, recompile with the explicit refresh flag:</p>
   <figure class="code">
     <figcaption>Intentional deadline renewal, not the ordinary compile step</figcaption>
-    <pre><code class="language-text">gh aw compile examples/ch04/repo-assistant-triggers.md --strict --refresh-stop-time</code></pre>
+    <pre><code class="language-text">gh aw compile repo-assistant-triggers --strict --schedule-seed practice/assistant --refresh-stop-time</code></pre>
   </figure>
-  <p><strong>Live-run boundary.</strong> These are compile-time exercises, not scheduler tests; no hourly timing, cooldown failure path, or stack admission has been exercised live. Execution needs configured Copilot authentication and an Issues-enabled repository; the triager's allowed labels must already exist. The book repository has Issues disabled, so reference-context compilation does not certify issue-output deployment to it. The additional <code>--validate</code> checks can depend on repository context and network access (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/auth.mdx">authentication</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/workflow/repository_features_validation.go">repository-feature validation</a>).</p>
-  <!-- Verification status: the frozen foundation snapshot passed strict gh-aw v0.88.7
-       compilation for all three examples/ch04 sources and both complete HTML copies.
-       Every emitted lock records compiler_version v0.88.7 and strict true; CLI exit 0.
-       Evidence: content/research/updates/v0.88.7/foundations-verification.json and
-       foundations-embedded-verification.json. Scratch-only deadline and same-seed cron
-       checks passed in foundations-behavior-verification.json.
-       This is foundation-batch compilation evidence, not whole-book acceptance or
-       final-edition verification. Runtime and scheduler execution remain NOT RUN. -->
+  <p>All three sources emitted strict v1.4.8 locks, with the setup-action warnings described in <a class="xref" href="anatomy-and-compile-model.html#dependency-review">Chapter 3</a>. In the combined lock, find <code>GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG</code>: both <code>add_comment</code> and <code>add_labels</code> have target <code>*</code>. Compare the shorthand lock: it includes manual dispatch, but the brief asks for <code>noop</code> there, not a sweep.</p>
+  <p><strong>Live-run boundary.</strong> We didn't test scheduler timing, admission or publication live. Execution needs <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/auth.mdx">Copilot authentication</a>, Issues and Actions enabled, and the allowed labels already present. Deploy only one intake workflow to avoid duplicate responses.</p>
   <aside class="callout callout--note" aria-label="What the compiler did with your triggers">
     <p class="callout-title">The compiler expands your triggers</p>
     <p>In the generated <code>.lock.yml</code>, fuzzy schedules become concrete cron lines, applicable admission checks become generated gates, and the cooldown companion gets a pre-activation history check with <code>actions: read</code>. Compare the stop time before and after an ordinary recompile, then separately after an intentional refresh. You wrote intent; inspect the GitHub Actions plumbing it generated &mdash; the same compile model from <a class="xref" href="anatomy-and-compile-model.html">Chapter 3</a>.</p>
@@ -427,7 +429,7 @@ gh aw compile examples/ch04/repo-assistant-cooldown.md --strict</code></pre>
     <li>Choosing a trigger is a <strong>security and cost decision</strong>. Fork checks, nested <code>on.roles</code>, hardened <code>workflow_run</code>, and top-of-stack defaults decide admission; disabling stack filtering does not disable the other checks.</li>
     <li>Keep urgent reactive triage separate from cooled-down maintenance, and review concurrency and scoped budgets independently.</li>
   </ul>
-  <p><strong>What's next.</strong> The assistant now wakes at the right time &mdash; but which <em>brain</em> does it think with? In <a class="xref" href="engines.html">Chapter 5: Engines</a>, we choose and configure the engine (Copilot, Claude, Codex, Gemini, or Pi) and see the portability that engine-neutral design buys you.</p>
+  <p><strong>What's next.</strong> The assistant now wakes at the right time &mdash; but which <em>brain</em> does it think with? In <a class="xref" href="engines.html">Chapter 5: Engines</a>, we choose an engine and see what changes when we switch providers.</p>
           </div>
         </section>
 
@@ -438,7 +440,7 @@ gh aw compile examples/ch04/repo-assistant-cooldown.md --strict</code></pre>
       </main>
 
       <footer class="site-footer chapter-footer">
-        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.2</a> · <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></p>
+        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.3</a> · <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></p>
       </footer>
     </div>
   </div>

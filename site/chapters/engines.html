@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Engines: Choosing the Agent&#x27;s Brain | GitHub Agentic Workflows: An Interactive Book</title>
-  <meta name="description" content="Select and configure Copilot, Claude, Codex, Gemini, or Pi, control CLI/model selection, and distinguish portable intent from engine-specific runtime requirements.">
+  <meta name="description" content="Compare the six built-in engines, choose between model routing and pinning, and distinguish portable intent from engine-specific runtime requirements.">
   <meta name="author" content="Maxim Salnikov">
-  <meta name="book-content-version" content="1.2">
-  <meta name="gh-aw-framework-version" content="v0.88.7">
+  <meta name="book-content-version" content="1.3">
+  <meta name="gh-aw-framework-version" content="v1.4.8">
   <link rel="canonical" href="https://aw.isainative.dev/chapters/engines.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="GitHub Agentic Workflows: An Interactive Book">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Engines: Choosing the Agent&#x27;s Brain">
-  <meta property="og:description" content="Select and configure Copilot, Claude, Codex, Gemini, or Pi, control CLI/model selection, and distinguish portable intent from engine-specific runtime requirements.">
+  <meta property="og:description" content="Compare the six built-in engines, choose between model routing and pinning, and distinguish portable intent from engine-specific runtime requirements.">
   <meta property="og:url" content="https://aw.isainative.dev/chapters/engines.html">
   <meta property="og:image" content="https://aw.isainative.dev/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -32,7 +32,7 @@
   <meta property="og:image:alt" content="GitHub Agentic Workflows — An Interactive Book by Maxim Salnikov">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Engines: Choosing the Agent&#x27;s Brain">
-  <meta name="twitter:description" content="Select and configure Copilot, Claude, Codex, Gemini, or Pi, control CLI/model selection, and distinguish portable intent from engine-specific runtime requirements.">
+  <meta name="twitter:description" content="Compare the six built-in engines, choose between model routing and pinning, and distinguish portable intent from engine-specific runtime requirements.">
   <meta name="twitter:image" content="https://aw.isainative.dev/og-image.png">
   <meta name="twitter:image:alt" content="GitHub Agentic Workflows — An Interactive Book by Maxim Salnikov">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@
   <script defer src="../assets/app.js"></script>
   <script>window.__APPINSIGHTS_CONNECTION_STRING__="";</script>
   <script defer src="../assets/analytics.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/engines.html#article","headline":"Engines: Choosing the Agent's Brain","name":"Engines: Choosing the Agent's Brain","description":"Select and configure Copilot, Claude, Codex, Gemini, or Pi, control CLI/model selection, and distinguish portable intent from engine-specific runtime requirements.","url":"https://aw.isainative.dev/chapters/engines.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.2","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v0.88.7","url":"https://github.com/github/gh-aw/releases/tag/v0.88.7"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Individual (one workflow)","keywords":"engine: field, Copilot engine, Claude engine, Codex engine, Gemini engine, Pi engine, model selection, model / engine.model precedence, authentication and tool portability"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/engines.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Individual (one workflow)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"Engines: Choosing the Agent's Brain","item":"https://aw.isainative.dev/chapters/engines.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/engines.html#article","headline":"Engines: Choosing the Agent's Brain","name":"Engines: Choosing the Agent's Brain","description":"Compare the six built-in engines, choose between model routing and pinning, and distinguish portable intent from engine-specific runtime requirements.","url":"https://aw.isainative.dev/chapters/engines.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.3","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v1.4.8","url":"https://github.com/github/gh-aw/releases/tag/v1.4.8"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Individual (one workflow)","keywords":"engine: field, Copilot engine, Claude engine, Codex engine, Gemini engine (deprecated), Pi engine, Agy engine (experimental), model routing and pinning, model / engine.model precedence, authentication and tool portability"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/engines.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Individual (one workflow)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"Engines: Choosing the Agent's Brain","item":"https://aw.isainative.dev/chapters/engines.html"}]}]}</script>
 </head>
 <body class="chapter-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -99,10 +99,10 @@
 
     <div class="content-shell">
       <header class="chapter-header">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 5 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.2</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 5 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.3</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></nav>
         <p class="fm"><span class="fm-k">chapter:</span> <span class="fm-v">05</span><span class="fm-sep">·</span><span class="fm-k">part:</span> <span class="fm-v">The Individual (one workflow)</span></p>
         <h1>Engines: Choosing the Agent&#x27;s Brain</h1>
-        <p class="lead">Select and configure Copilot, Claude, Codex, Gemini, or Pi, control CLI/model selection, and distinguish portable intent from engine-specific runtime requirements.</p>
+        <p class="lead">Compare the six built-in engines, choose between model routing and pinning, and distinguish portable intent from engine-specific runtime requirements.</p>
       </header>
 
       <main id="main-content" class="chapter-main" tabindex="-1">
@@ -125,9 +125,10 @@
             <li>Copilot engine</li>
             <li>Claude engine</li>
             <li>Codex engine</li>
-            <li>Gemini engine</li>
+            <li>Gemini engine (deprecated)</li>
             <li>Pi engine</li>
-            <li>model selection</li>
+            <li>Agy engine (experimental)</li>
+            <li>model routing and pinning</li>
             <li>model / engine.model precedence</li>
             <li>authentication and tool portability</li>
             </ul>
@@ -143,8 +144,8 @@
         <section class="chapter-section" data-section="objective">
           <h2 id="objective"><a class="anchor-link" href="#objective" aria-label="Link to Objective section">Objective</a></h2>
           <div class="section-content" data-content-slot="objective">
-<p>By the end of this chapter you can <strong>select and configure one of gh-aw's five built-in engines</strong>, control its CLI version and model selection, and distinguish portable workflow intent from engine-specific runtime requirements.</p>
-  <p>This chapter targets the inspected <strong>gh aw v0.88.7</strong> (<a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">fixed release</a>). We keep the Repo Assistant's triage mission and its existing Claude example, then examine what swapping its brain does &mdash; and does not &mdash; preserve.</p>
+<p>By the end of this chapter you can <strong>select and configure one of gh-aw's six built-in engines</strong>, control its CLI version and model selection, and distinguish portable workflow intent from engine-specific runtime requirements.</p>
+  <p>This chapter targets <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8"><strong>gh aw v1.4.8</strong></a>. We'll switch the Repo Assistant from Copilot to Claude and see what changes even when the task stays the same.</p>
           </div>
         </section>
         <section class="chapter-section" data-section="concept-engine-neutral-by-design">
@@ -153,9 +154,9 @@
 <p>A workflow has two separable parts: <strong>what you want done</strong> (the Markdown intent and the safe-outputs boundary) and <strong>who does the thinking</strong> (the coding-agent CLI and the model it invokes). gh-aw keeps these apart on purpose. The engine is a <em>pluggable</em> component, so you can reuse the task and governed-output pattern without tying them to a vendor's API.</p>
 
   <h3 id="portable-intent">Why decouple the brain?</h3>
-  <p>Tying automation to one vendor's model is a bet you might regret. Prices change, your org standardizes on a provider you already pay for, or a model you depend on is deprecated. Keeping the task separate reduces the rewrite. But <strong>portable intent is not an interchangeable security contract</strong>: changing engines may require different authentication, tools, model names, and network access (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/engines.md">AI Engines at v0.88.7</a>).</p>
+  <p>Tying automation to one vendor's model is a bet you might regret. Prices change, your org standardizes on a provider you already pay for, or a model you depend on is deprecated. Keeping the task separate reduces the rewrite. But <strong>portable intent is not an interchangeable security contract</strong>: changing engines may require different authentication, tools, model names, and network access (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md">AI Engines at v1.4.8</a>).</p>
   <p>This is the same &ldquo;prose is the source&rdquo; idea from <a class="xref" href="anatomy-and-compile-model.html">Chapter 3</a>, viewed from the other side. Your intent can <em>survive</em> a change of engine, while you recompile and review the runtime that implements it. The event-driven mission from <a class="xref" href="triggers.html">Chapter 4</a> need not change just because the agent does.</p>
-  <p>Keep three choices separate: the <strong>engine</strong> supplies the tool-using agent, its <strong>CLI version</strong> is an executable dependency, and its <strong>model</strong> supplies inference. The <a href="#engine-version-and-model">version and model settings</a> let you control these independently. Pinning a CLI reduces dependency drift; controlling model selection makes comparisons more meaningful. Neither makes inference deterministic. Cost also has separate scopes: main-agent inference, threat detection, and Actions compute are not one budget (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/billing.md">billing</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/threat-detection.md#detection-budget">detection budget</a>).</p>
+  <p>Keep three choices separate: the <strong>engine</strong> supplies the tool-using agent, its <strong>CLI version</strong> is an executable dependency, and its <strong>model</strong> supplies inference. The <a href="#engine-version-and-model">version and model settings</a> let you control these independently. Pinning a CLI reduces dependency drift; controlling model selection makes comparisons more meaningful. Neither makes inference deterministic. Cost also has separate scopes: main-agent inference, threat detection, and Actions compute are not one budget (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/billing.md">billing</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/threat-detection.md#detection-budget">detection budget</a>).</p>
   <aside class="callout callout--leader" aria-label="Leader takeaway">
     <p class="callout-title">Leader lens: portable intent, reviewed migration</p>
     <p>Engine-neutrality is a procurement and risk hedge. Start with an approved provider and reuse the task descriptions when your needs change. Still budget for identity setup, security review, and representative live evaluation before moving a fleet. Portability reduces migration work; it does not eliminate it.</p>
@@ -165,77 +166,68 @@
         <section class="chapter-section" data-section="in-gh-aw-the-engine-field-and-its-options">
           <h2 id="in-gh-aw-the-engine-field-and-its-options"><a class="anchor-link" href="#in-gh-aw-the-engine-field-and-its-options" aria-label="Link to In gh-aw: the engine: field and its options section">In gh-aw: the engine: field and its options</a></h2>
           <div class="section-content" data-content-slot="in-gh-aw-the-engine-field-and-its-options">
-<p>The <code>engine:</code> frontmatter field implements that separation of <a href="#portable-intent">portable intent</a> from execution: it selects the coding agent that interprets your Markdown. Copilot is the default, so its selection can be omitted (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/engines.md#built-in-ai-engines">built-in engines</a>).</p>
+<p>The <code>engine:</code> frontmatter field implements that separation of <a href="#portable-intent">portable intent</a> from execution: it selects the coding agent that interprets your Markdown. Copilot is the default, so its selection can be omitted (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md#built-in-ai-engines">built-in engines</a>).</p>
   <figure class="code">
     <figcaption>Frontmatter excerpt &mdash; the selection used in Chapter 2's complete triage source</figcaption>
     <pre><code class="language-yaml">engine: copilot</code></pre>
   </figure>
 
-  <h3>The five built-in engines</h3>
-  <p>The target lists <strong>Copilot, Claude, Codex, Gemini, and Pi</strong> as built-ins. Authentication below is for inference, not permission to write to the repository. Store static keys as Actions secrets, never literal values in a workflow (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/auth.mdx">authentication</a>).</p>
+  <h3>The six built-in engines</h3>
+  <p>Which service sees the issue text? The CLI name alone doesn't tell you. Both Claude and Codex can use GitHub Copilot inference instead of their native providers. Check the provider, its credentials and its data-handling terms before deploying. Store static keys as Actions secrets, never literal values in a workflow (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/auth.mdx">authentication</a>).</p>
   <table>
-    <caption>v0.88.7 built-ins: standard live-run authentication paths and compiled CLI defaults before overrides</caption>
+    <caption>v1.4.8 built-ins: main-agent authentication options and CLI versions observed in strict-compiled locks</caption>
     <thead>
       <tr><th scope="col">Engine</th><th scope="col"><code>engine:</code></th><th scope="col">Inference authentication</th><th scope="col">CLI default</th></tr>
     </thead>
     <tbody>
-      <tr><td>GitHub Copilot CLI <strong>(default)</strong></td><td><code>copilot</code></td><td>Org-billed Actions token with <code>copilot-requests: write</code>, or <code>COPILOT_GITHUB_TOKEN</code></td><td><code>1.0.80</code></td></tr>
-      <tr><td>Claude Code (Anthropic)</td><td><code>claude</code></td><td><code>ANTHROPIC_API_KEY</code> or Anthropic WIF</td><td><code>2.1.247</code></td></tr>
-      <tr><td>OpenAI Codex</td><td><code>codex</code></td><td><code>CODEX_API_KEY</code> or <code>OPENAI_API_KEY</code>; the former takes precedence when both are present</td><td><code>0.150.1</code></td></tr>
-      <tr><td>Google Gemini CLI</td><td><code>gemini</code></td><td><code>GEMINI_API_KEY</code> or Google WIF</td><td><code>0.55.1</code></td></tr>
-      <tr><td>Pi</td><td><code>pi</code></td><td>Copilot authentication by default; provider-specific key for an Anthropic or OpenAI/Codex model</td><td><code>0.84.3</code></td></tr>
+      <tr><td>GitHub Copilot CLI <strong>(default)</strong></td><td><code>copilot</code></td><td>Org-billed Actions token with <code>copilot-requests: write</code>, or <code>COPILOT_GITHUB_TOKEN</code></td><td><code>1.0.115</code></td></tr>
+      <tr><td><a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines/claude.md">Claude Code</a></td><td><code>claude</code></td><td>Anthropic by default: <code>ANTHROPIC_API_KEY</code> or Anthropic WIF; Copilot optional</td><td><code>2.1.332</code></td></tr>
+      <tr><td><a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines/codex.md">OpenAI Codex</a></td><td><code>codex</code></td><td>OpenAI by default: <code>CODEX_API_KEY</code>, <code>OPENAI_API_KEY</code> or OpenAI WIF; Copilot optional</td><td><code>0.172.0</code></td></tr>
+      <tr><td><a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines/gemini.md">Gemini CLI</a> (deprecated)</td><td><code>gemini</code></td><td><code>GEMINI_API_KEY</code> or Google WIF</td><td><code>0.64.0</code></td></tr>
+      <tr><td><a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines/pi.md">Pi</a></td><td><code>pi</code></td><td>Copilot by default; provider-specific keys for Anthropic, OpenAI/Codex or Google</td><td><code>1.6.1</code></td></tr>
+      <tr><td><a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines/agy.md">Agy</a> (experimental)</td><td><code>agy</code></td><td><code>GEMINI_API_KEY</code> only; Linux x64</td><td><code>1.3.6</code></td></tr>
     </tbody>
   </table>
-  <p>These versions come from the target's <a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/constants/version_constants.go">version constants</a> and compiled defaults, not a live query for the newest CLI releases.</p>
-  <p>OpenCode, Aider, Crush, Cursor, DeepSeek Harness, Kiro, and Pydantic AI integrations are <strong>unsupported samples</strong>, with no gh-aw compatibility or maintenance commitment. Other integrations need an owner-maintained definition imported at a pinned tag or commit, and object-form <code>engine.id</code> matching that definition. There is no arbitrary scalar <code>engine: custom</code>. Treat such imports as dependencies to review, as in <a class="xref" href="reuse-and-memory.html">Chapter 11</a> (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/engines.md#shared-imported-engines">imported-engine contract</a>).</p>
+  <p>We compiled the Chapter 2 source and scratch copies changing only the engine, then read <code>engine_versions</code> from each lock. The tagged Codex and Pi reference pages list different defaults; the table follows the v1.4.8 executable. These are compiler selections, not recommended pins or evidence of installed software.</p>
+  <p>Imported definitions and <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/third-party-agent.md#unsupported-engine-samples">unsupported samples</a> such as OpenCode and Aider aren't additional built-ins. Review and pin the imported definition, then match its ID with object-form <code>engine.id</code>. See <a class="xref" href="reuse-and-memory.html">Chapter 11</a> for dependency review.</p>
 
   <h3 id="engine-version-and-model">The object form: version and model</h3>
   <p>When you need more than the default, <code>engine:</code> becomes an object. Its <code>version</code> selects a CLI release; its <code>model</code> selects the model for that engine. They control different sources of change:</p>
   <figure class="code">
-    <figcaption>Frontmatter excerpt from <code>examples/ch05/repo-assistant-claude.md</code> &mdash; the existing CLI and model pins, unchanged</figcaption>
+    <figcaption>Frontmatter excerpt from <code>examples/ch05/repo-assistant-claude.md</code> &mdash; compiler-selected CLI, explicit model alias</figcaption>
     <pre><code class="language-yaml">engine:
   id: claude
-  version: "2.1.70"
-  model: claude-sonnet-4.5</code></pre>
+  model: sonnet</code></pre>
   </figure>
-  <p><strong>Omitted version does not mean &ldquo;always install latest.&rdquo;</strong> The table records compiler defaults; Copilot's target installer can also select a compatible cached CLI at runtime before using its fallback. An explicit <code>engine.version</code> overrides that selection, an expression-backed version resolves at runtime, and a custom <code>engine.command</code> can bypass normal CLI installation. Review the generated install steps and runtime inputs, not just the metadata (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/workflow/copilot_engine_installation.go">target installation logic</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/engines.md#pinning-a-specific-engine-version">version configuration</a>).</p>
-  <p>Use deliberate dependency updates rather than <code>version: latest</code>. The explicit Claude <code>2.1.70</code> pin still compiles on v0.88.7 and is retained here; that is not an endorsement that it is the best operational pin today. Pinning improves repeatability, but does not by itself certify supply-chain safety or model availability.</p>
+  <p><strong>Omitting the version doesn't mean &ldquo;install latest.&rdquo;</strong> Review the compiled CLI selection and installation steps. To override a supported release, set <code>engine.version</code> and recompile. Separately, <code>sonnet</code> is an alias resolved against the provider's live catalog, not a fixed model ID. If you need an exact model, check the provider's available IDs and fallback policy first (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md#pinning-a-specific-engine-version">version configuration</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md#model-aliases">aliases</a>).</p>
+  <p>Don't confuse <a class="xref" href="triggers.html#cooldown">trigger cooldown</a> with <code>engine.cooldown</code>. The latter sets a minimum release age in days, normally three. A known too-new literal release fails compilation. If the compiler can't verify publication metadata, it warns instead. Verify the age manually before running; a green compile hasn't done that for you (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md#engine-release-age-cooldown">release-age checks</a>).</p>
 
   <h3>Top-level model selection and per-engine precedence</h3>
-  <p>The target adds a top-level <code>model</code> field, letting you express model selection alongside a simple engine selection:</p>
-  <!-- Syntax evidence: the supplied v0.88.7 model-top-level.md and model-precedence.md
-       complete probes passed strict compilation plus validation and emitted strict target locks.
-       Only configuration excerpts are reproduced; their noop-only diagnostic bodies
-       are not published as no-write recipes. See framework-delta.md F03. -->
+  <p>What if you want a different model for a one-line question and a complicated bug? Experimental <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/model-routing.md">model routing</a> through the Agentic Workflow Firewall (AWF) chooses a model and reasoning effort per run, not per message. Request it explicitly like this:</p>
   <figure class="code">
-    <figcaption>Configuration excerpt &mdash; top-level model selection, compile-checked in the v0.88.7 <code>model-top-level.md</code> probe; not a complete workflow</figcaption>
+    <figcaption>Configuration excerpt &mdash; explicit routing, strict-compiled in a Chapter 2 scratch variant</figcaption>
     <pre><code class="language-yaml">engine: copilot
-model: auto</code></pre>
+model: router</code></pre>
   </figure>
-  <p><strong><code>engine.model</code> remains valid and wins when both scopes are set.</strong> An interim deprecation was reversed: the target restores the per-engine override rather than requiring you to remove it (<a href="https://github.com/github/gh-aw/commit/b588b670994c62e6ac5c2b642e15098bcfedc4f7">override restoration</a>).</p>
-  <figure class="code">
-    <figcaption>Configuration excerpt &mdash; the v0.88.7 <code>model-precedence.md</code> probe emits <code>claude-sonnet-4.6</code>, not <code>auto</code>; not a complete workflow</figcaption>
-    <pre><code class="language-yaml">model: auto
-engine:
-  id: copilot
-  model: claude-sonnet-4.6</code></pre>
-  </figure>
-  <p>With no explicit Copilot model, the generated fallback is now <code>auto</code>, after configured runtime model variables, rather than v0.81.6's <code>claude-sonnet-4.6</code> (<a href="https://github.com/github/gh-aw/commit/6058f2272599aed5fe00cbd9d572ca89298cf3ea">fallback change</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/environment-variables.md#model-override-variables">runtime overrides</a>). Automatic selection does not hold the effective model or its cost constant. The probes establish syntax and precedence, not access to a named model or measured performance.</p>
+  <p><strong>Which choice wins?</strong> In another strict compile we kept the top-level <code>model: router</code> but changed the Copilot engine to object form with <code>engine.model: sonnet</code>. The lock recorded <code>GH_AW_INFO_MODEL: "sonnet"</code>. The engine setting wins. Remove it if you intend the top-level selection to apply.</p>
+  <p><strong>Omit both choices</strong> and eligible GitHub Copilot inference workflows on AWF v0.29.21 or newer route by default with <code>goal: cost</code> and <code>mode: auto</code>. That includes the Chapter 2 workflow and Pi on Copilot. For Claude or Codex, select <code>engine.model-provider: github</code> to use this implicit route. Simply granting billing permission doesn't switch providers. Native Anthropic and OpenAI don't route by default; native Codex has no gh-aw default model. Choose one, configure overrides or request supported routing explicitly (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md#default-model-routing">routing eligibility</a>).</p>
+  <p>Look for <code>GH_AW_MODEL_ROUTING</code> in the Chapter 2 lock. Nonempty <code>vars.GH_AW_MODEL_AGENT_COPILOT</code> or, next, <code>vars.GH_AW_DEFAULT_MODEL_COPILOT</code> bypass implicit routing. Claude and Codex have equivalent engine-specific variables; Pi has no such bypass. These variables don't displace an explicit <code>model: router</code>. To opt out, omit the model and set top-level <code>model-routing: false</code> (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/environment-variables.md">runtime overrides</a>).</p>
+  <p>Don't copy the internal mode into your source. Authored main-agent <code>model: auto</code> and <code>model: copilot/auto</code> are deprecated. Use <code>router</code> for eligible routing, preserving the GitHub provider where needed, or select a supported model. A routing shortlist narrows the main agent's candidates; it isn't a policy on every request or a spending cap (<a class="xref" href="governance-and-finops.html">Chapter 13</a>).</p>
 
   <h3>Authentication is part of the engine contract</h3>
-  <p>For <strong>Copilot organization billing</strong>, your organization needs a Copilot subscription and the policy allowing Copilot CLI usage billed to the organization. You must explicitly declare <code>copilot-requests: write</code> under top-level <code>permissions:</code>, recompile, and deploy the updated lock. The compiler does not add this permission to arbitrary source. In this mode the Actions token authenticates inference and the PAT is ignored for inference; it is not a fallback if org access fails. This permission does not grant repository writes (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/billing.md">billing prerequisites</a>).</p>
-  <p>For the <strong>personal/seat path</strong>, store a fine-grained PAT in <code>COPILOT_GITHUB_TOKEN</code>: resource owner your user account, account permission <strong>Copilot Requests: Read</strong>, and an account with Copilot entitlement. <code>GH_AW_GITHUB_TOKEN</code> is a separate GitHub-operations fallback, not a substitute for Copilot inference authentication. Activation rejects OAuth tokens beginning <code>gho_</code> in either secret; do not reuse an interactive CLI session token. Claude's <code>CLAUDE_CODE_OAUTH_TOKEN</code> is unsupported and ignored, not a substitute for <code>ANTHROPIC_API_KEY</code> (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/auth.mdx">token types and scopes</a>).</p>
-  <p>For <strong>Pi</strong>, unprefixed or <code>copilot/</code> models use Copilot authentication; <code>anthropic/</code> uses the Anthropic key, and <code>openai/</code> or <code>codex/</code> uses the OpenAI/Codex key. But Pi's <strong>default threat detector still runs on Copilot</strong>, regardless of the main model's provider. The target <code>engine: pi</code> probe passes with a warning: without the org-billing permission, detection needs <code>COPILOT_GITHUB_TOKEN</code>. Another provider's key alone is not enough (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/engines/pi.md#authenticating-threat-detection">Pi detection authentication</a>).</p>
+  <p>For <strong>Copilot organization billing</strong>, you need an organization-owned repository, a Copilot subscription, the policy allowing organization-billed CLI usage and an Actions token with Copilot access. Explicitly declare <code>copilot-requests: write</code> under top-level <code>permissions:</code>, recompile, and deploy the updated lock. In this mode the Actions token authenticates inference and the PAT is ignored; it isn't a fallback if org access fails. This permission doesn't grant repository writes (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/billing.md">billing prerequisites</a>).</p>
+  <p>For the <strong>personal/seat path</strong>, store a fine-grained PAT in <code>COPILOT_GITHUB_TOKEN</code>: resource owner your user account, account permission <strong>Copilot Requests: Read</strong>, and an account with Copilot entitlement. <code>GH_AW_GITHUB_TOKEN</code> is a separate GitHub-operations fallback, not a substitute for Copilot inference authentication. Activation rejects OAuth tokens beginning <code>gho_</code> in either secret; do not reuse an interactive CLI session token. Claude's <code>CLAUDE_CODE_OAUTH_TOKEN</code> is unsupported and ignored, not a substitute for <code>ANTHROPIC_API_KEY</code> (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/auth.mdx">token types and scopes</a>).</p>
+  <p>For <strong>Pi</strong>, unprefixed or <code>copilot/</code> models use Copilot; <code>anthropic/</code>, <code>openai/</code> or <code>codex/</code>, and <code>google/</code> use the corresponding provider key. Pi's <strong>default threat detector still uses Copilot</strong>. Our Pi probe warned that detection needed <code>COPILOT_GITHUB_TOKEN</code> without org billing. The Gemini and Agy probes also emitted Copilot detection steps. Check both jobs before deciding which secrets you need (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines/pi.md#providers-and-authentication">Pi providers and authentication</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/threat-detection.md">threat detection</a>).</p>
   <aside class="callout callout--note" aria-label="Optional advanced identity integration">
     <p class="callout-title">Optional: federated identity, not a runnable recipe here</p>
-    <p>Workload Identity Federation (WIF) exchanges GitHub OIDC identity for short-lived provider credentials. Claude requires an Anthropic federation rule and the matching organization, workspace, and service-account identifiers. Gemini requires a Google Cloud WIF pool/provider, a service account with Vertex AI User permissions, and permission to impersonate it. Both require the appropriate <code>engine.auth</code> configuration and <code>id-token: write</code> under <code>permissions:</code>; have your identity administrator scope trust to the intended repository and workflow. Follow the <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/auth.mdx">tagged authentication reference</a>. These integrations have not been live-run verified here, and the preserved Claude recipe uses the static-key path.</p>
+    <p>Workload Identity Federation (WIF) exchanges GitHub OIDC identity for short-lived provider credentials. Claude requires an Anthropic federation rule and the matching organization, workspace, and service-account identifiers. Gemini requires a Google Cloud WIF pool/provider, a service account with Vertex AI User permissions, and permission to impersonate it. Both require the appropriate <code>engine.auth</code> configuration and <code>id-token: write</code> under <code>permissions:</code>; have your identity administrator scope trust to the intended repository and workflow. Follow the <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/auth.mdx">tagged authentication reference</a>. These integrations have not been live-run verified here, and the preserved Claude recipe uses the static-key path.</p>
   </aside>
           </div>
         </section>
         <section class="chapter-section" data-section="when-to-pick-which-engine-capability-cost-availability">
           <h2 id="when-to-pick-which-engine-capability-cost-availability"><a class="anchor-link" href="#when-to-pick-which-engine-capability-cost-availability" aria-label="Link to When to pick which engine (capability, cost, availability) section">When to pick which engine (capability, cost, availability)</a></h2>
           <div class="section-content" data-content-slot="when-to-pick-which-engine-capability-cost-availability">
-<p>Choose by the task's required capabilities, your approved identity path, and provider access &mdash; then evaluate cost. The <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/engines.md#engine-feature-comparison">target feature matrix</a> gives useful starting points, not a quality ranking:</p>
+<p>Choose by the task's required capabilities, your approved identity path, and provider access &mdash; then evaluate cost. The <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md#engine-feature-comparison">target feature matrix</a> gives useful starting points, not a quality ranking:</p>
   <table>
     <thead>
       <tr><th scope="col">Consider&hellip;</th><th scope="col">When&hellip;</th></tr>
@@ -244,36 +236,36 @@ engine:
       <tr><td><strong>Copilot</strong> (default)</td><td>you need native custom-agent selection (<code>engine.agent</code>) or continuation mode (<code>max-continuations</code>), and have a working Copilot authentication path.</td></tr>
       <tr><td><strong>Claude</strong></td><td>Anthropic is already an approved provider and Claude's tool support fits your task.</td></tr>
       <tr><td><strong>Codex</strong></td><td>OpenAI access fits your tooling or budget, and the workflow does not depend on per-command Bash allowlisting.</td></tr>
-      <tr><td><strong>Gemini</strong></td><td>Google's identity path fits your organization; per-command Bash restrictions are supported.</td></tr>
-      <tr><td><strong>Pi</strong></td><td>you want provider selection behind one CLI and can accommodate proxy-based tools rather than native MCP integration, plus Copilot authentication for the default detector.</td></tr>
+      <tr><td><strong>Gemini</strong></td><td>you maintain an existing Gemini CLI workflow. It's deprecated but supported, with no announced removal date or automatic migration.</td></tr>
+      <tr><td><strong>Pi</strong></td><td>you want provider selection and native MCP through the managed gateway, with Copilot authentication for the default detector.</td></tr>
+      <tr><td><strong>Agy</strong></td><td>you're evaluating an experimental Linux x64 workflow with a Gemini API key. It's not a drop-in Gemini replacement: no Google WIF, and native shell, editing and web tools can't be disabled.</td></tr>
     </tbody>
   </table>
-  <p><strong>Turn limits are not a reason to choose Claude alone.</strong> Top-level <code>max-turns</code> is the cross-engine invocation cap enforced by the Agentic Workflow Firewall (AWF) proxy, with a built-in fallback of <code>500</code>. The deprecated nested <code>engine.max-turns</code> alias is Claude-specific; do not generalize it to other engines. Top-level <code>max-ai-credits</code> also works across engines, with a main-agent fallback of <code>1000</code> AIC before overrides. Detection has its own budget, and Actions compute is billed separately: this is not a complete bill cap (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md">scoped defaults</a>; <a class="xref" href="governance-and-finops.html">Chapter 13</a>).</p>
+  <p><strong>Turn limits aren't universal.</strong> Top-level <code>max-turns</code> defaults to <code>500</code> on supporting engines; Agy doesn't support it. The deprecated nested <code>engine.max-turns</code> is Claude-specific. Agy does support credit limits. The main-agent <code>max-ai-credits</code> fallback is <code>1000</code> AIC before overrides. Detection has its own budget and Actions compute is billed separately (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md#engine-feature-comparison">engine limits</a>; <a class="xref" href="governance-and-finops.html">Chapter 13</a>).</p>
 
   <h3>When <em>not</em> to fiddle with engines</h3>
   <ul>
     <li><strong>Don't switch without a concrete need.</strong> Start with the smallest supported configuration your team can authenticate. Clear instructions and appropriate tools still need attention even when you change the brain.</li>
-    <li><strong>Don't discard enforcement to get a green compile.</strong> A strict Codex workflow with a restricted <code>tools.bash</code> command list is rejected because Codex would ignore that restriction at runtime. If the allowlist matters, choose Copilot, Claude, or Gemini; do not remove it or weaken strict mode (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/engines.md#engine-feature-comparison">engine enforcement matrix</a>; <a class="xref" href="tools-and-mcp.html">Chapter 8</a>).</li>
-    <li><strong>Don't assume the same YAML means the same runtime.</strong> Recheck authentication, tool transport and enforcement, model identifiers, and effective network paths. Keeping <code>network: defaults</code> in the source does not establish equivalent provider access or egress behavior (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/engines.md">engine setup contracts</a>).</li>
-    <li><strong>Don't call an engine swap a model experiment.</strong> With <code>auto</code>, an unchanged prompt need not use the same model. For a deliberate comparison, select a model your account supports, control the other inputs, and record actual model and usage evidence using <a class="xref" href="observability-and-debugging.html">Chapter 12</a>. This chapter reports no live model or cost comparison.</li>
+    <li><strong>Don't discard enforcement to get a green compile.</strong> Codex can disable shell execution but can't enforce a per-command Bash allowlist. Agy doesn't support one either. If you need that control, consider Copilot, Claude or Pi; don't remove the restriction or weaken strict mode (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md#engine-feature-comparison">engine enforcement matrix</a>; <a class="xref" href="tools-and-mcp.html">Chapter 8</a>).</li>
+    <li><strong>Don't assume the same YAML means the same runtime.</strong> Recheck authentication, tool transport and enforcement, model identifiers, and effective network paths. Keeping <code>network: defaults</code> in the source does not establish equivalent provider access or egress behavior (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md">engine setup contracts</a>).</li>
+    <li><strong>Don't call an engine swap a model experiment.</strong> With routing or an alias, an unchanged prompt need not use the same model. For a deliberate comparison, select a model your account supports, control the other inputs, and record actual model and usage evidence using <a class="xref" href="observability-and-debugging.html">Chapter 12</a>. This chapter reports no live model or cost comparison.</li>
   </ul>
           </div>
         </section>
         <section class="chapter-section" data-section="worked-example-switching-the-repo-assistant-s-engine">
           <h2 id="worked-example-switching-the-repo-assistant-s-engine"><a class="anchor-link" href="#worked-example-switching-the-repo-assistant-s-engine" aria-label="Link to Worked example: switching the Repo Assistant&#x27;s engine section">Worked example: switching the Repo Assistant&#x27;s engine</a></h2>
           <div class="section-content" data-content-slot="worked-example-switching-the-repo-assistant-s-engine">
-<p>Let's make portable intent concrete. The Claude Repo Assistant carries the same triage mission as <a class="xref" href="your-first-workflow.html">Chapter 2</a>: request one comment and at most one allowed label. We retain its task instructions and YAML, including CLI <code>2.1.70</code> and model <code>claude-sonnet-4.5</code>. This is an engine-selection illustration, not a controlled same-prompt comparison between engines.</p>
+<p>Let's switch to Claude on Anthropic inference. As in <a class="xref" href="your-first-workflow.html">Chapter 2</a>, the brief asks for one comment and at most one allowed label on a new issue, and a <code>noop</code> on manual dispatch. Use the complete <code>examples/ch05/repo-assistant-claude.md</code> file, including its brief.</p>
 
   <figure class="code">
-    <figcaption>Frontmatter excerpt from <code>examples/ch05/repo-assistant-claude.md</code> &mdash; unchanged YAML; prior source verification: strict compilation PASS on v0.88.7 with a restricted-secret review warning; use the complete Markdown source, not this excerpt alone</figcaption>
+    <figcaption>Frontmatter excerpt from <code>examples/ch05/repo-assistant-claude.md</code> &mdash; delimiters and body omitted; live execution needs an Anthropic API key</figcaption>
     <pre><code class="language-yaml">on:
   issues:
     types: [opened]
   workflow_dispatch:
 engine:
   id: claude
-  version: "2.1.70"
-  model: claude-sonnet-4.5
+  model: sonnet
 permissions:
   contents: read
   issues: read
@@ -283,26 +275,20 @@ safe-outputs:
     max: 1
   add-labels:
     allowed: [bug, enhancement, question, documentation]
-    max: 1</code></pre>
+    max: 1
+    max-labels: 1</code></pre>
   </figure>
 
   <p>In the configuration, the scalar <code>engine: copilot</code> becomes the Claude object. The triggers, read-only repository permissions, declared <code>network: defaults</code>, and explicit safe-output limits remain the same. The <em>declared task boundary</em> survives; that does not make the engine's authentication or generated runtime identical.</p>
 
-  <p>Reproduce compilation with the fixed v0.88.7 installation from Chapter 2, using a scratch Git checkout so generated locks and compiler side files stay out of your deployment until review:</p>
+  <p>Copy the complete file into <code>.github/workflows/</code> in a scratch Git repository. Use the fixed v1.4.8 installation from Chapter 2:</p>
   <figure class="code">
     <figcaption>Reproduction commands &mdash; check the installed target, then compile strictly without approving changes</figcaption>
     <pre><code class="language-bash">gh aw version
-# Expected: gh aw version v0.88.7
-gh aw compile examples/ch05/repo-assistant-claude.md --strict --validate --no-check-update</code></pre>
+gh aw compile repo-assistant-claude --strict --no-check-update</code></pre>
   </figure>
-  <p>The supplied target verification predates the explanatory-footer correction; the YAML and task instructions are unchanged. That run exited successfully and emitted a lock with <code>compiler_version: v0.88.7</code>, <code>strict: true</code>, Claude CLI <code>2.1.70</code>, and model <code>claude-sonnet-4.5</code>. It also emitted this warning on stderr, even though the JSON result's warnings array was empty:</p>
-  <figure class="code">
-    <figcaption>Selected stderr excerpt from the v0.88.7 strict + validate run &mdash; the warning remains part of the verification result</figcaption>
-    <pre><code class="language-text">examples\ch05\repo-assistant-claude.md: warning: safe update mode detected unapproved changes
-
-New restricted secret(s):
-  - ANTHROPIC_API_KEY</code></pre>
-  </figure>
+  <p>Search the emitted lock for <code>engine_versions</code>, <code>ANTHROPIC_MODEL</code> and <code>Validate ANTHROPIC_API_KEY secret</code>. Our strict compile succeeded, selecting Claude CLI <code>2.1.332</code> and <code>sonnet</code>, with routing disabled. Compare that with Chapter 2's runtime choice. The alias isn't evidence of the exact model a live request would use.</p>
+  <p>We also saw three kinds of warning: <code>CTR-002</code> for the generated setup action, an unavailable release-age check for Claude, and a safe-update warning naming <code>ANTHROPIC_API_KEY</code> as a new restricted secret. Verify the action references and release age before running. The warnings can depend on metadata availability and the previous lock.</p>
   <aside class="callout callout--builder" aria-label="Builder detail">
     <p class="callout-title">Builder detail: a passing compile still needs secret review</p>
     <p>Switching engines can introduce a new credential exposure. The safe-update warning asks you to review that change; it does not validate the key or approve its use. Retain the warning, check the intended provider and credential/network boundaries, and route unresolved concerns to a human reviewer. Do not automatically approve changes to clear the output. See <a class="xref" href="defense-in-depth.html">Chapter 7</a> for the security model.</p>
@@ -310,7 +296,7 @@ New restricted secret(s):
   <aside class="callout callout--note" aria-label="Compile evidence and live-run prerequisites">
     <p class="callout-title">Compile-tested, not live-run certified</p>
     <p>Compilation invoked no engine and needed no Anthropic key. That does <em>not</em> mean compilation is universally offline: dependency resolution and validation can use the network, as discussed in <a class="xref" href="anatomy-and-compile-model.html">Chapter 3</a>.</p>
-    <p>A live run still needs a valid <code>ANTHROPIC_API_KEY</code>, provider access to the requested model, and an Issues-enabled deployment repository with the allowed labels already present. The book repository has Issues disabled; the target compatibility check also used an Issues-enabled reference context, not a live deployment. Test the issue-triggered mission with an issue event &mdash; manual dispatch alone supplies no triggering issue. Missing credentials limit live-run verification, not the strict-compilation requirement.</p>
+    <p>A live run needs a valid <code>ANTHROPIC_API_KEY</code>, access to a matching model, and a practice repository with Actions and Issues enabled and the allowed labels present. Deploy this instead of the Chapter 2 triager, not alongside it, then open a test issue. Manual dispatch supplies no triggering issue. We didn't perform either live test.</p>
   </aside>
           </div>
         </section>
@@ -320,10 +306,10 @@ New restricted secret(s):
 <p>You can now choose and configure the agent's brain with confidence:</p>
   <ul>
     <li><strong>Intent and the governed-output pattern are portable.</strong> Authentication, tool enforcement, network paths, and model behavior still need review when an engine changes.</li>
-    <li>The five target built-ins are <strong>Copilot</strong> (default), <strong>Claude</strong>, <strong>Codex</strong>, <strong>Gemini</strong>, and <strong>Pi</strong>. Imported samples have a separate owner-maintained support contract.</li>
-    <li>CLI version and model are different choices. The compiler has version defaults; explicit pins and runtime inputs affect reproducibility. Top-level <code>model</code> is available, <code>engine.model</code> wins per-engine precedence, and omitted Copilot model selection now falls back to <code>auto</code>.</li>
-    <li>Top-level <code>max-turns</code> works across engines; the deprecated nested alias remains Claude-specific. Choose an engine that enforces the restrictions your workflow needs, and budget for detection and Actions separately.</li>
-    <li>The Claude configuration's prior verification <strong>passed strict compilation with a secret-review warning</strong>. That is evidence of compiler compatibility, not approval of a credential, a model-availability check, or a successful live run.</li>
+    <li>The six built-ins are Copilot (default), Claude, Codex, Gemini (deprecated), Pi and Agy (experimental). Imported samples are separate dependencies.</li>
+    <li>CLI version, provider and model are different choices. <code>engine.model</code> wins over top-level <code>model</code>. Eligible Copilot inference workflows can route implicitly; use <code>model: router</code> to request routing explicitly.</li>
+    <li>Choose an engine that enforces the restrictions you need. Agy doesn't support <code>max-turns</code>. Budget for detection and Actions separately.</li>
+    <li>The Claude example <strong>passed strict compilation with warnings</strong>. That isn't approval of a credential, a model-availability check or a successful live run.</li>
   </ul>
   <p><strong>What's next.</strong> That's Part I complete: you can author, compile, trigger, and power a workflow. But so far the Repo Assistant only ever <em>proposed</em> writes through <code>safe-outputs:</code> without our examining how. In <a class="xref" href="safe-outputs.html">Chapter 6: Safe Outputs</a> &mdash; the opening of Part II &mdash; we open that boundary and see how permission-separated jobs apply the agent's proposed changes.</p>
           </div>
@@ -336,7 +322,7 @@ New restricted secret(s):
       </main>
 
       <footer class="site-footer chapter-footer">
-        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.2</a> · <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></p>
+        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.3</a> · <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></p>
       </footer>
     </div>
   </div>

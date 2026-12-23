@@ -28,16 +28,16 @@ matters, governance, cost, rollout) through margin callouts.
 | 2 | I | Builder | The 10-Minute Win: Your First Workflow | Install `gh aw` and ship a Repo Assistant that triages an issue | `gh aw init/new/compile/run`; Copilot engine; safe-outputs (previewed) | 1 |
 | 3 | I | Builder | Anatomy & the Compile Model | Read frontmatter+Markdown, run the compile loop, understand `.lock.yml` | file format; `gh aw compile`; `.lock.yml`; `gh aw status`; authoring loop | 2 |
 | 4 | I | Builder | Triggers: When Workflows Wake Up | Choose events and bounded admission controls | triggers (`on:`); schedule; cooldown; stack filtering; stop-time refresh; command; `workflow_run` | 3 |
-| 5 | I | Builder | Engines: Choosing the Agent's Brain | Select among five built-ins without assuming identical runtime contracts | `engine:`; Copilot/Claude/Codex/Gemini/Pi; CLI/model selection; identity/tool portability | 4 |
+| 5 | I | Builder | Engines: Choosing the Agent's Brain | Compare six built-ins without assuming identical runtime contracts | `engine:`; Copilot/Claude/Codex/Pi, deprecated Gemini and experimental Agy; routing; identity/tool portability | 4 |
 | 6 | II | Both | Safe Outputs: Acting Without Overreach | Let the assistant write through constrained mediated outputs | `safe-outputs:`; issue/comment/draft PR outputs; label provisioning; staged execution | 4, 5 |
 | 7 | II | Both | Defense in Depth: Permissions, Firewall & Strict Mode | Reduce authority/exposure and explain residual risks | permissions; firewall; strict mode; runtime profiles; independent AI detection | 6 |
 | 8 | II | Builder | Tools & MCP: Real Capabilities, Governed | Add capabilities with transport/engine-specific boundaries | tools; MCP gateway/transports; Bash enforcement; Playwright CLI | 7 |
-| 9 | II | Both | Continuous Triage & Docs: Reading the Room | Ship the Triage and Docs patterns as mini-products | Continuous Triage; Continuous Docs; scheduled+event triggers; agentics samples | 6, 8 |
-| 10 | II | Both | Continuous Review, Testing & CI-Doctor | Close the quality loop with review/test/heal patterns | Review; Testing; CI-Doctor; Refactoring; `pull_request` triggers | 9 |
-| 11 | III | Builder | Reuse & Memory: Shared Components and Repo Knowledge | Reuse reviewed context and manage persistence lifecycles | imports; skills/plugins; independent APM integration; memory filtering/validation; deliberate updates | 10 |
-| 12 | III | Both | Trust & Operate: Observability and Debugging | Investigate outcomes with bounded, incomplete evidence | logs/audit budgets; cached audits; OpenTelemetry; incomplete outcomes; HITL review | 11 |
-| 13 | III | Leader | Governance & FinOps: Policy and Cost at Scale | Apply scoped budgets/policy without promising a total bill cap | agent/detector/admission budgets; models/forecasts; strict policy; defaults; APM governance | 12 |
-| 14 | III | Leader | Fleets & Adoption: From One Repo to the Org | Roll out reviewed consumer/package updates across a fleet | multi-repo fleets; package includes/mappings; update semantics; adoption playbook | 13 |
+| 9 | II | Both | Continuous Triage & Docs: Reading the Room | Ship the Triage and Docs patterns as mini-products | issue intake; label-gated sweep; docs patch scope; terminal outcomes | 6, 8 |
+| 10 | II | Both | Continuous Review, Testing & CI-Doctor | Close the quality loop with review/test/heal patterns | fork and stack filters; comment reviews; test paths; CI-Doctor; refactoring | 9 |
+| 11 | III | Builder | Reuse & Memory: Shared Components and Repo Knowledge | Reuse reviewed context and manage persistence lifecycles | imports; skills/plugins; APM integration; memory filtering; ledgers | 10 |
+| 12 | III | Both | Trust & Operate: Observability and Debugging | Investigate outcomes with bounded, incomplete evidence | logs/audit budgets; cached audits; OpenTelemetry; incomplete outcomes; review | 11 |
+| 13 | III | Leader | Governance & FinOps: Policy and Cost at Scale | Apply scoped budgets/policy without promising a total bill cap | agent/detector/admission budgets; model routing and policy; forecasts; strict policy; APM governance | 12 |
+| 14 | III | Leader | Fleets & Adoption: From One Repo to the Org | Roll out reviewed consumer/package updates across a fleet | multi-repo fleets; retry-safe queues; package includes/mappings; update semantics; adoption playbook | 13 |
 
 **Parts (maturity arc):** **Part I — The Individual** (chs 1–5) · **Part II — The Team** (chs 6–10) ·
 **Part III — The Organization** (chs 11–14).

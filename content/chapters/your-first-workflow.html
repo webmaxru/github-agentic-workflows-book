@@ -5,10 +5,10 @@
 
 <section data-slot="objective" data-title="Objective">
   <p>By the end of this chapter you can install the <code>gh aw</code> CLI and ship a working <strong>Repo Assistant</strong>: an agentic workflow that reads a newly opened issue, decides what kind of issue it is, and requests a triage comment and at most one allowed label &mdash; through a reviewable, permission-scoped boundary.</p>
-  <p>The ten-minute win is a small authoring loop: write your intent as a short Markdown file, compile it into an ordinary GitHub Actions workflow, then try it on a test issue. Have the prerequisites ready first; allow extra time for account setup and the live Actions run. This chapter targets the fixed <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7"><strong>gh aw v0.88.7</strong></a> release (Public Preview).</p>
+  <p>The ten-minute win is a small authoring loop: write your intent as a short Markdown file, compile it into an ordinary GitHub Actions workflow, then try it on a test issue. Have the prerequisites ready first; allow extra time for account setup and the live Actions run. This chapter targets the fixed <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8"><strong>gh aw v1.4.8</strong></a> release.</p>
   <aside class="callout callout--note" aria-label="Prerequisites">
     <p class="callout-title">Before you start</p>
-    <p>This chapter builds on <a class="xref" href="what-are-agentic-workflows.html">Chapter 1</a>, which introduces the outer loop and Continuous AI. You need the <a href="https://cli.github.com/">GitHub CLI</a> (<code>gh</code>), authenticated for a practice repository you can push to, with <strong>Issues and Actions enabled</strong>. Use your own practice repository: the book repository has Issues disabled, and this exercise does not change that setting. Copilot authentication is needed for the live step, not for compilation.</p>
+    <p>This chapter builds on <a class="xref" href="what-are-agentic-workflows.html">Chapter 1</a>, which introduces the outer loop and Continuous AI. Use a fresh practice repository you control, with <strong>Issues and Actions enabled</strong>. Clone it and check <code>gh auth status</code> with the <a href="https://cli.github.com/">GitHub CLI</a>. You need permission to publish workflows and configure Actions secrets for the live exercise. Copilot authentication is separate and isn't needed to compile.</p>
   </aside>
 </section>
 
@@ -46,19 +46,19 @@
   <p>The <code>gh aw</code> CLI turns that overnight-teammate idea into four small steps: <strong>init</strong> the repo once, <strong>new</strong> to scaffold a workflow, <strong>compile</strong> your Markdown into a real Actions workflow, and <strong>run</strong> it. You author <em>intent</em> in Markdown; the compiler produces the reviewable YAML that actually executes.</p>
 
   <h3>Install and verify</h3>
-  <p><code>gh aw</code> is a GitHub CLI extension. Choose the compiler version before starting the authoring loop so you can reproduce the chapter's checks. If you already have the extension, check <code>gh aw version</code> first and reuse it only if it reports exactly <code>v0.88.7</code>. A mismatched installation must not silently become this exercise's compiler.</p>
+  <p><code>gh aw</code> is a GitHub CLI extension. If you already have it, check <code>gh aw version</code> first. Reuse it for this exercise only if it reports exactly <code>v1.4.8</code>.</p>
   <figure class="code">
     <figcaption>Pinned extension route &mdash; install in a fresh, dedicated CLI environment with no existing gh-aw extension</figcaption>
-    <pre><code class="language-text">gh extension install github/gh-aw --pin v0.88.7
+    <pre><code class="language-text">gh extension install github/gh-aw --pin v1.4.8
 gh aw version</code></pre>
   </figure>
-  <p>The actual version command must print <code>gh aw version v0.88.7</code>. Stop on an installation error or a version mismatch; an unpinned install is not a way to select this chapter's target. If your personal extension is another version, keep it intact and use a dedicated environment or the isolated option below.</p>
+  <p>The version command must print <code>gh aw version v1.4.8</code>. Stop on an installation error or a version mismatch. If your personal extension is another version, keep it intact and use a dedicated environment or the isolated option below.</p>
   <aside class="callout callout--note" aria-label="Isolated Windows installation">
     <p class="callout-title">Windows: keep your personal extension unchanged</p>
     <p>The book's <code>scripts/install-gh-aw.ps1</code> downloads and checksum-verifies an exact release in isolation. Run it from the book checkout with an explicit version:</p>
     <figure class="code">
       <figcaption>Isolated Windows route &mdash; capture the executable path, then check that executable</figcaption>
-      <pre><code class="language-powershell">$aw = .\scripts\install-gh-aw.ps1 -Version v0.88.7
+      <pre><code class="language-powershell">$aw = .\scripts\install-gh-aw.ps1 -Version v1.4.8
 &amp; $aw version</code></pre>
     </figure>
     <p>The script returns an executable path; it does <strong>not</strong> replace your personal <code>gh aw</code>. Keep this PowerShell session and switch to your practice checkout before repository setup.</p>
@@ -66,14 +66,14 @@ gh aw version</code></pre>
   <p><strong>Use one invocation throughout.</strong> The command blocks below use the verified extension route, <code>gh aw</code>. If you selected isolation, replace that prefix in <em>every</em> command with <code>&amp; $aw</code> &mdash; for example, <code>&amp; $aw compile --strict .github/workflows/repo-assistant-triage.md</code>. Do not switch back to <code>gh aw</code>, which still invokes your personal extension.</p>
 
   <h3>1 &middot; <code>gh aw init</code> &mdash; set up the repo once</h3>
-  <p>Run this once in your practice repository's checkout. It is non-interactive and does not ask for an engine or configure any secrets. It prepares the repo so you can author, compile, and run &mdash; for example, marking generated <code>*.lock.yml</code> files in <code>.gitattributes</code> and adding helper skills and editor settings (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/setup/cli.md#init">v0.88.7 CLI Commands</a>).</p>
+  <p>Start with a clean working tree in your practice checkout. <code>init</code> is non-interactive: it marks <code>*.lock.yml</code> as generated in <code>.gitattributes</code>, sets up the dispatcher skill and editor settings, and can remove legacy prompts. Check <code>git status</code> afterwards. It doesn't ask you to choose an engine or configure any secrets (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md#init">v1.4.8 CLI Commands</a>).</p>
   <figure class="code">
     <figcaption>One-time repository setup</figcaption>
     <pre><code class="language-text">gh aw init</code></pre>
   </figure>
 
   <h3>2 &middot; <code>gh aw new</code> &mdash; scaffold a workflow</h3>
-  <p><code>gh aw new &lt;workflow-id&gt;</code> creates a single Markdown workflow at <code>.github/workflows/&lt;workflow-id&gt;.md</code>, pre-populated with a commented starter template (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/setup/cli.md#new">CLI Commands</a>).</p>
+  <p><code>gh aw new &lt;workflow-id&gt;</code> creates a single Markdown workflow at <code>.github/workflows/&lt;workflow-id&gt;.md</code>, pre-populated with a commented starter template (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md#new">CLI Commands</a>).</p>
   <figure class="code">
     <figcaption>Create a new workflow file</figcaption>
     <pre><code class="language-text">gh aw new repo-assistant-triage
@@ -81,7 +81,7 @@ gh aw version</code></pre>
   </figure>
   <aside class="callout callout--tip" aria-label="Tip">
     <p class="callout-title">Tip</p>
-    <p>The generated template is intentionally verbose &mdash; great as a reference, noisy as a first example. For a clean ten-minute win, replace it with the worked example below: a hand-written <em>minimal</em> file. When an official workflow already does the job, pull one in with <code>gh aw add</code> instead (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/setup/cli.md#add">CLI Commands</a>).</p>
+    <p>The generated template is intentionally verbose &mdash; great as a reference, noisy as a first example. For a clean ten-minute win, replace it with the worked example below: a hand-written <em>minimal</em> file. When an official workflow already does the job, pull one in with <code>gh aw add</code> instead (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md#add">CLI Commands</a>).</p>
   </aside>
 
   <h3>3 &middot; <code>gh aw compile</code> &mdash; Markdown becomes a workflow</h3>
@@ -90,34 +90,30 @@ gh aw version</code></pre>
     <figcaption>Strictly compile the saved workflow &mdash; no engine secret required</figcaption>
     <pre><code class="language-text">gh aw compile --strict .github/workflows/repo-assistant-triage.md</code></pre>
   </figure>
-  <p><strong>Compilation invokes no model or coding engine and needs no engine secret.</strong> That makes it a useful check before spending inference credits, but not an offline guarantee. Dependency and ref resolution can access the network or GitHub, using GitHub authentication where needed. The compiler writes the adjacent lock and can also create pin caches such as <code>.github/aw/actions-lock.json</code> and update <code>.gitattributes</code>. Review those generated changes too (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/compilation-process.md">Compilation Process</a>).</p>
-  <p><strong>Strict mode is on by default.</strong> Passing <code>--strict</code> makes the security gate explicit, even if a workflow tries to opt out. It enforces action pinning and network constraints and refuses repository-write permissions for the agent; route those writes through <code>safe-outputs:</code> instead. These are checks on the declared execution boundary, not proof that the agent's judgment will be correct (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/workflow/compiler.go">target compiler</a>).</p>
+  <p><strong>Compilation invokes no model or coding engine and needs no engine secret.</strong> That makes it a useful check before spending inference credits, but not an offline guarantee. Dependency and ref resolution can access the network or GitHub, using GitHub authentication where needed. The compiler writes the adjacent lock and can also create pin caches such as <code>.github/aw/actions-lock.json</code> and update <code>.gitattributes</code>. Review those generated changes too (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/compilation-process.md">Compilation Process</a>).</p>
+  <p><strong>Strict mode is on by default.</strong> Passing <code>--strict</code> forces it even if a workflow tries to opt out. It checks action references and network constraints and refuses repository-write permissions for the agent; route those writes through <code>safe-outputs:</code> instead. Read the warnings too: a successful compile doesn't guarantee every generated action reference is immutable (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/workflow-linters.md">workflow checks</a>).</p>
   <p>Omit <code>engine:</code> and you get Copilot; omit <code>permissions:</code> and the agent's repository access is read-only; omit <code>network:</code> and you get the curated default egress policy. Our example spells out all three and explicitly bounds its safe outputs, because the <a class="xref" href="what-are-agentic-workflows.html">safe-by-default posture from Chapter 1</a> should be visible in the source you review.</p>
   <aside class="callout callout--note" aria-label="Different verification gates">
     <p class="callout-title">Strict compilation is one gate, not every gate</p>
-    <p>Optional <code>compile --validate</code> adds environment-dependent checks of Actions schema, packages, repository features, actions, and containers. Optional scanners are separate opt-ins. These checks can need network access or installed tools; an unavailable Docker daemon can leave image validation skipped. Neither a skipped check nor a strict compile PASS proves scanner coverage or live execution (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/cli/compile_config.go">validation and scanner configuration</a>).</p>
+    <p>Optional <code>compile --validate</code> adds environment-dependent checks of Actions schema, packages, repository features, actions, and containers. Optional scanners are separate opt-ins. These checks can need network access or installed tools; an unavailable Docker daemon can leave image validation skipped. Neither a skipped check nor a strict compile PASS proves scanner coverage or live execution (<a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/cli/compile_config.go">validation and scanner configuration</a>).</p>
   </aside>
-  <p>The result is <em>inspectable orchestration</em>, not deterministic inference. At run time, both the main agent and the default threat detector perform AI reasoning. <a class="xref" href="anatomy-and-compile-model.html">Chapter 3</a> opens the generated graph; <a class="xref" href="defense-in-depth.html">Chapter 7</a> explains the detection boundary (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/threat-detection.md">Threat Detection</a>).</p>
+  <p>The result is <em>inspectable orchestration</em>, not deterministic inference. At run time, both the main agent and the default threat detector perform AI reasoning. <a class="xref" href="anatomy-and-compile-model.html">Chapter 3</a> opens the generated graph; <a class="xref" href="defense-in-depth.html">Chapter 7</a> explains the detection boundary (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/threat-detection.md">Threat Detection</a>).</p>
 
   <h3>4 &middot; <code>gh aw run</code> &mdash; trigger it on GitHub</h3>
-  <p><code>gh aw run</code> dispatches a compiled workflow on GitHub Actions using its <code>workflow_dispatch</code> trigger &mdash; so a workflow must declare one to be runnable this way (ours does). This is a <strong>live run</strong>, not a compilation check: it needs the deployed lock, permission to dispatch Actions, and working engine authentication. The unchanged sample uses the PAT path described below; no live run was performed for this chapter's target evidence (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/setup/cli.md#run">CLI Commands</a>).</p>
-  <figure class="code needs-secret">
-    <figcaption>Manually dispatch the deployed workflow &mdash; live run, needs the sample's Copilot PAT</figcaption>
-    <pre><code class="language-text">gh aw run repo-assistant-triage</code></pre>
-  </figure>
-  <p>For a non-executing dispatch check, use <code>gh aw run repo-assistant-triage --dry-run</code>. It does not trigger a workflow or call the engine, but can still query GitHub; it is not a test of provider access or issue-triage behavior.</p>
+  <p>Wait until you've completed the <a href="#run-it">deployment steps below</a>. <code>gh aw run</code> requests a <strong>live</strong> <code>workflow_dispatch</code> on GitHub Actions. The workflow must expose that trigger and already exist on the default branch, even if you select a different revision with <code>--ref</code>. You'll need permission to dispatch it and working engine authentication (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md#run">CLI Commands</a>).</p>
+  <p>What will it triage? Nothing. A manual dispatch isn't an issue, so our brief asks the agent to call <code>noop</code> with the reason and stop. That still takes inference. To test the triage itself, open an issue.</p>
   <aside class="callout callout--warning" aria-label="Security and cost">
     <p class="callout-title">Security &amp; cost</p>
     <p>Compilation makes no inference request. <em>Running</em> consumes Actions compute and AI inference, billed separately. Repository authority, engine authentication, and billing entitlement are different concerns:</p>
     <ul>
-      <li><strong>This unchanged sample uses a PAT.</strong> Add a fine-grained PAT as the <code>COPILOT_GITHUB_TOKEN</code> Actions repository secret. Its owner needs an eligible Copilot entitlement; the token alone does not grant inference access. The read-only <code>contents</code> and <code>issues</code> permissions govern repository operations, not that entitlement.</li>
-      <li><strong>Organization billing is an explicit alternative, not automatic setup.</strong> It requires <code>copilot-requests: write</code> inside <code>permissions:</code>, an organization Copilot subscription with the policy <em>Allow use of Copilot CLI billed to the organization</em> enabled, and a recompiled, deployed lock. This is an inference/billing permission, not repository-write authority. The compiler does <strong>not</strong> add it to this source. When declared, the Actions token is used for inference and the PAT is ignored; a compile PASS does not prove the org policy permits it.</li>
+      <li><strong>The sample as written uses a personal access token (PAT).</strong> Store a fine-grained PAT in the <code>COPILOT_GITHUB_TOKEN</code> Actions repository secret. Its owner needs an eligible Copilot entitlement; read-only <code>contents</code> and <code>issues</code> permissions govern repository operations, not that entitlement.</li>
+      <li><strong>For eligible organization-owned repositories, GitHub recommends centralized billing.</strong> Your organization needs a Copilot subscription, <em>Allow use of Copilot CLI billed to the organization</em> enabled, and an Actions token with Copilot access. Add <code>copilot-requests: write</code> inside <code>permissions:</code>, recompile and deploy. This authorizes inference, not repository writes. The compiler doesn't add it for you. In this mode inference uses the Actions token and ignores the PAT, even if organization access fails. Personal repositories can't use this route.</li>
     </ul>
-    <p>Never put a credential value in the workflow. Do not reuse an interactive <code>gh</code> OAuth session token: activation rejects <code>gho_</code> tokens in <code>COPILOT_GITHUB_TOKEN</code> or <code>GH_AW_GITHUB_TOKEN</code>. See the tagged <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/auth.mdx">Authentication</a> and <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/billing.md">Billing</a> references; <a class="xref" href="engines.html">Chapter 5</a> covers engine-specific choices.</p>
+    <p>Never put a credential value in the workflow. Do not reuse an interactive <code>gh</code> OAuth session token: activation rejects <code>gho_</code> tokens in <code>COPILOT_GITHUB_TOKEN</code> or <code>GH_AW_GITHUB_TOKEN</code>. See the tagged <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/auth.mdx">Authentication</a> and <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/billing.md">Billing</a> references; <a class="xref" href="engines.html">Chapter 5</a> covers engine-specific choices.</p>
   </aside>
 
   <h3>The engine: Copilot by default</h3>
-  <p>The <code>engine:</code> key selects which coding agent does the judgment work: reading the issue and deciding what to request. The target's built-ins are Copilot, Claude, Codex, Gemini, and Pi, and <strong>Copilot is the default</strong> (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/engines.md">Engines</a>). Copilot is a natural starting point for an eligible Copilot user, but you still need to configure runtime authentication. You can omit <code>engine:</code>; this example keeps the selection visible.</p>
+  <p>The <code>engine:</code> key selects which coding agent reads the issue and decides what to request. <strong>Copilot is the default</strong>, so you can omit the key; this example keeps the selection visible. It doesn't pin a model. On this eligible Copilot workflow, the compiler enables cost-based model routing unless a runtime model override takes precedence (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/engines.md#default-model-routing">Engines</a>).</p>
   <figure class="code">
     <figcaption>Frontmatter excerpt from examples/ch02/repo-assistant-triage.md &mdash; not a standalone workflow</figcaption>
     <pre><code class="language-yaml">engine: copilot</code></pre>
@@ -133,9 +129,10 @@ gh aw version</code></pre>
     max: 1
   add-labels:
     allowed: [bug, enhancement, question, documentation]
-    max: 1</code></pre>
+    max: 1
+    max-labels: 1</code></pre>
   </figure>
-  <p>This bounds the authorized triage operations to a comment and a label from a fixed list, rather than code or settings changes. It does not guarantee a correct or harmless comment, or require a human to approve it before posting: reviewable is not the same as pre-approved by a maintainer. This is a first look only; the full mechanism (sanitization, per-operation caps, targets, staged mode) is the subject of <a class="xref" href="safe-outputs.html">Safe Outputs (Chapter 6)</a>, and the threat model behind it is <a class="xref" href="defense-in-depth.html">Defense in Depth (Chapter 7)</a>.</p>
+  <p>Why two limits on labels? <code>max: 1</code> allows one <code>add_labels</code> call. That call can carry a list, so <code>max-labels: 1</code> limits the list to one label. A longer list is rejected, not trimmed (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md#add-labels-add-labels">label limits</a>). Neither limit guarantees a correct comment or requires a human to approve it before posting. See <a class="xref" href="safe-outputs.html">Safe Outputs (Chapter 6)</a> and <a class="xref" href="defense-in-depth.html">Defense in Depth (Chapter 7)</a>.</p>
 </section>
 
 <section data-slot="when-to-ship-a-first-workflow-and-when-to-wait" data-title="When to ship a first workflow (and when to wait)">
@@ -158,10 +155,10 @@ gh aw version</code></pre>
 </section>
 
 <section data-slot="worked-example-repo-assistant-triages-a-new-issue" data-title="Worked example: Repo Assistant triages a new issue">
-  <p>Here is the whole thing: the unchanged Repo Assistant source that passed the <strong>gh aw v0.88.7 strict-compilation preflight</strong>. It is a single Markdown file &mdash; YAML frontmatter on top, a natural-language brief below. Save this complete file as <code>.github/workflows/repo-assistant-triage.md</code> in your practice checkout, replacing the starter template. The <code>examples/</code> path is the book's source location, not where Actions discovers deployed workflows.</p>
+  <p>Here is the whole thing: one Markdown file, with YAML frontmatter on top and a natural-language brief below. Save it as <code>.github/workflows/repo-assistant-triage.md</code> in your practice checkout, replacing the starter template. The <code>examples/</code> path is the book's source location, not where Actions discovers deployed workflows.</p>
 
   <figure class="code">
-    <figcaption>examples/ch02/repo-assistant-triage.md &mdash; complete, unchanged workflow (frontmatter + body); live execution needs Copilot PAT authentication</figcaption>
+    <figcaption>examples/ch02/repo-assistant-triage.md &mdash; complete workflow (frontmatter + body); live execution needs Copilot PAT authentication</figcaption>
     <pre><code class="language-markdown">---
 on:
   issues:
@@ -178,11 +175,13 @@ safe-outputs:
   add-labels:
     allowed: [bug, enhancement, question, documentation]
     max: 1
+    max-labels: 1
 ---
 
 # Repo Assistant — triage a new issue
 
-You are the **Repo Assistant**. A new issue was just opened in this repository.
+You are the **Repo Assistant**. On manual dispatch there is no triggering
+issue: call `noop` with that reason and stop. Do not pick another issue.
 
 Read the triggering issue's title and body, then triage it:
 
@@ -202,7 +201,7 @@ applies from separate, permission-scoped jobs.</code></pre>
   </figure>
 
   <h3>Reading the frontmatter</h3>
-  <p>Five keys, each doing one job. These fields compile under v0.88.7 strict mode; the example needs no experimental opt-ins.</p>
+  <p>Five keys, each doing one job. Here's how they work together in v1.4.8:</p>
   <table>
     <thead>
       <tr><th scope="col">Key</th><th scope="col">Value</th><th scope="col">What it does</th></tr>
@@ -212,7 +211,7 @@ applies from separate, permission-scoped jobs.</code></pre>
       <tr><td><code>permissions</code></td><td><code>contents: read</code>, <code>issues: read</code></td><td>Read-only repository authority. The agent can read the repo and issue, but holds no direct repository-write permission.</td></tr>
       <tr><td><code>engine</code></td><td><code>copilot</code></td><td>The coding agent that does the judgment &mdash; GitHub Copilot, the default engine, made explicit.</td></tr>
       <tr><td><code>network</code></td><td><code>defaults</code></td><td>Explicit here for teaching clarity; omission selects the same curated default agent-egress policy. This runtime policy is not a claim that compilation is offline.</td></tr>
-      <tr><td><code>safe-outputs</code></td><td><code>add-comment: {max: 1}</code>, <code>add-labels: {allowed: […], max: 1}</code></td><td>At most one triage comment and one allow-listed label, applied outside the agent by permission-scoped jobs. The allowlist does not create missing labels.</td></tr>
+      <tr><td><code>safe-outputs</code></td><td><code>add-comment: {max: 1}</code>, <code>add-labels: {allowed: […], max: 1, max-labels: 1}</code></td><td>At most one triage comment and one allow-listed label, applied outside the agent. The allowlist does not create missing labels.</td></tr>
     </tbody>
   </table>
   <p>The body underneath is just the brief you would give a new teammate: who they are, what to read, and the three steps to take &mdash; with an explicit fallback for an empty issue. That prose is the editable source of truth; the agent reads it at run time.</p>
@@ -223,33 +222,20 @@ applies from separate, permission-scoped jobs.</code></pre>
     <figcaption>Compile the complete workflow saved under .github/workflows</figcaption>
     <pre><code class="language-text">gh aw compile --strict .github/workflows/repo-assistant-triage.md</code></pre>
   </figure>
-  <!-- Captured target evidence, not a new author-run transcript:
-       content/research/updates/v0.88.7/preflight-verification.json, ch02 result:
-       isolated executable, compile --strict, source staged in .github/workflows.
-       Summary below is an exact stderr excerpt; informational billing tip is
-       explained in prose, not counted as a warning.
-       Lock metadata independently inspected in the explorer's
-       compat-v0.88.7-neutral/examples/ch02/repo-assistant-triage.lock.yml;
-       see framework-delta.md F01. Final post-author verification/review follow. -->
-  <figure class="code">
-    <figcaption>Captured v0.88.7 strict-compilation preflight &mdash; summary excerpt (Windows; exit code 0)</figcaption>
-    <pre><code class="language-text">✓ .github\workflows\repo-assistant-triage.md (119.6 KB)
-✓ Compiled 1 workflow: 1 succeeded, 0 warnings</code></pre>
-  </figure>
-  <p>The preflight compiled an isolated copy, emitted a nonempty lock, and reported no warnings. It also printed an <em>informational</em> org-billing tip: declaring <code>permissions.copilot-requests: write</code> would select a different authentication path, subject to org policy. The tip did not change the source or validate billing. The displayed path and size belong to that captured fixture, not a universal output-size promise.</p>
-  <p>Target lock inspection records <code>"schema_version":"v4"</code>, <code>"compiler_version":"v0.88.7"</code>, <code>"strict":true</code>, <code>"agent_id":"copilot"</code>, and <code>"engine_versions":{"copilot":"1.0.80"}</code>. The source has not changed, but compiler defaults, dependency pins, and generated job contents have. Read the emitted permissions and mediated-write jobs rather than reusing an old lock. In your practice repository, commit both the <code>.md</code> you author and the regenerated <code>.lock.yml</code> that runs, reviewing generated setup and pin-cache changes alongside them (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/compilation-process.md">Compilation Process</a>).</p>
-  <p><strong>Evidence boundary:</strong> this is compilation evidence, not a successful deployment. No engine request, billing transaction, live issue output, or run latency was measured. Optional scanners and Docker image validation were not covered.</p>
+  <p>Open <code>repo-assistant-triage.lock.yml</code> next to your source. Our strict compile succeeded and wrote <code>"compiler_version":"v1.4.8"</code> and <code>"strict":true</code> in the first line. Search for <code>agent:</code> and then <code>safe_outputs:</code>. Which job can write issues? Only the second of those two. Check the other jobs too, including activation.</p>
+  <p>Our build also reported six <code>CTR-002</code> action-pin warnings. They point to the same generated setup action in six jobs: <code>github/gh-aw-actions/setup@v1.4.8</code> is a tag, not a commit SHA. Review those references before deploying; if your policy requires immutable pins, stop and resolve them first. <a class="xref" href="anatomy-and-compile-model.html#dependency-review">Chapter 3</a> shows what to inspect. We didn't run scanners, deploy the workflow, or make a live inference request.</p>
 
-  <h3>Run it</h3>
+  <h3 id="run-it">Run it</h3>
   <p>The end-to-end test is to deploy the workflow and <strong>open a test issue</strong>. Before this live step:</p>
   <ol>
-    <li>Configure the sample's PAT path. Create a fine-grained PAT owned by your user account with <strong>Account permissions &rarr; Copilot Requests: Read</strong> and an eligible Copilot entitlement. In the practice repository, use <strong>Settings &rarr; Secrets and variables &rarr; Actions</strong> to add it as <code>COPILOT_GITHUB_TOKEN</code>. Keep its value out of the Markdown and commit history (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/auth.mdx#copilot_github_token">Authentication</a>).</li>
-    <li>Confirm Issues and Actions are enabled, and that the labels <code>bug</code>, <code>enhancement</code>, <code>question</code>, and <code>documentation</code> already exist. This source only permits choosing from them; it does not enable label creation (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs.md">Safe Outputs</a>).</li>
+    <li>For the sample as written, create a fine-grained PAT owned by your user account with <strong>Account permissions &rarr; Copilot Requests: Read</strong> and an eligible Copilot entitlement. In the practice repository, use <strong>Settings &rarr; Secrets and variables &rarr; Actions</strong> to add it as <code>COPILOT_GITHUB_TOKEN</code>. If you selected the organization route instead, verify the recompiled job permission and organization policy rather than adding a PAT (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/auth.mdx#copilot_github_token">Authentication</a>).</li>
+    <li>Confirm Issues and Actions are enabled, and that the labels <code>bug</code>, <code>enhancement</code>, <code>question</code>, and <code>documentation</code> already exist. This source only permits choosing from them; it does not enable label creation (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md">Safe Outputs</a>).</li>
     <li>Review and push the Markdown and its freshly compiled lock under <code>.github/workflows/</code>, landing them on the practice repository's default branch through your normal review process.</li>
   </ol>
-  <p>Open a small test issue with an account permitted to trigger the workflow, then inspect its Actions run and any resulting comment and label. That event supplies the issue this brief expects. To smoke-test dispatch on demand instead, use the CLI from the same practice checkout:</p>
+  <p>Open a small test issue yourself, using an account with one of the <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md#filtering-by-repository-access-roles-onroles-onskip-roles">default allowed roles</a> (<code>admin</code>, <code>maintainer</code>, <code>write</code>). Try &ldquo;CSV export drops the last row on large files.&rdquo; Follow the run in Actions, inspect <code>safe_outputs</code>, then return to the issue to verify the actual comment and label. A sentence claiming a label was applied isn't evidence that it was.</p>
+  <p>To test the no-issue branch separately, use the same practice checkout:</p>
   <figure class="code needs-secret">
-    <figcaption>Instructional live command &mdash; requires the deployed lock and Copilot PAT; not executed for this chapter</figcaption>
+    <figcaption>Optional live dispatch &mdash; requires deployment and Copilot authentication; expect a noop, not issue triage</figcaption>
     <pre><code class="language-text">gh aw run repo-assistant-triage</code></pre>
   </figure>
   <p>For a test issue about a CSV-export bug, the intended result might look like this: a short restatement, the chosen category, missing details, and an allowed label. This is instructional, not a captured issue comment or evidence that a label was applied:</p>
@@ -259,13 +245,11 @@ applies from separate, permission-scoped jobs.</code></pre>
 row of large CSV files. To dig in, I'd need two more details:
 
   - the exporter version you're using
-  - a minimal CSV that reproduces it
-
-I've applied the **bug** label so a maintainer can pick it up.</code></pre>
+  - a minimal CSV that reproduces it</code></pre>
   </figure>
   <aside class="callout callout--note" aria-label="Note">
     <p class="callout-title">A dispatch smoke test is not an issue-trigger test</p>
-    <p><code>workflow_dispatch</code> permits manual dispatch, but it does not supply a newly opened issue's title, body, or number. This source has no authored issue-selection input, so a successful dispatch alone would not prove triage behavior. Use the issue-opened event for the end-to-end test. Copilot authentication is still a runtime requirement; compilation never calls the engine.</p>
+    <p>Check for the <code>noop</code> reason and no triage output on dispatch. That's a prompt instruction, not a separate permissions policy. Neither a green dispatch nor a successful compile proves the issue-opened path works.</p>
   </aside>
 </section>
 
@@ -276,8 +260,8 @@ I've applied the **bug** label so a maintainer can pick it up.</code></pre>
     <li><strong>The authoring loop is <code>init &rarr; new &rarr; compile &rarr; run</code>.</strong> Select and verify the fixed compiler first, and keep using that executable throughout.</li>
     <li><strong>Two artifacts, one source of truth.</strong> The <code>.md</code> is what you edit; the <code>.lock.yml</code> is what runs. Commit both.</li>
     <li><strong>Strict compilation is not inference.</strong> It needs no engine secret, but can access the network and write generated artifacts. Optional validation, scanners, and live execution are separate checks.</li>
-    <li><strong>Copilot is the default engine.</strong> This unchanged recipe needs <code>COPILOT_GITHUB_TOKEN</code> and an eligible entitlement for a live run. Org billing requires explicit workflow permission, enabled org policy, and a deployed recompiled lock &mdash; not just a compiler PASS.</li>
-    <li><strong>Safe by default.</strong> The agent is read-only; every write goes through <code>safe-outputs</code> &mdash; for a first workflow, one comment and one allow-listed label.</li>
+    <li><strong>Copilot is the default engine.</strong> This recipe needs <code>COPILOT_GITHUB_TOKEN</code> and an eligible entitlement as written. Org billing requires explicit workflow permission, enabled org policy, and a deployed recompiled lock.</li>
+    <li><strong>Safe by default.</strong> The agent is read-only; its triage writes go through <code>safe-outputs</code> &mdash; at most one comment and one allow-listed label. Manual dispatch asks for <code>noop</code>.</li>
   </ul>
 
   <aside class="callout callout--builder" aria-label="Builder track">

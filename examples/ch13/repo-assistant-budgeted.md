@@ -22,6 +22,7 @@ safe-outputs:
   add-labels:
     allowed: [bug, enhancement, question, documentation]
     max: 1
+    max-labels: 1
 ---
 
 # Repo Assistant — budgeted triage
@@ -30,8 +31,8 @@ You are the **Repo Assistant**. Triage the new issue with one concise comment an
 at most one label. Keep it efficient: read only what you need, and don't spend
 effort re-deriving context you already have.
 
-On a scheduled or manual run without an issue target, report no work rather than
-inventing a target.
+On a scheduled or manual run, call `noop` to explain that there is no triggering
+issue and stop. Do not invent a target.
 
 This example demonstrates **scoped budgets and policy**. The main agent has a
 `max-ai-credits: 200` budget; the rolling historical admission threshold is

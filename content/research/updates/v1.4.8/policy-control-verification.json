@@ -1,0 +1,68 @@
+[
+  {
+    "fixture": "examples/ch07/strict-policy/opt-out.md",
+    "adjacent_aw_json": false,
+    "command": "gh-aw compile .github/workflows/opt-out.md",
+    "exit_code": 0,
+    "lock_metadata": {
+      "schema_version": "v4",
+      "frontmatter_hash": "ab3825da3c669841461bdd23976d610257aa569161d98be1acaf5857264e9a2f",
+      "body_hash": "529efc06f01d588ce8af12b43c10fc62a5a80aa0b77c116f5f0366685b60fa42",
+      "compiler_version": "v1.4.8",
+      "agent_id": "copilot",
+      "engine_versions": {
+        "copilot": "1.0.115"
+      }
+    }
+  },
+  {
+    "fixture": "examples/ch07/strict-policy/opt-out.md",
+    "adjacent_aw_json": true,
+    "command": "gh-aw compile .github/workflows/opt-out.md",
+    "exit_code": 0,
+    "lock_metadata": {
+      "schema_version": "v4",
+      "frontmatter_hash": "ab3825da3c669841461bdd23976d610257aa569161d98be1acaf5857264e9a2f",
+      "body_hash": "529efc06f01d588ce8af12b43c10fc62a5a80aa0b77c116f5f0366685b60fa42",
+      "compiler_version": "v1.4.8",
+      "strict": true,
+      "agent_id": "copilot",
+      "engine_versions": {
+        "copilot": "1.0.115"
+      }
+    }
+  },
+  {
+    "fixture": "examples/ch13/strict-policy/opt-out.md",
+    "adjacent_aw_json": false,
+    "command": "gh-aw compile .github/workflows/opt-out.md",
+    "exit_code": 0,
+    "lock_metadata": {
+      "schema_version": "v4",
+      "frontmatter_hash": "ab3825da3c669841461bdd23976d610257aa569161d98be1acaf5857264e9a2f",
+      "body_hash": "529efc06f01d588ce8af12b43c10fc62a5a80aa0b77c116f5f0366685b60fa42",
+      "compiler_version": "v1.4.8",
+      "agent_id": "copilot",
+      "engine_versions": {
+        "copilot": "1.0.115"
+      }
+    }
+  },
+  {
+    "fixture": "examples/ch13/strict-policy/opt-out.md",
+    "adjacent_aw_json": true,
+    "command": "gh-aw compile .github/workflows/opt-out.md",
+    "exit_code": 0,
+    "lock_metadata": {
+      "schema_version": "v4",
+      "frontmatter_hash": "ab3825da3c669841461bdd23976d610257aa569161d98be1acaf5857264e9a2f",
+      "body_hash": "529efc06f01d588ce8af12b43c10fc62a5a80aa0b77c116f5f0366685b60fa42",
+      "compiler_version": "v1.4.8",
+      "strict": true,
+      "agent_id": "copilot",
+      "engine_versions": {
+        "copilot": "1.0.115"
+      }
+    }
+  }
+]
