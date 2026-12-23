@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
-  "status": "accepted",
+  "status": "prepared",
+  "pull_request_url": "https://github.com/webmaxru/github-agentic-workflows-book/pull/31",
+  "prepared_fingerprint": "bc2d1d6114a5c22f08d97d8c59067d4870e0567bd4950d975a21d281223b971e",
   "global_review": "content/research/updates/v1.4.8/review.md",
   "reviewed_fingerprint": "bc2d1d6114a5c22f08d97d8c59067d4870e0567bd4950d975a21d281223b971e",
   "content_baseline_tag": "content-v1.2",
