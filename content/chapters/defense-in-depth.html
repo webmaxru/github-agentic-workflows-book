@@ -3,23 +3,15 @@
      site/generate.py NEVER overwrites it. Fill each <section data-slot="...">
      with inner HTML; keep the data-slot ids unchanged (they map 1:1 to page slots). -->
 
-<!-- Final technical verification: all three Ch07 sources passed with gh-aw v0.88.7,
-     exit 0, nonempty locks and strict:true metadata; the hardened complete embed
-     matches its source and also passed. The strict-policy case used adjacent
-     aw.json without CLI --strict; a separate no-policy control confirmed effective
-     strict:false. Evidence: content/research/updates/v0.88.7/{verification.json,
-     embedded-verification.json,policy-control-verification.json}.
-     Runtime/scanners and secret or deployment approval remain unverified. -->
-
 <section data-slot="objective" data-title="Objective">
   <p>By the end of this chapter you can <strong>harden the Repo Assistant</strong> with least-privilege permissions, bounded egress, default sandbox isolation, and effective strict compilation, and explain what those layers do &mdash; and do not &mdash; protect.</p>
-  <p>This chapter targets <strong>gh aw v0.88.7</strong>. It builds on the <a class="xref" href="safe-outputs.html">safe-outputs boundary in Chapter 6</a> and the <a class="xref" href="anatomy-and-compile-model.html">source-to-lock model in Chapter 3</a>.</p>
+  <p>This chapter targets <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8"><strong>gh aw v1.4.8</strong></a>. It builds on the <a class="xref" href="safe-outputs.html">safe-outputs boundary in Chapter 6</a> and the <a class="xref" href="anatomy-and-compile-model.html">source-to-lock model in Chapter 3</a>.</p>
 </section>
 
 <section data-slot="concept-the-lethal-trifecta-and-defense-in-depth" data-title="Concept: the lethal trifecta and defense in depth">
   <p>Chapter 6 separated the agent's repository-write authority from the jobs that apply its proposals. But a read-only agent can still cause harm: it might include private information in an otherwise permitted comment, or send it to a reachable service. <strong>Least privilege bounds authority, not all consequences.</strong></p>
   <p>Use the <strong>&ldquo;lethal trifecta&rdquo;</strong> as a threat-model checklist: (1) exposure to <em>untrusted content</em>, (2) access to <em>private data</em>, and (3) the ability to <em>communicate externally</em>. An issue-reading assistant with a private checkout and network access can combine all three. The combination creates an exfiltration risk; it does not mean that any one capability is harmless by itself.</p>
-  <p>The strategy is to <strong>break or constrain those connections in several places</strong>, rather than trust one perfect filter. That is defense in depth. The <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/introduction/architecture.mdx#security-model">gh-aw security model</a> explicitly considers compromised user-level components, including abuse of legitimate communication channels.</p>
+  <p>The strategy is to <strong>break or constrain those connections in several places</strong>, rather than trust one perfect filter. That is defense in depth. The <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/introduction/architecture.mdx#security-model">gh-aw security model</a> explicitly considers compromised user-level components, including abuse of legitimate communication channels.</p>
 
   <h3 id="trust-layers">Three layers of trust</h3>
   <p>The layers enforce different properties under different assumptions:</p>
@@ -39,11 +31,11 @@
   <p>Four configuration levers implement the <a href="#trust-layers">layered model</a>. The complete Repo Assistant below combines them without granting new repository-write scopes or broadening its existing egress list.</p>
 
   <h3 id="least-privilege">1. Least-privilege <code>permissions:</code></h3>
-  <p>Limit the private-data leg first: grant only what the task reads. The example retains <code>contents: read</code> and <code>issues: read</code>, not <code>contents: write</code>. gh-aw's default agent permissions are read-only, but inspect the inferred scopes rather than assume that omission gives the smallest possible set. Repository writes belong to separate scoped jobs (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/introduction/architecture.mdx#safe-outputs-permission-isolation">permission isolation</a>).</p>
+  <p>Limit the private-data leg first: grant only what the task reads. The example retains <code>contents: read</code> and <code>issues: read</code>, not <code>contents: write</code>. gh-aw's default agent permissions are read-only, but inspect the inferred scopes rather than assume that omission gives the smallest possible set. Repository writes belong to separate scoped jobs (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/introduction/architecture.mdx#safe-outputs-permission-isolation">permission isolation</a>).</p>
   <p>This does <em>not</em> mean the entire workflow has no write token or credentials: writer jobs need authority to apply safe outputs, and inference needs authentication. Keep repository authority separate from provider authentication and billing permissions when <a class="xref" href="engines.html">choosing an engine</a>.</p>
 
   <h3 id="network-boundary">2. The network firewall (<code>network:</code>)</h3>
-  <p>The Agent Workflow Firewall (AWF) constrains the external-communication leg with an agent egress allowlist. These are <strong>alternative configuration excerpts</strong>, not three keys to paste into one workflow (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/network.md">v0.88.7 network reference</a>):</p>
+  <p>The Agent Workflow Firewall (AWF) constrains the external-communication leg with an agent egress allowlist. These are <strong>alternative configuration excerpts</strong>, not three keys to paste into one workflow (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/network.md">v1.4.8 network reference</a>):</p>
   <table>
     <caption>Three policies for the agent's ordinary direct egress</caption>
     <thead>
@@ -51,53 +43,52 @@
     </thead>
     <tbody>
       <tr><td><code>network: {}</code></td><td>No workflow-allowed external domains for ordinary agent egress; not a whole-workflow offline switch.</td></tr>
-      <tr><td><code>network: defaults</code> (also the omission default)</td><td>The infrastructure bundle, including certificate, schema, and package-mirror domains.</td></tr>
+      <tr><td><code>network: defaults</code> (also the omission default)</td><td>Certificate validation, JSON schema and stock Ubuntu archive/keyserver hosts, not arbitrary package registries.</td></tr>
       <tr><td><code>network: { allowed: [defaults, github] }</code></td><td>The infrastructure and GitHub bundles used by the hardened Repo Assistant.</td></tr>
     </tbody>
   </table>
   <p>The empty-policy syntax has a complete compile-only fixture at <code>examples/ch07/no-network.md</code>; the explicit allowlist appears in the worked recipe. Ecosystem identifiers such as <code>github</code> and <code>python</code> are maintained bundles, not endorsements of every recipient they contain. Blocked entries take precedence over allowed entries, and a listed domain also covers its subdomains.</p>
-  <p><strong>Engine domain bundles are no longer automatically added to the main agent's egress allowlist.</strong> Add a provider bundle only for a reviewed need for direct provider egress; inference normally travels through the AWF API proxy. Setup steps, mediated tools, inference, and downstream writer jobs have separate network paths. Thus <code>network: {}</code> does not mean the whole Actions workflow never uses the network (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/network.md#engine-domain-sets">engine domain sets</a>).</p>
+  <p>How can the model answer with <code>network: {}</code>? Inference normally travels through the AWF API proxy. Engine definitions can supply transport defaults; selecting an engine doesn't automatically grant its entire domain bundle or direct provider API access. Review vendor domains separately. Setup steps, mediated tools and writer jobs also have their own paths (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/network.md#engine-domain-sets">engine domain sets</a>).</p>
+  <p>The <code>github</code> bundle illustrates the cost of a suffix match: <code>github.com</code> also admits GitHub Packages. If you need repository access but not those registries, review <code>network.blocked: [pkg.github.com]</code>. Conversely, <code>network.allowed</code> can't filter a provider's own web requests. Claude and Codex have a separate <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/network.md#hosted-web-tools">hosted web policy</a>, which we'll meet in <a class="xref" href="tools-and-mcp.html">Chapter 8</a>.</p>
   <p><strong>An allowed host can still be a data sink.</strong> A domain allowlist restricts destinations; it does not decide whether sending a particular secret or private paragraph there is appropriate. Review the data and recipients of both network requests and safe outputs.</p>
 
   <h3 id="runtime-profile">3. Sandboxing: rootless Docker by default</h3>
-  <p>The substrate needs an isolation boundary even if the agent follows hostile instructions. In v0.88.7, omitting <code>sandbox.agent.runtime</code> selects <code>docker</code>: <strong>rootless, network-isolated AWF</strong>, not an unsandboxed Docker process. The worked recipe makes that default visible (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/sandbox.md#runtime-profiles">runtime profiles</a>).</p>
+  <p>The substrate needs an isolation boundary even if the agent follows hostile instructions. Omitting <code>sandbox.agent.runtime</code> selects <code>docker</code>: <strong>rootless, network-isolated AWF</strong>. It still shares the runner's kernel and temporary directory. The worked recipe makes that default visible (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/sandbox.md#runtime-profiles">runtime profiles</a>).</p>
   <figure class="code">
     <figcaption>Frontmatter excerpt from <code>examples/ch07/repo-assistant-hardened.md</code> &mdash; explicitly select the default profile</figcaption>
     <pre><code class="language-yaml">sandbox:
   agent:
     runtime: docker</code></pre>
   </figure>
-  <p>The old <code>sandbox.agent.sudo</code> key is rejected by the <a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/parser/schemas/main_workflow_schema.json">target workflow schema</a>, rather than silently translated into a runtime:</p>
-  <figure class="code">
-    <figcaption>Negative configuration excerpt &mdash; v0.88.7 rejects <code>sudo</code> as an unknown property; this is not an executable example</figcaption>
-    <pre><code class="language-yaml">sandbox:
-  agent:
-    sudo: true</code></pre>
-  </figure>
-  <p><code>docker-sudo-iptables</code> is an <strong>exceptional host-access choice</strong>: privileged AWF with legacy iptables networking and host/service access. <code>allow-host-ports</code> is valid only with that profile. Do not mechanically replace every old <code>sudo</code> declaration with this more permissive profile, or disable the sandbox to get a compile PASS.</p>
-  <p><code>cloud-hypervisor</code> is preview and needs the documented runner/KVM support, including a suitable GitHub-hosted Ubuntu x86_64 runner with <code>/dev/kvm</code>. <code>gvisor</code> and <code>docker-sbx</code> are deprecated. None is a recipe in this chapter. Even default Docker needs a supported Linux runner and usable Docker daemon, and it shares the host kernel; a Windows compiler PASS tests none of those runtime prerequisites (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/agent-runtimes.md">runner requirements</a>).</p>
+  <p>Here <code>runtime</code> selects an isolation profile. <code>runner.topology: arc-dind</code> describes how the runner reaches Docker, and <code>runtimes:</code> installs language toolchains. Neither selects a sandbox. The <a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/parser/schemas/main_workflow_schema.json">v1.4.8 schema</a> no longer accepts <code>gvisor</code> or <code>docker-sbx</code> as agent runtimes, or <code>sandbox.agent.sudo</code> as a switch.</p>
+  <p>The other Docker profile, <code>docker-sudo-iptables</code>, runs privileged AWF with legacy iptables networking. Only this profile supports <code>allow-host-ports</code> and published Actions service ports. Don't choose it just to migrate an old <code>sudo</code> setting.</p>
+  <p>The remaining profiles are preview microVMs. <code>cloud-hypervisor</code> needs a supported GitHub-hosted Ubuntu x86_64 runner with KVM. <code>nvx</code> needs a compatible Linux x86_64 KVM host, a prepared guest layer and verified artifacts. It fails rather than falling back to Docker. Review the <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/agent-runtimes.md">runner requirements</a> before changing profiles. Local compilation can't establish that the runner has a usable Docker daemon or KVM.</p>
 
   <h3 id="strict-compilation">4. Strict mode and effective repository policy</h3>
-  <p><strong>Strict mode is on by default.</strong> It enforces configuration restrictions such as rejecting repository-write scopes in agent permissions and forbidden sandbox combinations. Compilation also validates schema and expressions and pins Actions dependencies; optional scanners provide additional checks, not an automatic consequence of a compile PASS. These checks constrain configuration, not the truth or safety of a future model response (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/introduction/architecture.mdx#compilation-time-security">compilation-time security</a>).</p>
-  <p>To enforce strict compilation across a repository, put <code>"strict": true</code> in <code>.github/workflows/aw.json</code>. This is repository configuration, <em>not</em> workflow frontmatter; the setting only accepts <code>true</code> (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/parser/schemas/repo_config_schema.json">tagged repository schema</a>).</p>
+  <p><strong>Strict mode is on by default.</strong> It rejects repository-write scopes in agent permissions and forbidden sandbox combinations. Compilation also validates schema and expressions. Review the generated action references: a successful compile can still carry <code>CTR-002</code> action-pin warnings. It doesn't establish that every reference is immutable, optional scanners ran, or the next model response will be safe (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/introduction/architecture.mdx#compilation-time-security">compilation-time security</a>).</p>
+  <p>To enforce strict compilation across a repository, put <code>"strict": true</code> in <code>.github/workflows/aw.json</code>. This is repository configuration, <em>not</em> workflow frontmatter; the setting only accepts <code>true</code> (<a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/parser/schemas/repo_config_schema.json">tagged repository schema</a>).</p>
   <figure class="code">
     <figcaption>Repository-configuration excerpt &mdash; <code>examples/ch07/strict-policy/aw.json</code>, paired with the compile-only <code>opt-out.md</code> fixture</figcaption>
     <pre><code class="language-json">{
   "strict": true
 }</code></pre>
   </figure>
-  <p>The policy forces <strong>effective strictness</strong>; it does not reject every opt-out declaration. The target probe compiled an otherwise valid workflow containing <code>strict: false</code> <em>without</em> the CLI's strict flag, yet its emitted lock recorded <code>"strict": true</code>. Adding <code>contents: write</code> to that probe failed strict validation. The distinction is enforcement of the rules, not a ban on those two words in source (<a href="https://github.com/github/gh-aw/commit/25fb43e7898db2c8bcd6a9cdbadffed38242c03e">repository strict-policy change</a>).</p>
-  <p>This is a <strong>compile-time policy</strong>. Regenerate, review, and redeploy locks to apply it to existing workflows. It is separate from overridable defaults and runtime capability gates. The generated workflow path rejects non-strict locks on public repositories; inspect effective lock metadata, not just a source declaration (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/frontmatter.md#strict-mode-strict">strict mode</a>; <a class="xref" href="governance-and-finops.html">Chapter 13</a>).</p>
+  <p>The policy forces <strong>effective strictness</strong>; it doesn't ban the words <code>strict: false</code>. Compile the paired fixture without the CLI's strict flag. With the policy, the emitted lock records <code>"strict": true</code>. In a separate copy without <code>aw.json</code>, the opt-out lock omits the field rather than printing <code>false</code>. Compare the two locks, not just the exit codes (<code>content/research/updates/v1.4.8/policy-control-verification.json</code>).</p>
+  <p>This is a <strong>compile-time policy</strong>. Regenerate, review, and redeploy locks to apply it to existing workflows. It is separate from overridable defaults and runtime capability gates. The generated workflow path rejects non-strict locks on public repositories; inspect effective lock metadata, not just a source declaration (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/frontmatter.md#strict-mode-strict">strict mode</a>; <a class="xref" href="governance-and-finops.html">Chapter 13</a>).</p>
 
   <h3 id="detection-and-artifacts">The plan layer: detection and artifact hygiene</h3>
   <p>Input sanitization normalizes issue/PR text, including mention neutralization and URL filtering. It reduces unwanted interpretation but does not make the remaining text trusted. With safe outputs configured, a separate <strong>threat-detection job</strong> analyzes buffered outputs and patches before they are applied.</p>
-  <p>The default external <code>threat-detect</code> implementation performs <strong>its own AI inference</strong>. Its verdict gates proposed safe outputs, but it can miss attacks or flag legitimate work. Deterministic job ordering is not a deterministic safety proof. Detection also has an <strong>independent AI Credits budget</strong>: the target fallback is 400 AIC unless overridden, not a slice of the main agent's cap. Actions compute is separate again (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/threat-detection.md">threat detection and its budget</a>).</p>
-  <p><code>safe-outputs.threat-detection</code> is the enable/configuration control. <code>features.gh-aw-detection: false</code> selects the <em>legacy inline implementation</em>; it does <strong>not</strong> disable detection. The worked recipe leaves default detection enabled.</p>
+  <p>The default detector performs <strong>its own AI inference</strong>. It can miss attacks or flag legitimate work. It also has an independent budget, with a fallback of 400 AI Credits, not a slice of the main agent's cap. Actions compute is separate again (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/threat-detection.md#detection-budget">detection budget</a>).</p>
+  <p><strong>Can the hardened workflow still post a flagged comment?</strong> Yes. Compiler strictness and <code>safe-outputs.threat-detection.continue-on-error</code> are separate controls. The sample uses strict compilation and the detector's default warn mode (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/threat-detection.md#error-handling">detection policy</a>).</p>
+  <ul>
+    <li><strong>Warn mode (<code>true</code>):</strong> reviewable outputs such as comments and PRs can proceed with a caution for a threat finding or a warning for a detector failure or invalid result. A failed assessment is neither a finding nor a clean bill of health. Branch pushes become review PRs; non-reviewable actions such as closing an issue are stopped. Warnings and failures also update a detection tracking issue by default.</li>
+    <li><strong>Strict detection (<code>false</code>):</strong> those outcomes fail the detection job and block safe outputs. Choose this policy if even a flagged comment must not be published.</li>
+  </ul>
+  <p>Some failures block publication even in warn mode. If the expected activation prompt is missing, the detector won't trust the agent's copy instead. An active detection run also requires successful redaction. <code>features.gh-aw-detection: false</code> selects the legacy inline implementation; it doesn't turn detection off (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/threat-detection.md#how-it-works">detector inputs and checks</a>).</p>
   <p>Redaction and smaller artifact packages reduce exposure at the same plan boundary:</p>
   <ul>
-    <li><strong>Mask recognized credentials.</strong> Secret redaction scans artifact files before upload. Token/OAuth exclusion and git/URL, MCP, and telemetry handling were hardened during this interval; v0.88.7 also guards OTLP endpoints against scheme-only authorization headers, such as a bearer scheme without a token (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/introduction/architecture.mdx#secret-redaction">redaction mechanism</a>; <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">target release</a>).</li>
-    <li><strong>Package known files.</strong> v0.88.7 restricts agent artifact packaging to known files and moves Claude debug logs outside the agent data directory. This reduces accidental collection; it does not prove that the selected files contain no private data (<a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">packaging changes</a>).</li>
-    <li><strong>Export less detector output.</strong> Default external detection uploads <code>detection_result.json</code> and <code>step-summary.md</code>, not its transcript-derived <code>detection.log</code>, which may echo sensitive agent content (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/artifacts.md#detection">detection artifacts</a>).</li>
+    <li><strong>Distinguish saved files from live logs.</strong> gh-aw scans saved files for recognized credentials. The bundled detector also streams output to the live Actions log, where Actions applies registered masks. Unregistered values can appear there (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/threat-detection.md#how-it-works">log handling</a>).</li>
+    <li><strong>Share only what you need.</strong> The default <code>detection</code> artifact contains <code>detection_result.json</code> and <code>step-summary.md</code>, not the harness transcript or <code>detection.log</code> (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/artifacts.md#detection">detection artifacts</a>).</li>
   </ul>
   <p>Unknown or transformed secrets can escape recognition, and authorized output can disclose sensitive facts without containing a credential. Review artifacts before sharing them; minimized, redacted evidence is neither complete nor infallible.</p>
   <aside class="callout callout--builder" aria-label="Builder detail">
@@ -115,7 +106,7 @@
     <tbody>
       <tr><td>reads issues/PRs and proposes comments</td><td>Keep read-only repository scopes and default Docker. Consider <code>network: {}</code> only after checking which direct egress the task needs; tooling and inference are separate paths.</td></tr>
       <tr><td>installs packages inside the agent sandbox</td><td>Add only the needed ecosystem after review. Changing the engine is not a reason to add all provider or registry domains.</td></tr>
-      <tr><td>runs on a public repository</td><td>Keep effective strict mode. The automatic <code>min-integrity: approved</code> threshold for GitHub tool reads is an input filter, not proof that admitted content is safe (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/introduction/architecture.mdx#integrity-filtering">integrity filtering</a>).</td></tr>
+      <tr><td>runs on a public repository</td><td>Keep effective strict mode. The automatic <code>min-integrity: approved</code> threshold for GitHub tool reads is an input filter, not proof that admitted content is safe (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/introduction/architecture.mdx#integrity-filtering">integrity filtering</a>).</td></tr>
       <tr><td>can receive outsider-controlled input</td><td>Review <code>on.roles</code> and fork policy from <a class="xref" href="triggers.html">Chapter 4</a>. An admitted collaborator can still supply untrusted text.</td></tr>
       <tr><td>needs a host service or specialized runtime</td><td>Review the trust-boundary change and verify runner prerequisites separately. A compiling profile is not evidence that the service or KVM works.</td></tr>
     </tbody>
@@ -130,15 +121,15 @@
   </ul>
 
   <h3>Hardening includes updating the deployed lock</h3>
-  <p>The target's compatibility policy blocks activation for compiler versions <strong>v0.82.8 through v0.85.3</strong> because of a specific security advisory. <strong>v0.81.6 is not in that range.</strong> The tagged policy's hard <code>minimumVersion</code>, v0.65.3, is a separate check; the blocked interval is not a universal v0.85.3 floor (<a href="https://github.com/github/gh-aw/blob/v0.88.7/.github/aw/compat.md">advisory and remediation</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/.github/aw/compat.json">exact policy</a>).</p>
-  <p>For this target, use v0.88.7, regenerate and review the locks, then redeploy them through your normal review process. Upgrading a local CLI or editing <code>aw.json</code> alone does not replace deployed artifacts. Activation compatibility checks and repository compilation policy apply through their supported gh-aw paths; they do not protect manually written workflows or workflows that bypass those checks.</p>
+  <p>Activation checks the compiler version recorded in the lock against a minimum and a separate list of blocked versions. Passing that check doesn't mean you have the newest protections (<a href="https://github.com/github/gh-aw/blob/v1.4.8/.github/aw/compat.md">advisory and remediation</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/.github/aw/compat.json">tagged policy</a>).</p>
+  <p>For this edition, regenerate the locks with v1.4.8, review them and redeploy them through your normal review process. Upgrading a local CLI or editing <code>aw.json</code> alone doesn't replace deployed workflows.</p>
 </section>
 
 <section data-slot="worked-example-a-hardened-least-privilege-repo-assistant" data-title="Worked example: a hardened, least-privilege Repo Assistant">
-  <p>Keep the Repo Assistant's small triage task and existing permissions, egress list, and output caps. The only additional frontmatter below makes the <em>default</em> Docker profile explicit. The prompt no longer promises that a permitted comment or request cannot cause harm.</p>
+  <p>Keep the Repo Assistant's small triage task. This time, make the default Docker profile explicit and read the role gate, egress list and output limits together.</p>
 
   <figure class="code">
-    <figcaption><code>examples/ch07/repo-assistant-hardened.md</code> &mdash; complete Markdown workflow for v0.88.7; live run not performed</figcaption>
+    <figcaption><code>examples/ch07/repo-assistant-hardened.md</code> &mdash; complete Markdown workflow for v1.4.8; live run not performed</figcaption>
     <pre><code class="language-markdown">---
 on:
   issues:
@@ -163,6 +154,7 @@ safe-outputs:
   add-labels:
     allowed: [bug, enhancement, question, documentation]
     max: 1
+    max-labels: 1
 ---
 
 # Repo Assistant — hardened, least-privilege triage
@@ -192,28 +184,28 @@ or the resulting comment is safe.</code></pre>
     <li><strong>Trigger admission</strong> uses <code>roles</code> nested under <code>on</code>. Actors outside the allowed roles do not get agent work through this gate; it is not a verdict on the issue's contents.</li>
     <li><strong>Sandbox and egress</strong> isolate the agent and constrain ordinary outbound destinations. The unchanged <code>defaults</code> and <code>github</code> bundles still contain reachable recipients.</li>
     <li><strong>Strict compilation</strong> rejects specified configuration violations. Inspect the generated lock; the prompt's instructions are not enforcement.</li>
-    <li><strong>Time and output caps</strong> limit the agentic execution step to ten minutes and bound declared comment/label outputs. The timeout is not a ten-minute cap on every job or on the whole bill (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/frontmatter.md#run-configuration-run-name-runs-on-runs-on-slim-timeout-minutes">timeout scope</a>).</li>
+    <li><strong>Time and output caps</strong> allow ten minutes for the agentic execution step, one comment request and one label call with at most one label. The timeout doesn't cap every job or the whole bill (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/frontmatter.md#run-configuration-run-name-runs-on-runs-on-slim-timeout-minutes">timeout scope</a>).</li>
   </ul>
 
   <p>For a compile check, stage a copy as <code>.github/workflows/repo-assistant-hardened.md</code> in a disposable Git repository and use the fixed-target compiler. Keep diagnostic fixtures out of your live workflows directory.</p>
   <figure class="code">
-    <figcaption>Compile-check commands with the v0.88.7 compiler &mdash; not a captured run transcript or a deployment command</figcaption>
+    <figcaption>Compile-check commands with the v1.4.8 compiler &mdash; not a captured run transcript or a deployment command</figcaption>
     <pre><code class="language-shell">gh aw version
 gh aw compile --strict .github/workflows/repo-assistant-hardened.md</code></pre>
   </figure>
-  <p>Confirm that the compiler reports v0.88.7, exits successfully, and emits a nonempty lock whose metadata records <code>"compiler_version": "v0.88.7"</code> and <code>"strict": true</code>. Preserve and review diagnostics. Compilation does not invoke an engine, but dependency resolution and validators may use the network; a PASS does not establish sandbox execution, scanner coverage, or secret approval.</p>
+  <p>Confirm that the compiler reports v1.4.8, exits successfully, and emits a nonempty lock whose metadata records <code>"compiler_version": "v1.4.8"</code> and <code>"strict": true</code>. Preserve and review diagnostics. Compilation does not invoke an engine, but dependency resolution and validators may use the network; a PASS does not establish sandbox execution, scanner coverage, or secret approval.</p>
 
   <h3>Small diagnostic fixtures, not deployment recipes</h3>
   <ul>
     <li><code>examples/ch07/no-network.md</code> isolates the <code>network: {}</code> syntax. Its target compile evidence does not prove a wholly offline workflow.</li>
     <li><code>examples/ch07/strict-policy/opt-out.md</code> is paired with <code>aw.json</code>. To reproduce effective strictness, stage <em>both</em> under a temporary repository's <code>.github/workflows/</code>, compile without the CLI strict flag, and inspect the emitted strict metadata. Compiling with the flag alone would not test the repository policy.</li>
   </ul>
-  <p>These diagnostics were copied from target-compiled probes. Their <code>safe-outputs.noop</code> declaration can still leave a generated issue fallback; neither is a production &ldquo;no writes&rdquo; recipe. The rejected legacy <code>sudo</code> configuration remains a negative excerpt, outside the positive workflow corpus.</p>
+  <p>Both diagnostics declare only <code>safe-outputs.noop</code>. As you saw in <a class="xref" href="safe-outputs.html">Chapter 6</a>, that can still enable issue creation; neither is a production &ldquo;no writes&rdquo; recipe.</p>
 
   <aside class="callout callout--note" aria-label="Live-run prerequisites and limits">
     <p class="callout-title">Live-run prerequisites and limits</p>
     <p>The triage recipe requires an Issues-enabled repository, the allowed labels to exist, a supported Linux/Docker runner, and reviewed Copilot authentication. It retains the <code>COPILOT_GITHUB_TOKEN</code> PAT path; no billing permission was added merely to suppress a compiler tip. See <a class="xref" href="engines.html">Chapter 5</a> for authentication and <a class="xref" href="safe-outputs.html">Chapter 6</a> for label/output prerequisites.</p>
-    <p>No live workflow, model inference, Docker sandbox, scanner, or secret-approval success is claimed here. The book repository has Issues disabled, so isolated compilation is not deployment-context certification. Missing credentials limit a live run; they never excuse a compile failure. Default sanitization, AI detection, and redaction add defenses, not a promise of harmless output.</p>
+    <p>The book repository has Issues enabled, but isolated compilation doesn't test the deployment. No live workflow, model inference, Docker sandbox, scanner or secret approval is claimed here. Missing credentials limit a live run; they never excuse a compile failure.</p>
   </aside>
 </section>
 
@@ -224,7 +216,7 @@ gh aw compile --strict .github/workflows/repo-assistant-hardened.md</code></pre>
     <li>Least-privilege <strong>permissions</strong> and role admission bound authority; they do not make admitted content or authorized output safe.</li>
     <li>The default <strong>Docker runtime</strong> is rootless, network-isolated AWF. An agent egress policy is not a whole-workflow offline guarantee, and allowed hosts can receive sensitive data.</li>
     <li><strong>Repository strict policy</strong> enforces effective compilation rules. Regenerated, reviewed, redeployed locks are necessary to apply compile-time changes; compatibility blocking is a separate, scoped check.</li>
-    <li><strong>Detection performs AI inference with its own budget.</strong> Sanitization, detection, redaction, and known-file packaging reduce exposure but do not prove safety.</li>
+    <li><strong>Detection performs AI inference with its own budget.</strong> Its default warn mode can publish flagged reviewable outputs even when compilation is strict.</li>
   </ul>
   <p><strong>What's next.</strong> The assistant may need more capabilities: querying a database, browsing docs, or calling an API. In <a class="xref" href="tools-and-mcp.html">Chapter 8: Tools &amp; MCP</a>, you grant them deliberately, reviewing each tool's authority, transport, and data exposure rather than assuming every engine or MCP server has the same security contract.</p>
 </section>

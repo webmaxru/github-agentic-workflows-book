@@ -6,8 +6,8 @@
   <title>Governance &amp; FinOps: Policy and Cost at Scale | GitHub Agentic Workflows: An Interactive Book</title>
   <meta name="description" content="Separate agent, detector, admission, and compute costs; apply scoped budgets and policy; and use forecasts without mistaking them for a complete bill cap.">
   <meta name="author" content="Maxim Salnikov">
-  <meta name="book-content-version" content="1.2">
-  <meta name="gh-aw-framework-version" content="v0.88.7">
+  <meta name="book-content-version" content="1.3">
+  <meta name="gh-aw-framework-version" content="v1.4.8">
   <link rel="canonical" href="https://aw.isainative.dev/chapters/governance-and-finops.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -46,7 +46,7 @@
   <script defer src="../assets/app.js"></script>
   <script>window.__APPINSIGHTS_CONNECTION_STRING__="";</script>
   <script defer src="../assets/analytics.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/governance-and-finops.html#article","headline":"Governance \u0026 FinOps: Policy and Cost at Scale","name":"Governance \u0026 FinOps: Policy and Cost at Scale","description":"Separate agent, detector, admission, and compute costs; apply scoped budgets and policy; and use forecasts without mistaking them for a complete bill cap.","url":"https://aw.isainative.dev/chapters/governance-and-finops.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.2","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v0.88.7","url":"https://github.com/github/gh-aw/releases/tag/v0.88.7"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Organization (fleet at scale)","keywords":"max-ai-credits, AI Credits billing, token efficiency, governance / policy, APM governance (apm-policy.yml), cost controls (FinOps), models.allowed / models.blocked, forecast uncertainty, repository strict policy and default-resolution timing"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/governance-and-finops.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Organization (fleet at scale)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"Governance \u0026 FinOps: Policy and Cost at Scale","item":"https://aw.isainative.dev/chapters/governance-and-finops.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://aw.isainative.dev/chapters/governance-and-finops.html#article","headline":"Governance \u0026 FinOps: Policy and Cost at Scale","name":"Governance \u0026 FinOps: Policy and Cost at Scale","description":"Separate agent, detector, admission, and compute costs; apply scoped budgets and policy; and use forecasts without mistaking them for a complete bill cap.","url":"https://aw.isainative.dev/chapters/governance-and-finops.html","inLanguage":"en","author":{"@id":"https://aw.isainative.dev/#author"},"publisher":{"@id":"https://aw.isainative.dev/#author"},"isPartOf":{"@id":"https://aw.isainative.dev/#book"},"version":"1.3","about":{"@type":"SoftwareApplication","name":"GitHub Agentic Workflows (gh-aw)","softwareVersion":"v1.4.8","url":"https://github.com/github/gh-aw/releases/tag/v1.4.8"},"image":"https://aw.isainative.dev/og-image.png","articleSection":"The Organization (fleet at scale)","keywords":"max-ai-credits, AI Credits billing, token efficiency, governance / policy, APM governance (apm-policy.yml), cost controls (FinOps), models.allowed / models.blocked, router candidates versus request policy, forecast uncertainty, repository strict policy and default-resolution timing"},{"@type":"Person","@id":"https://aw.isainative.dev/#author","name":"Maxim Salnikov","url":"https://www.linkedin.com/in/webmax/","sameAs":["https://www.linkedin.com/in/webmax/","https://github.com/webmaxru"],"worksFor":{"@type":"Organization","name":"Microsoft"}},{"@type":"BreadcrumbList","@id":"https://aw.isainative.dev/chapters/governance-and-finops.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aw.isainative.dev/"},{"@type":"ListItem","position":2,"name":"The Organization (fleet at scale)","item":"https://aw.isainative.dev/#contents"},{"@type":"ListItem","position":3,"name":"Governance \u0026 FinOps: Policy and Cost at Scale","item":"https://aw.isainative.dev/chapters/governance-and-finops.html"}]}]}</script>
 </head>
 <body class="chapter-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -99,7 +99,7 @@
 
     <div class="content-shell">
       <header class="chapter-header">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 13 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.2</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Chapter 13 <span class="fm-sep">·</span> <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> <span class="fm-sep">·</span> <a href="../versions.html">Content edition v1.3</a> <span class="fm-sep">·</span> <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></nav>
         <p class="fm"><span class="fm-k">chapter:</span> <span class="fm-v">13</span><span class="fm-sep">·</span><span class="fm-k">part:</span> <span class="fm-v">The Organization (fleet at scale)</span></p>
         <h1>Governance &amp; FinOps: Policy and Cost at Scale</h1>
         <p class="lead">Separate agent, detector, admission, and compute costs; apply scoped budgets and policy; and use forecasts without mistaking them for a complete bill cap.</p>
@@ -114,7 +114,7 @@
               <li><a href="#concept-agentic-work-has-a-budget-and-a-policy-surface">Concept: agentic work has a budget and a policy surface</a></li>
               <li><a href="#in-gh-aw-max-ai-credits-ai-credits-token-efficiency-policy">In gh-aw: max-ai-credits, AI Credits, token efficiency, policy</a></li>
               <li><a href="#when-to-cap-meter-and-gate-cost-and-risk-trade-offs">When to cap, meter, and gate (cost and risk trade-offs)</a></li>
-              <li><a href="#worked-example-a-budgeted-policy-compliant-repo-assistant">Worked example: a budgeted, policy-compliant Repo Assistant</a></li>
+              <li><a href="#worked-example-a-budgeted-repo-assistant-and-policy-probes">Worked example: a budgeted Repo Assistant and policy probes</a></li>
               <li><a href="#recap-and-what-s-next">Recap &amp; what&#x27;s next</a></li>
             </ol>
           </nav>
@@ -128,6 +128,7 @@
             <li>APM governance (apm-policy.yml)</li>
             <li>cost controls (FinOps)</li>
             <li>models.allowed / models.blocked</li>
+            <li>router candidates versus request policy</li>
             <li>forecast uncertainty</li>
             <li>repository strict policy and default-resolution timing</li>
             </ul>
@@ -144,7 +145,7 @@
           <h2 id="objective"><a class="anchor-link" href="#objective" aria-label="Link to Objective section">Objective</a></h2>
           <div class="section-content" data-content-slot="objective">
 <p>By the end of this chapter you can <strong>cap, meter, and gate</strong> agentic work by choosing scoped budgets, model and capability policies, and dependency controls for a growing fleet.</p>
-  <p>This chapter targets <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7"><strong>gh aw v0.88.7</strong></a>, inspected on <time datetime="2026-09-15">2026-09-15</time>; the separate APM integration targets <a href="https://github.com/microsoft/apm/releases/tag/v0.28.0"><strong>APM 0.28.0</strong></a>, inspected on <time datetime="2026-09-16">2026-09-16</time>. Build on the evidence loop in <a class="xref" href="observability-and-debugging.html">Chapter 12</a> and governed reuse in <a class="xref" href="reuse-and-memory.html">Chapter 11</a>. Compilation evidence here is not a live billing or policy-enforcement test.</p>
+  <p>This chapter targets <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8"><strong>gh aw v1.4.8</strong></a>. Build on the evidence loop in <a class="xref" href="observability-and-debugging.html">Chapter 12</a> and governed reuse in <a class="xref" href="reuse-and-memory.html">Chapter 11</a>. Compilation doesn't test live billing, model access or package-policy enforcement.</p>
           </div>
         </section>
         <section class="chapter-section" data-section="concept-agentic-work-has-a-budget-and-a-policy-surface">
@@ -152,7 +153,7 @@
           <div class="section-content" data-content-slot="concept-agentic-work-has-a-budget-and-a-policy-surface">
 <p>Even ordinary CI has variable compute costs. Agentic work adds another variable: how much model inference each run uses to read, reason, and retry. A looping agent or an over-eager schedule can spend resources without producing useful work. FinOps therefore starts with both a budget and an outcome to measure, not just a cheaper model.</p>
   <p>At one repo, this is a cost knob. Across an org, it becomes a <strong>policy surface</strong>: which workflows may run, which capabilities and dependencies they may use, what they may spend, and which model they select. Central governance makes those choices reviewable, but a central setting only governs the execution paths that actually consume it.</p>
-  <p id="ch13-control-scopes">Keep three distinctions in mind. <strong>Admission</strong> decides whether to start work; <a href="#ch13-budget-controls">budget enforcement</a> limits a defined resource path after it starts. <strong>Defaults</strong> fill gaps; <a href="#ch13-defaults-and-gates">policy gates</a> restrict supported behavior. <strong>Forecasts</strong> estimate future usage; neither a forecast nor a main-agent cap is a ceiling on the entire bill. Main inference, threat-detection inference, Actions compute, and execution time need separate accounting (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/cost-management.md">Cost Management</a>).</p>
+  <p id="ch13-control-scopes">Keep three distinctions in mind. <strong>Admission</strong> decides whether to start work; <a href="#ch13-budget-controls">budget enforcement</a> limits a defined resource path after it starts. <strong>Defaults</strong> fill gaps; <a href="#ch13-defaults-and-gates">policy gates</a> restrict supported behavior. <strong>Forecasts</strong> estimate future usage; neither a forecast nor a main-agent cap is a ceiling on the entire bill. Main inference, threat-detection inference, Actions compute, and execution time need separate accounting (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/cost-management.md">Cost Management</a>).</p>
   <aside class="callout callout--leader" aria-label="Leader takeaway">
     <p class="callout-title">Leader lens: predictability comes from scoped controls and evidence</p>
     <p>Ask &ldquo;what will it cost?&rdquo; and &ldquo;what is it allowed to do?&rdquo;, then require an owner, an enforcement point, and evidence for each answer. Track useful, accepted outcomes alongside credits and compute. A low-cost workflow that repeatedly fails its task is not necessarily good value; an org default is not an unbreakable org spending limit.</p>
@@ -163,41 +164,37 @@
           <h2 id="in-gh-aw-max-ai-credits-ai-credits-token-efficiency-policy"><a class="anchor-link" href="#in-gh-aw-max-ai-credits-ai-credits-token-efficiency-policy" aria-label="Link to In gh-aw: max-ai-credits, AI Credits, token efficiency, policy section">In gh-aw: max-ai-credits, AI Credits, token efficiency, policy</a></h2>
           <div class="section-content" data-content-slot="in-gh-aw-max-ai-credits-ai-credits-token-efficiency-policy">
 <h3 id="ch13-budget-controls">Per-workflow budgets: name what each limit covers</h3>
-  <p><strong>AI Credits (AIC)</strong> provide a common inference-cost metric, calculated from model pricing data. They are best-effort estimates, not a substitute for the provider's billing dashboard; Actions compute is billed separately (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/cost-management.md#ai-credits-aic">AIC reference</a>).</p>
-  <aside class="callout callout--note" aria-label="Budget default errata">
-    <p class="callout-title">ERRATA: these credit defaults were already present</p>
-    <p>Both inspected versions emit the same main-agent, daily, and detector credit fallbacks below. In particular, &ldquo;the daily guardrail is disabled when omitted&rdquo; is a baseline documentation error, <strong>not</strong> a newly added default in v0.88.7. The paired compiler probes agree with the <a href="https://github.com/github/gh-aw/blob/v0.81.6/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md#precedence">v0.81.6</a> and <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md#precedence">v0.88.7 enterprise-control references</a>, despite conflicting prose elsewhere.</p>
-  </aside>
+  <p><strong>AI Credits (AIC)</strong> provide a common inference-cost metric, calculated from model pricing data. They are best-effort estimates, not a substitute for the provider's billing dashboard; Actions compute is billed separately (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/cost-management.md#ai-credits-aic">AIC reference</a>).</p>
   <table>
-    <caption>Omitted-setting behavior in paired minimal compiler probes, inspected 2026-09-15; these are fallbacks, not measured usage</caption>
+    <caption>Built-in <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md#precedence">v1.4.8 fallbacks</a> when no higher-priority value applies, not measured usage</caption>
     <thead>
-      <tr><th scope="col">Control</th><th scope="col">v0.81.6</th><th scope="col">v0.88.7</th></tr>
+      <tr><th scope="col">Control</th><th scope="col">Setting</th><th scope="col">Fallback</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">Main-agent inference budget</th><td>1000 AIC</td><td>1000 AIC</td></tr>
-      <tr><th scope="row">Daily workflow admission threshold</th><td>5000 AIC</td><td>5000 AIC</td></tr>
-      <tr><th scope="row">Independent detector inference budget</th><td>400 AIC</td><td>400 AIC</td></tr>
-      <tr><th scope="row">Agentic step timeout</th><td>20 minutes</td><td>20 minutes, with runtime-variable fallback</td></tr>
-      <tr><th scope="row">Generated agent job timeout</th><td>No explicit value emitted in the probe</td><td>60 minutes</td></tr>
-      <tr><th scope="row">Generated detection job timeout</th><td>No explicit value emitted in the probe</td><td>10 minutes</td></tr>
+      <tr><th scope="row">Main-agent inference budget</th><td><code>max-ai-credits</code></td><td>1000 AIC</td></tr>
+      <tr><th scope="row">Daily workflow admission threshold</th><td><code>max-daily-ai-credits</code></td><td>5000 AIC</td></tr>
+      <tr><th scope="row">Independent detector inference budget</th><td><code>safe-outputs.threat-detection.max-ai-credits</code></td><td>400 AIC</td></tr>
+      <tr><th scope="row">Agentic step timeout</th><td><code>timeout-minutes</code></td><td>20 minutes</td></tr>
+      <tr><th scope="row">Generated agent job timeout</th><td><code>jobs.agent.timeout-minutes</code></td><td>60 minutes</td></tr>
+      <tr><th scope="row">Generated detection job timeout</th><td><code>jobs.detection.timeout-minutes</code></td><td>10 minutes</td></tr>
     </tbody>
   </table>
-  <p><code>max-ai-credits</code> bounds the main agent's AWF-proxied inference, with steering messages at 80%, 90%, 95%, and 99% of its budget; integer values and <code>K</code>/<code>M</code> suffixes are supported (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/frontmatter.md#ai-credits-guardrail-max-ai-credits">Frontmatter</a>, inspected 2026-09-15). Detection has its own <code>safe-outputs.threat-detection.max-ai-credits</code> setting and fallback: lowering the main budget does not lower that separate allowance (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/threat-detection.md#detection-budget">Detection Budget</a>).</p>
+  <p><code>max-ai-credits</code> bounds the main agent's inference through the Agent Workflow Firewall (AWF). Look for <code>steering_notices</code> in <code>gh aw logs --json</code> to see recorded warnings as a run approaches a limit (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/artifacts.md#usage">usage evidence</a>). Lowering the main budget does not lower the <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/threat-detection.md#detection-budget">separate detection allowance</a>.</p>
   <figure class="code">
     <figcaption>Frontmatter excerpt from <code>examples/ch13/repo-assistant-budgeted.md</code>; the <a href="#ch13-budgeted-workflow">complete workflow</a> is below</figcaption>
     <pre><code class="language-yaml">max-ai-credits: 200
 max-daily-ai-credits: 2000
 timeout-minutes: 10</code></pre>
   </figure>
-  <p>The daily setting implements <a href="#ch13-control-scopes">admission, not reservation</a>. Before admitting an applicable run, it looks back over the same workflow's previous 24 hours. If recorded usage already meets or exceeds the threshold, activation warns, attempts an issue report, and skips the agent. Two activations can read the same history and both pass; the check does not atomically reserve their future spend. Its history and artifact lookups also consume GitHub API requests (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/cost-management.md#cap-daily-ai-credits-per-workflow">daily guardrail</a>).</p>
-  <p>The documented bypass paths matter: the check is skipped for <code>workflow_call</code>, <code>repository_dispatch</code>, and <code>workflow_dispatch</code> carrying internal <code>aw_context</code> metadata. Do not multiply a daily threshold by a calendar period and call the result a guaranteed bill ceiling. Trigger filtering and Actions concurrency need their own design; see <a class="xref" href="triggers.html">Chapter 4</a>.</p>
-  <p><code>timeout-minutes</code> limits the <em>agentic execution step</em>. It is not the generated agent job's timeout or the detection job's timeout: those cover every step of their respective jobs. The target's separate controls are <code>jobs.agent.timeout-minutes</code> and <code>jobs.detection.timeout-minutes</code> (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md#precedence">timeout defaults and precedence</a>). Nor is <code>on.stop-after</code> a runtime timer: it supplies an admission deadline, with stop-time preservation and explicit refresh covered in Chapter 4.</p>
+  <p>The daily setting implements <a href="#ch13-control-scopes">admission, not reservation</a>. Activation looks back over the same workflow's previous 24 hours and skips the agent when the budget is exhausted. Two activations can read the same history and both pass. An incomplete history can stop activation; missing usage isn't automatically zero (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/cost-management.md#cap-daily-ai-credits-per-workflow">daily guardrail</a>).</p>
+  <p>Try to test that guardrail with a manual dispatch and you'll miss it entirely. The check is skipped for <code>workflow_call</code>, <code>repository_dispatch</code> and <strong>all <code>workflow_dispatch</code> runs</strong>. A valid approval from a configured <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md">admission service</a> also supersedes the daily check and can supply run allowances. Review each trigger and concurrency setting separately (<a class="xref" href="triggers.html">Chapter 4</a>).</p>
+  <p><code>timeout-minutes</code> limits the <em>agentic execution step</em>. It is not the generated agent job's timeout or the detection job's timeout: those cover every step of their respective jobs. The target's separate controls are <code>jobs.agent.timeout-minutes</code> and <code>jobs.detection.timeout-minutes</code> (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md#precedence">timeout defaults and precedence</a>). Nor is <code>on.stop-after</code> a runtime timer: it supplies an admission deadline, with stop-time preservation and explicit refresh covered in Chapter 4.</p>
   <p><strong>Token efficiency</strong> remains useful: narrow the task, context, and tool results before increasing the budget. Read-only permissions primarily constrain authority; they do not by themselves make inference cheaper. Security and FinOps reinforce one another, but solve different problems.</p>
 
   <h3 id="ch13-defaults-and-gates">Org defaults, runtime gates, and repository strictness</h3>
-  <p>To implement the <a href="#ch13-control-scopes">default-versus-policy distinction</a>, first ask <em>when</em> a setting is read. <code>gh aw env</code> manages <code>GH_AW_DEFAULT_*</code> Actions variables through a separate YAML file with <code>default_</code>-prefixed keys. It does not inject every variable into every local compiler or rewrite every deployed lock (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/governance.md">Configuration Governance</a>).</p>
+  <p>To implement the <a href="#ch13-control-scopes">default-versus-policy distinction</a>, first ask <em>when</em> a setting is read. <code>gh aw env</code> manages <code>GH_AW_DEFAULT_*</code> Actions variables through a separate YAML file with <code>default_</code>-prefixed keys. It does not inject every variable into every local compiler or rewrite every deployed lock (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/governance.md">Configuration Governance</a>).</p>
   <table>
-    <caption>Three different resolution paths at v0.88.7</caption>
+    <caption>Three different resolution paths at v1.4.8</caption>
     <thead>
       <tr><th scope="col">Surface</th><th scope="col">Enforcement or resolution point</th><th scope="col">What a central edit can change</th></tr>
     </thead>
@@ -207,35 +204,37 @@ timeout-minutes: 10</code></pre>
       <tr><th scope="row">Runtime capability gates</th><td>Supported <code>GH_AW_POLICY_*</code> variables are checked by runtime components.</td><td>For example, <code>GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST=false</code> prevents the safe-outputs server from starting when PR creation is configured. It is not a numeric default.</td></tr>
     </tbody>
   </table>
-  <p>For runtime defaults, applicable repository variables take precedence over organization variables, then enterprise variables, then the built-in fallback. Variable visibility and local overrides still matter. A supported runtime gate can affect later runs without recompilation <em>when the deployed workflow includes that gate</em>; it does not govern arbitrary manually written Actions steps. These paths are documented separately in <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md">Enterprise Environment Controls</a> and <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/governance.md#runtime-policy-variables">Runtime Policy Variables</a>.</p>
+  <p>For runtime defaults, applicable repository variables take precedence over organization variables, then enterprise variables, then the built-in fallback. Variable visibility and local overrides still matter. A supported runtime gate can affect later runs without recompilation <em>when the deployed workflow includes that gate</em>; it does not govern arbitrary manually written Actions steps. These paths are documented separately in <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/compiler-enterprise-environment-controls.md">Enterprise Environment Controls</a> and <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/governance.md#runtime-policy-variables">Runtime Policy Variables</a>.</p>
 
-  <p><strong>New repository compile policy:</strong> put the following setting in <code>.github/workflows/aw.json</code>. Unlike an overridable default, it forces <em>effective strict compilation</em> for workflows processed by that compiler. The setting accepts <code>true</code>, not <code>false</code> (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/parser/schemas/repo_config_schema.json">repository schema</a>; <a href="https://github.com/github/gh-aw/commit/25fb43e7898db2c8bcd6a9cdbadffed38242c03e">strict-policy change</a>).</p>
+  <p><strong>Repository compile policy:</strong> put the following setting in <code>.github/workflows/aw.json</code>. Unlike an overridable default, it forces <em>effective strict compilation</em> for workflows processed by that compiler. The setting accepts <code>true</code>, not <code>false</code> (<a href="https://github.com/github/gh-aw/blob/v1.4.8/pkg/parser/schemas/repo_config_schema.json">repository schema</a>).</p>
   <figure class="code">
     <figcaption>Repository JSON configuration excerpt, <strong>not workflow frontmatter</strong>; fixture: <code>examples/ch13/strict-policy/aw.json</code>, paired with the <a href="#ch13-strict-probe">strict-policy probe</a></figcaption>
     <pre><code class="language-json">{
   "strict": true
 }</code></pre>
   </figure>
-  <p>A harmless workflow containing <code>strict: false</code> can still compile successfully: the emitted metadata says <code>"strict": true</code>. A source opt-out does not defeat this policy; the write-permission variant of the shared probe failed strict validation. Regenerate, review, and deploy locks to apply the policy. It does not repair old locks or automatically protect a manual workflow that bypasses the compiler. Keep the surrounding review and required-check controls from <a class="xref" href="defense-in-depth.html">Chapter 7</a>.</p>
+  <p>A workflow containing <code>strict: false</code> can still compile successfully: the emitted metadata says <code>"strict": true</code>. A source opt-out does not defeat this policy. Regenerate, review, and deploy locks to apply it. It does not repair old locks or automatically protect a manual workflow that bypasses the compiler. Keep the surrounding review and required-check controls from <a class="xref" href="defense-in-depth.html">Chapter 7</a>.</p>
   <aside class="callout callout--builder" aria-label="Builder detail">
     <p class="callout-title">Builder detail: roll out settings at the right phase</p>
-    <p>Start with enterprise defaults, add org and repo exceptions deliberately, and inventory explicit frontmatter/import values. Export existing defaults before editing them: <code>gh aw env update</code> treats omitted or <code>null</code> keys as deletions, so a tiny excerpt is not a safe replacement for a full exported file. Preview with <code>--dry-run</code>, wire compiler-read values into CI's compile environment, and inspect generated locks before deployment (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/governance.md#apply-defaults-safely">safe defaults rollout</a>).</p>
+    <p>Start with enterprise defaults, add org and repo exceptions deliberately, and inventory explicit frontmatter/import values. Export existing defaults before editing them: <code>gh aw env update</code> treats omitted or <code>null</code> keys as deletions, so a tiny excerpt is not a safe replacement for a full exported file. Preview with <code>--dry-run</code>, wire compiler-read values into CI's compile environment, and inspect generated locks before deployment (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/governance.md#apply-defaults-safely">safe defaults rollout</a>).</p>
   </aside>
 
   <h3 id="ch13-model-policy">Model policy and uncertain forecasts</h3>
-  <p>Model choice implements a preference; model permission policy implements a gate. At this target, <code>engine.model</code> takes precedence over top-level <code>model</code>; it has not been removed. Copilot's omitted-model fallback changed from <code>claude-sonnet-4.6</code> to <code>auto</code>. That selector can vary the concrete model used, so an unchanged task is not necessarily a like-for-like cost comparison (<a href="https://github.com/github/gh-aw/commit/6058f2272599aed5fe00cbd9d572ca89298cf3ea">fallback change</a>; <a href="https://github.com/github/gh-aw/commit/b588b670994c62e6ac5c2b642e15098bcfedc4f7">override precedence</a>; <a class="xref" href="engines.html">Chapter 5</a>).</p>
-  <p>Use <code>models.allowed</code> and <code>models.blocked</code> to express model access policy &mdash; the final key is <strong><code>blocked</code>, not <code>disallowed</code></strong>. The <a href="#ch13-models-probe">complete probe below</a> permits the <code>claude-*</code> family while excluding <code>claude-opus-*</code>. This is not a credit allocation or proof that the provider will serve a permitted model (<a href="https://github.com/github/gh-aw/blob/v0.88.7/pkg/parser/schemas/main_workflow_schema.json">workflow schema</a>). For dynamic selectors such as <code>auto</code>, the firewall accounts against the resolved concrete model rather than assigning a fictitious fixed price to &ldquo;auto&rdquo; (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/cost-management.md#ai-credits-with-dynamic-model-selectors">dynamic-model accounting</a>).</p>
+  <p>Would you use the same model for a one-line question and an intermittent crash? Experimental <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/model-routing.md">model routing</a> chooses a main model and reasoning effort per run. Use <code>model: router</code> for mixed tasks, or choose <code>router/economy</code>, <code>router/balanced</code> or <code>router/robust</code>. These are preferences, not price limits. Pin a concrete model when a particular capability matters.</p>
+  <p>When migrating, remove any overriding <code>engine.model</code> pin and replace deprecated main-agent <code>model: auto</code> with <code>model: router</code> on eligible workflows. Eligible Copilot inference workflows on AWF v0.29.21 or newer can already route when you omit the model. To keep ordinary engine defaults without routing, omit the model and set <code>model-routing: false</code>. Check the engine and live catalog requirements in <a class="xref" href="engines.html">Chapter 5</a> before changing the lock.</p>
+  <p>The <a href="#ch13-models-probe">probe below</a> gives the router two candidates. <code>model-routing.allowed-models</code> takes exact names or aliases, not globs. It narrows the main agent's choices, not a sub-agent's. The separate experimental <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/glossary.md#model-policy-modelsallowed-modelsblocked">model policy</a> checks requests throughout the main agent job, including sub-agents: <code>models.allowed</code> admits <code>claude-*</code>, but <code>models.blocked</code> excludes <code>claude-opus-*</code> even though it matches. The shortlist can't override a block or grant provider access.</p>
+  <p>Start with <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/adaptive-routing.md"><code>model-routing.learning: observe</code></a> if you want to compare choices before changing them. Learning is off by default. Observation leaves selection alone but adds evaluation and a trusted writer to <code>memory/adaptive-routing/&lt;workflow&gt;</code>. Review its write permission and branch rules. Eligible first attempts from the default branch contribute evidence; reruns don't. Live <code>learning: true</code> can test alternatives and switch models based on outcomes and cost. To stop switching, return to <code>observe</code> and recompile. Neither mode replaces a credit limit.</p>
   <figure class="code">
-    <figcaption>CLI examples checked against v0.88.7 help on 2026-09-15 &mdash; sample window and count are choices, not measured results</figcaption>
+    <figcaption>Inspect the catalog, then estimate a week from recent history &mdash; v1.4.8 commands, not measured results</figcaption>
     <pre><code class="language-text">gh aw models --json --refresh-observed=false
 gh aw forecast repo-assistant-budgeted --period week --days 7 --sample 50 --json</code></pre>
   </figure>
-  <p><code>models</code> reports catalog data, aliases, and local observations; the flag above avoids its default observed-model log refresh. <code>forecast</code> uses historical completed runs to project usage and requires repository access and usable history. Its experimental label was removed in <a href="https://github.com/github/gh-aw/releases/tag/v0.84.0">v0.84.0</a>, but promotion is not an accuracy guarantee (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/setup/cli.md">target CLI reference</a>).</p>
-  <p>No forecast or billing rate was measured for this chapter. Record the observation date, workflow/model configuration, sample coverage, and pricing source with any forecast you produce. Small samples, changed triggers, or <code>auto</code> routing can invalidate an extrapolation. Reconcile inference estimates with provider charges and Actions compute instead of presenting a catalog estimate as an invoice.</p>
+  <p><code>models</code> reports catalog data, aliases, and local observations; the flag above avoids its default observed-model log refresh. <code>forecast</code> uses historical completed runs to project usage and requires repository access and usable history. Its experimental label was removed in <a href="https://github.com/github/gh-aw/releases/tag/v0.84.0">v0.84.0</a>, but promotion is not an accuracy guarantee (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/setup/cli.md">target CLI reference</a>).</p>
+  <p>No forecast or billing rate was measured here. Record the window, triggers, pricing source and sample coverage. Use <code>gh aw audit &lt;run-url&gt; --models</code> to check the run's catalog and routing evidence: compare the model actually used, not the word <code>router</code>. A changed model mix can invalidate an extrapolation. Reconcile <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/cost-management.md">inference estimates</a> with provider charges and Actions compute.</p>
 
   <h3 id="ch13-apm-policy">Governing the agent supply chain (APM)</h3>
-  <p>Budgets and capability gates do not decide which instructions an agent should trust. Skills and prompts are an input supply chain: approved provenance and repeatable installation reduce risk, but do not prove that content is safe. <strong>APM is independently versioned</strong>, not another name for native gh-aw skills, plugins, or imports. Use the separately pinned bridge in <a class="xref" href="reuse-and-memory.html">Chapter 11</a>; <code>gh aw compile</code> does not install its package graph or test APM policy.</p>
-  <p>The following corrections are <strong>ERRATA to the earlier governance promises</strong>, not new gh-aw security guarantees. For APM 0.28.0, inspected 2026-09-16:</p>
+  <p>Budgets and capability gates do not decide which instructions an agent should trust. Skills and prompts are an input supply chain: approved provenance and repeatable installation reduce risk, but do not prove that content is safe. As in <a class="xref" href="reuse-and-memory.html">Chapter 11</a>, <code>gh aw compile</code> doesn't install an APM package graph or test its policy.</p>
+  <p>APM is independently versioned. These checks refer to the <a href="https://github.com/microsoft/apm/releases/tag/v0.28.0">APM 0.28.0</a> contracts, not a live installation:</p>
   <ul>
     <li><strong>Policy is preview and discovery is bounded.</strong> Configured <code>extends</code> chains merge tighten-only; do not assume automatic inheritance at every enterprise/org/repo level. A repo-local policy can explicitly use <code>extends: org</code>. Discovery derives the owner from the remote and tries <code>.github-private</code> before <code>.github</code> and other candidates. Fetch failures can warn and proceed rather than block; review cache and no-cache failure behavior before relying on enforcement (<a href="https://github.com/microsoft/apm/blob/v0.28.0/docs/src/content/docs/enterprise/policy-reference.md">Policy Reference</a>; <a href="https://github.com/microsoft/apm/blob/v0.28.0/src/apm_cli/policy/discovery.py">discovery implementation</a>).</li>
     <li><strong>Bounded constraints and locks are different.</strong> <code>dependencies.require_pinned_constraint: true</code> accepts bounded version constraints, including suitable ranges and version tags, not just exact SHAs. <code>apm.lock.yaml</code> separately records resolved commits and deployment integrity data. Confirm that your chosen install path consumes that lock; <code>apm install --frozen</code> rejects missing or out-of-sync locks, while <code>apm audit</code> checks installed integrity. A committed lock is not a security approval or proof that the bridge's isolated inline-package install replays it (<a href="https://github.com/microsoft/apm/blob/v0.28.0/docs/src/content/docs/enterprise/policy-reference.md#require_pinned_constraint">constraint contract</a>; <a href="https://github.com/microsoft/apm/blob/v0.28.0/docs/src/content/docs/reference/lockfile-spec.md">lock specification</a>).</li>
@@ -251,7 +250,7 @@ dependencies:
     - "org/approved-security-skills/*"
   require_pinned_constraint: true</code></pre>
   </figure>
-  <p>A nonempty allowlist already rejects unmatched sources. <strong>Do not add <code>deny: ["*"]</code> to mean &ldquo;everything else&rdquo;</strong>: <code>*</code> matches one path segment. Replacing it with <code>**</code> would deny approved paths too, because matching denies take precedence. The fields above were checked against the versioned policy reference, and pure-source matcher diagnostics confirmed the unmatched-source rejection and the two wildcard cases (<a href="https://github.com/microsoft/apm/blob/v0.28.0/src/apm_cli/policy/matcher.py">APM matcher</a>). This is not a full policy installation test.</p>
+  <p>A nonempty allowlist already rejects unmatched sources. <strong>Do not add <code>deny: ["*"]</code> to mean &ldquo;everything else&rdquo;</strong>: <code>*</code> matches one path segment. Replacing it with <code>**</code> would deny approved paths too, because matching denies take precedence (<a href="https://github.com/microsoft/apm/blob/v0.28.0/src/apm_cli/policy/matcher.py">APM matcher</a>).</p>
   <p><code>PROXY_REGISTRY_ONLY=1</code> restricts direct VCS fallback and lock replay; it does <strong>not</strong> make the whole workflow air-gapped. Policy-file fetching still uses GitHub APIs, and other workflow components have their own network paths (<a href="https://github.com/microsoft/apm/blob/v0.28.0/docs/src/content/docs/enterprise/registry-proxy.md#coverage">proxy coverage</a>). No APM install or runtime policy-enforcement test was performed for this chapter.</p>
           </div>
         </section>
@@ -276,19 +275,19 @@ dependencies:
 
   <h3>When <em>not</em> to</h3>
   <ul>
-    <li><strong>Don't disable budgets to &ldquo;unblock&rdquo; a workflow.</strong> <code>max-ai-credits: -1</code> disables enforcement and steering. Diagnose looping, excessive context, or an under-sized allocation first; do not weaken strict mode to make a recipe compile.</li>
-    <li><strong>Don't confuse noise control with a shared wallet.</strong> Cooldown and daily history checks do not reserve spend. Cooldown's history lookup can fail open; parallel and internally dispatched runs need separate review (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/triggers.md">Triggers</a>).</li>
+    <li><strong>Don't disable budgets to &ldquo;unblock&rdquo; a workflow.</strong> <code>max-ai-credits: -1</code> disables the configured budget. On AWF releases after v0.29.11, <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/cost-management.md">steering notices can continue</a>. Diagnose loops, excessive context, or an undersized allocation first.</li>
+    <li><strong>Don't confuse noise control with a shared wallet.</strong> Cooldown and daily history checks do not reserve spend. Cooldown's history lookup can fail open; parallel and internally dispatched runs need separate review (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/triggers.md">Triggers</a>).</li>
     <li><strong>Don't set defaults so tight that every repo overrides them.</strong> Inspect the exceptions and effective values. Conversely, do not describe an overridable default or a most-specific-wins runtime variable as an immutable organization policy.</li>
     <li><strong>Don't rely on budgets or package scans for complete security.</strong> Keep <a class="xref" href="safe-outputs.html">safe outputs</a>, the firewall, permission boundaries, and human review. Approved content can still contain a bad instruction.</li>
-    <li><strong>Don't equate compilation with billing authorization.</strong> Centralized Copilot CLI billing requires an explicit <code>permissions.copilot-requests: write</code>, organization policy allowing it, and the updated deployed lock. The compiler does not add that permission automatically. The unchanged permission configuration in this chapter's samples uses the <code>COPILOT_GITHUB_TOKEN</code> PAT path for a live run, not an interactive CLI OAuth token (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/billing.md">Billing</a>; <a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/auth.mdx">Authentication</a>).</li>
+    <li><strong>Don't equate compilation with billing authorization.</strong> Centralized Copilot CLI billing requires an explicit <code>permissions.copilot-requests: write</code>, organization policy allowing it, and the updated deployed lock. The compiler does not add that permission automatically. The unchanged permission configuration in this chapter's samples uses the <code>COPILOT_GITHUB_TOKEN</code> PAT path for a live run, not an interactive CLI OAuth token (<a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/billing.md">Billing</a>; <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/auth.mdx">Authentication</a>).</li>
   </ul>
           </div>
         </section>
-        <section class="chapter-section" data-section="worked-example-a-budgeted-policy-compliant-repo-assistant">
-          <h2 id="worked-example-a-budgeted-policy-compliant-repo-assistant"><a class="anchor-link" href="#worked-example-a-budgeted-policy-compliant-repo-assistant" aria-label="Link to Worked example: a budgeted, policy-compliant Repo Assistant section">Worked example: a budgeted, policy-compliant Repo Assistant</a></h2>
-          <div class="section-content" data-content-slot="worked-example-a-budgeted-policy-compliant-repo-assistant">
+        <section class="chapter-section" data-section="worked-example-a-budgeted-repo-assistant-and-policy-probes">
+          <h2 id="worked-example-a-budgeted-repo-assistant-and-policy-probes"><a class="anchor-link" href="#worked-example-a-budgeted-repo-assistant-and-policy-probes" aria-label="Link to Worked example: a budgeted Repo Assistant and policy probes section">Worked example: a budgeted Repo Assistant and policy probes</a></h2>
+          <div class="section-content" data-content-slot="worked-example-a-budgeted-repo-assistant-and-policy-probes">
 <h3 id="ch13-budgeted-workflow">Keep the Repo Assistant's explicit allocation</h3>
-  <p>The running example keeps its original 200/2000 settings. Those are illustrative task allocations, not prices or measured forecasts. Its credit, step-time, and calendar controls address different scopes; it does not claim to satisfy an unseen organization's policy.</p>
+  <p id="worked-example-a-budgeted-policy-compliant-repo-assistant">The running example keeps its original 200/2000 settings. Those are illustrative task allocations, not prices or measured forecasts. Its credit, step-time, and calendar controls address different scopes; it does not claim to satisfy an unseen organization's policy.</p>
 
   <figure class="code">
     <figcaption><code>examples/ch13/repo-assistant-budgeted.md</code> &mdash; complete workflow, frontmatter and prompt kept in sync with the source; live run requires Copilot credentials</figcaption>
@@ -316,6 +315,7 @@ safe-outputs:
   add-labels:
     allowed: [bug, enhancement, question, documentation]
     max: 1
+    max-labels: 1
 ---
 
 # Repo Assistant — budgeted triage
@@ -324,8 +324,8 @@ You are the **Repo Assistant**. Triage the new issue with one concise comment an
 at most one label. Keep it efficient: read only what you need, and don't spend
 effort re-deriving context you already have.
 
-On a scheduled or manual run without an issue target, report no work rather than
-inventing a target.
+On a scheduled or manual run, call `noop` to explain that there is no triggering
+issue and stop. Do not invent a target.
 
 This example demonstrates **scoped budgets and policy**. The main agent has a
 `max-ai-credits: 200` budget; the rolling historical admission threshold is
@@ -338,22 +338,25 @@ are not replaced by organization defaults. Compile-time policy and supported
 runtime capability gates have different enforcement points.</code></pre>
   </figure>
 
-  <p>The main agent gets 200 AIC, while the unchanged independent detector fallback remains 400 AIC. The 2000 AIC threshold is a rolling historical admission check, and the 10-minute timeout covers only the agentic step; the target's generated job timeouts remain separate. <code>stop-after</code> bounds admission after its deadline, not the total duration of every already-started run.</p>
-  <p><strong>Live-run prerequisites:</strong> supply the Copilot PAT secret, enable Issues, and ensure the allowlisted labels exist. This recipe does not opt into label creation. The book repository had Issues disabled during inspection; compilation in a reference context is not evidence that issue outputs will deploy there (<a href="https://github.com/github/gh-aw/blob/v0.88.7/docs/src/content/docs/reference/safe-outputs.md">safe-output contract</a>). The prompt asks scheduled or manual runs without an issue target to report no work rather than inventing one.</p>
+  <p>Without an external admission override, the main agent gets 200 AIC. The independent detector fallback is 400 AIC. The 2000 AIC threshold checks rolling history on issue and scheduled runs, not manual dispatch. The 10-minute timeout covers only the agentic step. <code>stop-after</code> bounds admission, not the duration of work already started.</p>
+  <p><strong>Live-run prerequisites:</strong> supply the Copilot PAT secret, enable Issues, and ensure the allowlisted labels exist. The <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md#add-labels-add-labels">label policy</a> permits one call with one label, not label creation. Scheduled and manual runs request <code>noop</code> because there's no triggering issue. They can still cost credits: remove unused triggers before deployment.</p>
   <figure class="code">
-    <figcaption>Compile in an isolated copy of the examples tree; these commands assume <code>gh aw</code> resolves to v0.88.7, not an older personal extension</figcaption>
+    <figcaption>In a test repository, copy the workflow to <code>.github/workflows/</code> and confirm v1.4.8 before compiling</figcaption>
     <pre><code class="language-text">gh aw version
-gh aw compile examples/ch13/repo-assistant-budgeted.md --strict --no-check-update</code></pre>
+gh aw compile repo-assistant-budgeted --strict --no-check-update</code></pre>
   </figure>
   <p>If you use the isolated compiler from <a class="xref" href="your-first-workflow.html">Chapter 2</a>, invoke that executable instead. Compilation emits a lock without invoking the engine; it does not test credentials or demonstrate a successful triage run.</p>
 
   <h3 id="ch13-models-probe">Check a model policy independently of the triage task</h3>
   <figure class="code">
-    <figcaption><code>examples/ch13/models-policy.md</code> &mdash; complete compile-only diagnostic adopted from the successful v0.88.7 strict probe, not a budgeted-triage variant</figcaption>
+    <figcaption><code>examples/ch13/models-policy.md</code> &mdash; complete compile-only diagnostic, not a budgeted-triage variant</figcaption>
     <pre><code class="language-markdown">---
 on:
   workflow_dispatch:
-model: auto
+model: router
+model-routing:
+  allowed-models: [claude-haiku-4.5, claude-sonnet-4.6]
+  learning: observe
 models:
   allowed: ["claude-*"]
   blocked: ["claude-opus-*"]
@@ -361,9 +364,10 @@ safe-outputs:
   noop:
 ---
 
-Report no work. This compile-only probe demonstrates model access policy, not a price cap.</code></pre>
+Call `noop` to report that there is no task. This compile-only probe separates
+the router's shortlist from model access policy. Neither is a price cap.</code></pre>
   </figure>
-  <p>This uses the default Copilot engine and leaves budgets at their fallback paths. Compile success establishes the accepted configuration shape, not availability of the model family, successful <code>auto</code> routing, or a price. Keep the <a href="#ch13-budget-controls">budget controls</a> when applying model policy to a real task.</p>
+  <p>Compile this probe and look for the two candidate names, both access patterns and the <code>push_routing_history</code> job. No provider was queried to establish model availability, no choice was measured, and a no-work task wouldn't tell you which model triages well. Keep the <a href="#ch13-budget-controls">budget controls</a> on the real task.</p>
 
   <h3 id="ch13-strict-probe">Check effective repository strictness, not rejection of a word</h3>
   <figure class="code">
@@ -378,8 +382,8 @@ safe-outputs:
 
 Report no work. This compile-only probe tests repository-level strict-mode enforcement.</code></pre>
   </figure>
-  <p>In a scratch Git repository, place both fixtures under <code>.github/workflows/</code>, then run <code>gh aw compile opt-out --no-check-update</code> with the target compiler. The shared probe compiled without a CLI <code>--strict</code> override and emitted effective <code>"strict": true</code> metadata under v0.88.7. Checking only for a successful compile would miss the point: inspect both the compiler version and effective strictness. The final book verification gate uses CLI <code>--strict</code> for ordinary workflows, but stages adjacent <code>aw.json</code> and omits that flag for <code>strict-policy/</code> fixtures. The final run also recorded a separate no-policy control; positive fixtures still require exact-version, effective-strict metadata and nonempty locks.</p>
-  <p><strong>Diagnostic boundary:</strong> neither probe was run live. Declaring only <code>safe-outputs.noop</code> still emitted an automatic <code>create_issue</code> fallback in these probes; they are not recipes for disabling all writes. Provider credentials and repository features remain live-run prerequisites. The final authored source and embedded copies passed v0.88.7 compilation with exit code 0 and nonempty strict target locks; <code>content/research/updates/v0.88.7/verification.json</code> and <code>embedded-verification.json</code> record these technical results. Editorial review remains required before publication.</p>
+  <p>In a scratch Git repository, put <code>opt-out.md</code> beside <code>aw.json</code> under <code>.github/workflows/</code>. Run <code>gh aw compile opt-out --no-check-update</code> without <code>--strict</code>: forcing the flag would mask an ineffective policy. Check for <code>compiler_version</code> v1.4.8 and <code>"strict": true</code> in the lock. In a separate copy without the policy, the same opt-out omits the strict marker. Exit codes alone won't show you the difference.</p>
+  <p><strong>Diagnostic boundary:</strong> neither probe was run live. Declaring only <code>safe-outputs.noop</code> can still enable the automatic <a href="https://github.com/github/gh-aw/blob/v1.4.8/docs/src/content/docs/reference/safe-outputs.md">issue-creation fallback</a>. These aren't recipes for disabling writes.</p>
 
   <h3>Roll out the central settings deliberately</h3>
   <p>After reviewing effective values and variable visibility, an administrator can use this sequence. It illustrates the <a href="#ch13-defaults-and-gates">defaults and runtime-gate paths</a>; no organization settings were changed for this chapter.</p>
@@ -406,7 +410,7 @@ gh variable set GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST --org MY_ORG --body "fals
     <li>Budget <strong>main inference, detection, compute, and time separately</strong>. A daily historical threshold is not an atomic reservation or a complete bill cap.</li>
     <li>Distinguish <strong>compiler-process defaults, emitted runtime variables, and capability gates</strong>. A central edit only affects consumers of that setting.</li>
     <li>Repository <code>aw.json</code> can enforce effective strict compilation, but locks must be regenerated and deployed through a governed path.</li>
-    <li><code>models.allowed</code>/<code>models.blocked</code> restrict model access; <code>auto</code> can vary model choice. Forecasts remain estimates even after promotion out of experimental status.</li>
+    <li>The router chooses among eligible candidates; <code>models.allowed</code>/<code>models.blocked</code> restrict requests. Learning can change future choices. Neither a routing level nor a forecast caps spending.</li>
     <li>APM policy, bounded constraints, consumed locks, and content scans support <strong>reviewed dependency distribution</strong>, not guaranteed instruction safety or a whole-workflow air gap.</li>
     <li>Tune from the <a class="xref" href="observability-and-debugging.html">Chapter 12 evidence loop</a>, comparing accepted outcomes as well as resource use.</li>
   </ul>
@@ -421,7 +425,7 @@ gh variable set GH_AW_POLICY_ALLOW_CREATE_PULL_REQUEST --org MY_ORG --body "fals
       </main>
 
       <footer class="site-footer chapter-footer">
-        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.2</a> · <a href="https://github.com/github/gh-aw/releases/tag/v0.88.7">Verified with gh-aw v0.88.7</a></p>
+        <p>By <strong>Maxim Salnikov</strong> · Microsoft · <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub ↗</a> · <a href="https://isainative.substack.com/p/free-agentic-workflows-book" target="_blank" rel="noopener">Get the free PDF</a> · <a href="../versions.html">Content edition v1.3</a> · <a href="https://github.com/github/gh-aw/releases/tag/v1.4.8">Verified with gh-aw v1.4.8</a></p>
       </footer>
     </div>
   </div>

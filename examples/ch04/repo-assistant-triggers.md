@@ -13,10 +13,13 @@ engine: copilot
 network: defaults
 safe-outputs:
   add-comment:
+    target: "*"
     max: 1
   add-labels:
+    target: "*"
     allowed: [bug, enhancement, question, documentation, needs-info, stale]
-    max: 3
+    max: 1
+    max-labels: 1
 ---
 
 # Repo Assistant — triage on open, sweep on a schedule
@@ -26,18 +29,21 @@ your job depends on which one fired. Check `${{ github.event_name }}` first.
 
 ## If an issue was just opened or reopened (`issues`)
 
-A single issue triggered this run. Read its title and body, then:
+Read only the triggering issue. Use its number as `item_number` in both requests:
 
 1. Post **one** short, friendly triage comment that restates the request in a
    sentence and names any missing information the reporter should add.
-2. Apply the single best-matching label from the allowed set.
+2. Request at most one matching triage label. Do not use `stale` for intake.
 
 ## If this is the daily schedule (`schedule`) or a manual run (`workflow_dispatch`)
 
-No single issue triggered this run — you are doing a **daily sweep**. Look at the
-open issues that have seen no activity in the last 30 days and, for the few most
-clearly abandoned, add the `stale` label and a gentle comment asking whether the
-issue is still relevant. Be conservative: when in doubt, leave the issue alone.
+Choose **at most one** open issue in this repository (not a pull request)
+with no activity in the last 30 days and no `stale` label. Recheck its number,
+state, labels and last activity. If none qualifies or you are unsure, call
+`noop` with the reason and stop.
+
+Use that same issue number as `item_number` for both `add_labels` (only
+`stale`) and `add_comment` (ask gently whether the issue is still relevant).
 
 This example demonstrates **triggers**: the same Repo Assistant responds to a
 per-issue event *and* runs on a recurring `daily` schedule, reacts with :eyes: on

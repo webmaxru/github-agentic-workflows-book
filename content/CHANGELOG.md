@@ -15,6 +15,25 @@ Versioning follows [Semantic Versioning](https://semver.org/) applied to prose:
 - **MINOR** — new chapters, sections, or substantive new material.
 - **PATCH** — corrections, clarifications, and small edits that add no new material.
 
+## [1.3] - 2026-12-23
+
+Updated all fourteen chapters from gh-aw v0.88.7 to
+[gh-aw v1.4.8](https://github.com/github/gh-aw/releases/tag/v1.4.8).
+Follow the Repo Assistant from first install to a fleet rollout, with 25
+workflows checked by the pinned compiler.
+
+### Added
+
+- **Engine choice:** compare six built-in engines, including experimental Agy and deprecated Gemini. Choose when to pin a model, use routing or restrict model access separately.
+- **Issue triage:** keep new-issue handling on the triggering item. Add a separate manual or daily sweep for issues marked `triage-ready`, with an explicit check on each write.
+- **Operations:** distinguish a deliberate no-op from incomplete work, trace requested actions through delivery, and choose between shared instructions, memory and a ledger.
+- **Fleet upgrades:** prepare for work-queue protocol v5, reconcile older ledgers and avoid repeating side effects when a worker retries.
+
+### Fixed
+
+- **Output limits:** bound both label calls and labels per call. Limit proposed docs and test patches to explicit paths instead of relying on the prompt.
+- **Deployment guidance:** distinguish fork and stack admission from permission to run code, update repository targeting and web-tool compatibility, and show how to review compiler warnings before deployment.
+
 ## [1.2] - 2026-09-16
 
 Updated all fourteen chapters for [gh-aw v0.88.7](https://github.com/github/gh-aw/releases/tag/v0.88.7),

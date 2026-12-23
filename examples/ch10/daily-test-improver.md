@@ -20,6 +20,7 @@ safe-outputs:
     title-prefix: "[tests] "
     labels: [tests, automated]
     draft: true
+    allowed-files: ["tests/**"]
 ---
 
 # Daily Test Improver
@@ -28,10 +29,11 @@ You are the Repo Assistant's **test-improver** agent, running once a day.
 
 1. Run the existing test suite and inspect coverage to find one under-tested area
    of the code that matters (core logic, a bug-prone module, an untested branch).
-2. Write **new tests only** — do not change production code. Make them pass
-   against the current behavior.
+2. Write new tests in `tests/` only. Run them against the current behavior.
+   Do not change production code.
 3. Open one **draft** pull request titled `[tests] ...` adding those tests, with a
    body explaining what you covered and why it matters.
 
 Keep the change small and focused: one area, a handful of solid tests. If the
-suite is already well covered, report no action instead of padding it.
+suite is already well covered, call `noop` and explain why. If you cannot run
+the suite, report incomplete work; do not claim the tests passed.

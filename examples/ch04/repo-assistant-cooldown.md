@@ -29,7 +29,7 @@ If there are actionable candidates not already covered by an open
 maintenance-digest issue, request **at most one** new issue summarizing them.
 Use a title beginning with `[maintenance-digest] `, link to each candidate,
 and suggest a next step for a human. Do not close, label, or comment on the
-candidate issues. If there is nothing new to report, report no work.
+candidate issues. If there is nothing new to report, call `noop` with the reason.
 
 Cooldown is best-effort admission, not a concurrency lock or a spending cap.
 History lookup failure fails open. The relative stop deadline is preserved

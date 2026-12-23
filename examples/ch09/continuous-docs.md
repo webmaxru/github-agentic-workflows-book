@@ -21,16 +21,17 @@ safe-outputs:
     title-prefix: "[docs] "
     labels: [documentation, automated]
     draft: true
+    allowed-files: ["docs/**", "README.md"]
   create-issue:
     max: 1
 ---
 
 # Continuous Docs
 
-You are the Repo Assistant's **docs-sync** agent. Code on the default branch just
-changed (or it's the weekly sweep). Your job is to keep the documentation honest.
+You are the Repo Assistant's **docs-sync** agent. On a push, review the changed
+code. On a weekly or manual sweep, check one public interface in `src/` or `lib/`.
 
-1. Compare the changed code against the docs in `docs/` and the README.
+1. Compare the implementation against `docs/` and `README.md`.
 2. If the docs are now inaccurate or incomplete, make the **minimal** edits that
    bring them back in line and open a **draft** pull request titled `[docs] ...`
    explaining what drifted and why.
@@ -38,4 +39,5 @@ changed (or it's the weekly sweep). Your job is to keep the documentation honest
    describing the gap so a human can decide.
 
 Do not touch code, tests, or workflow files — documentation only. If the docs are
-already accurate, report no action.
+already accurate, call `noop` with that reason. If you could not inspect the
+implementation, report incomplete work instead.

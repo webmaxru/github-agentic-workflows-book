@@ -1,0 +1,199 @@
+{
+  "target": "v1.4.8",
+  "chapter_count": 14,
+  "pre_code_block_count": 90,
+  "scope": "All complete Markdown workflows and shared fragments in chapter pre/code blocks. Decode HTML, normalize line endings and one final newline. Exact matches use the canonical source compilation in verification.json; fragments compile via their consumers. No live execution.",
+  "complete_workflow_count": 18,
+  "complete_workflows": [
+    {
+      "chapter": "content/chapters/continuous-review-and-testing.html",
+      "block": 2,
+      "source": "examples/ch10/continuous-review.md",
+      "comparison": "MATCH",
+      "input_sha256": "7f0dba909bad0826521bfbe7831140283783089c924882847b19db33416afb0d",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/continuous-review-and-testing.html",
+      "block": 3,
+      "source": "examples/ch10/daily-test-improver.md",
+      "comparison": "MATCH",
+      "input_sha256": "20feb2406da94f8fb16f29997c6024cbc8118c949ee64a47d5ea6e364e50ad02",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/continuous-triage-and-docs.html",
+      "block": 3,
+      "source": "examples/ch09/continuous-triage.md",
+      "comparison": "MATCH",
+      "input_sha256": "f1d71935503b96bce6ac478a577973765b507b16c8ce8ba5bad5da05b9bd1806",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/continuous-triage-and-docs.html",
+      "block": 4,
+      "source": "examples/ch09/triage-sweep.md",
+      "comparison": "MATCH",
+      "input_sha256": "78e237def918529eb1fd49b9a5bef8aa156221c491b491e3935a35c41d9e3ea0",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/continuous-triage-and-docs.html",
+      "block": 5,
+      "source": "examples/ch09/continuous-docs.md",
+      "comparison": "MATCH",
+      "input_sha256": "2ee42b8e363b5ac42cf84aea8a5f0e63c18a5506b798b5166368659ae051e06d",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/defense-in-depth.html",
+      "block": 3,
+      "source": "examples/ch07/repo-assistant-hardened.md",
+      "comparison": "MATCH",
+      "input_sha256": "02ae98b32f79f0cc531357ebebb936e95ecb4ef82b054dd4e07d6942c0405e50",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/fleets-and-adoption.html",
+      "block": 5,
+      "source": "examples/ch14/fleet-triage.md",
+      "comparison": "MATCH",
+      "input_sha256": "ee34221125cabf96e1c56ab89b3cf4bceee955a11f3db431881a1c564626184d",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/governance-and-finops.html",
+      "block": 5,
+      "source": "examples/ch13/repo-assistant-budgeted.md",
+      "comparison": "MATCH",
+      "input_sha256": "16fbeefa37e0b6959832598fbf1b47ef914d603597c63c3b275e4d466961206a",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/governance-and-finops.html",
+      "block": 7,
+      "source": "examples/ch13/models-policy.md",
+      "comparison": "MATCH",
+      "input_sha256": "5fede9b35a6fe25d05c329e1a6cd1240334bffa0796a2c1bdbf18ef6c175b13b",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/governance-and-finops.html",
+      "block": 8,
+      "source": "examples/ch13/strict-policy/opt-out.md",
+      "comparison": "MATCH",
+      "input_sha256": "1747d05bfecfb5e8e019b0615bde80798ffb1e0a6f4b3b0827e82016ac24e74f",
+      "compilation_mode": "repository-policy",
+      "compile_status": "PASS",
+      "repository_policy": {
+        "path": "examples/ch13/strict-policy/aw.json",
+        "staged_path": ".github/workflows/aw.json",
+        "sha256": "ac435ce17af7e52534d887ad321a7dd2ad128e449e95427aac8c4fa5e35fc4bd",
+        "strict": true
+      }
+    },
+    {
+      "chapter": "content/chapters/observability-and-debugging.html",
+      "block": 10,
+      "source": "examples/ch12/repo-assistant-observable.md",
+      "comparison": "MATCH",
+      "input_sha256": "9354a3b74cda2e738293365fc52534057db4592e3f5d56afd85544ba65229bca",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/reuse-and-memory.html",
+      "block": 5,
+      "source": "examples/ch11/repo-assistant-shared.md",
+      "comparison": "MATCH",
+      "input_sha256": "d6f55c4f0bdec9321e5161254721335b710963d5b086f7f63abe52f3f516448b",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/safe-outputs.html",
+      "block": 3,
+      "source": "examples/ch06/repo-assistant-open-pr.md",
+      "comparison": "MATCH",
+      "input_sha256": "ec96f25688e26043023af4b2c20d4d73b6909fd686965419ddb685f62e4ca08f",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/tools-and-mcp.html",
+      "block": 3,
+      "source": "examples/ch08/repo-assistant-tools.md",
+      "comparison": "MATCH",
+      "input_sha256": "4252899bb34fb38f832aff623d303141e303cec92e032ae75b717007018d2655",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/triggers.html",
+      "block": 5,
+      "source": "examples/ch04/repo-assistant-triggers.md",
+      "comparison": "MATCH",
+      "input_sha256": "d5d3253889d20b592f805f38684ec4a203ad8257d48a2bcfa57eafc2a8f7e58b",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/triggers.html",
+      "block": 6,
+      "source": "examples/ch04/repo-assistant-cooldown.md",
+      "comparison": "MATCH",
+      "input_sha256": "02ba5637291079c34475417bff934ed5ca93052ee3c8fc80c4cf62379b9c2b44",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/what-are-agentic-workflows.html",
+      "block": 1,
+      "source": "examples/ch02/repo-assistant-triage.md",
+      "comparison": "MATCH",
+      "input_sha256": "8c338f72ccc519866c725ab60eae7acf84a1f8e6323260d70f7db3a3ec01657e",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    },
+    {
+      "chapter": "content/chapters/your-first-workflow.html",
+      "block": 8,
+      "source": "examples/ch02/repo-assistant-triage.md",
+      "comparison": "MATCH",
+      "input_sha256": "8c338f72ccc519866c725ab60eae7acf84a1f8e6323260d70f7db3a3ec01657e",
+      "compilation_mode": "cli-strict",
+      "compile_status": "PASS"
+    }
+  ],
+  "shared_fragments": [
+    {
+      "chapter": "content/chapters/fleets-and-adoption.html",
+      "block": 6,
+      "source": "examples/ch14/shared/triage-policy.md",
+      "comparison": "MATCH",
+      "input_sha256": "83870e30d2f62992fba4e44598ded329d66bf4009b009831f8c1c16769d88e21",
+      "consumers": [
+        "examples/ch14/fleet-triage.md"
+      ]
+    },
+    {
+      "chapter": "content/chapters/reuse-and-memory.html",
+      "block": 4,
+      "source": "examples/ch11/shared/triage-policy.md",
+      "comparison": "MATCH",
+      "input_sha256": "22f9196c12a32ee5f7da1d2d48f81806d56b26d76d6b34d20531091a77261d17",
+      "consumers": [
+        "examples/ch11/repo-assistant-shared.md"
+      ]
+    }
+  ]
+}

@@ -95,18 +95,21 @@ Motivation comes from real adopters, not hypotheticals. Chapters open or close w
 - **The model & loop:** Markdown + frontmatter → `.lock.yml`; the `gh aw` CLI (`init`, `new`,
   `compile`, `run`, `logs`, `audit`, `status`).
 - **Triggers & engines:** `on:` events/admission controls and the agentic engines
-  (Copilot, Claude, Codex, Gemini, Pi at v0.88.7), with explicit identity/tool portability limits.
+  (Copilot, Claude, Codex, Pi, deprecated Gemini and experimental Agy at v1.4.8),
+  with explicit routing, identity and tool portability limits.
 - **Safe Outputs (`safe-outputs:`):** how agent writes (issues, PRs, comments) are gated safely.
 - **The security model:** permissions, network firewall, Strict Mode, runtime isolation and
   independent AI detection; layered risk reduction, not an absolute safety guarantee.
 - **Tools & MCP (`tools:`):** giving workflows real, governed capabilities.
-- **The Continuous-X pattern library:** triage, docs, review, CI-doctor, testing, refactoring.
+- **The Continuous-X pattern library:** event triage, label-gated sweeps, scoped docs and
+  test patches, review, CI-doctor and refactoring.
 - **Reuse & memory:** shared components (`imports:`), native skills/experimental plugins,
-  independently versioned APM integration, and filtered/validated repo memory.
-- **Trust & operate:** reviewing, debugging (`gh aw logs` / `gh aw audit`), human-in-the-loop.
+  independently versioned APM integration, filtered repo memory and structured ledgers.
+- **Trust & operate:** reviewing, debugging (`gh aw logs` / `gh aw audit`), telemetry,
+  terminal outcomes and human review.
 - **Scale for leaders:** governance and policy, cost & FinOps (AI Credits, token efficiency),
-  agent-dependency governance (APM: pinning, allowlists, context preparation), multi-repo fleets, and an
-  enterprise adoption playbook.
+  agent-dependency governance (APM: pinning, allowlists, context preparation), multi-repo fleets,
+  retry-safe work queues and an enterprise adoption playbook.
 
 ## Out of scope
 - Building or teaching Microsoft Agent Framework, LangChain, or other agent SDKs.

@@ -14,11 +14,13 @@ safe-outputs:
   add-labels:
     allowed: [bug, enhancement, question, documentation]
     max: 1
+    max-labels: 1
 ---
 
 # Repo Assistant — triage a new issue
 
-You are the **Repo Assistant**. A new issue was just opened in this repository.
+You are the **Repo Assistant**. On manual dispatch there is no triggering
+issue: call `noop` with that reason and stop. Do not pick another issue.
 
 Read the triggering issue's title and body, then triage it:
 

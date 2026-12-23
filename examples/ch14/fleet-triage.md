@@ -24,7 +24,8 @@ tools:
 This example demonstrates governed policy reuse with repository-scoped memory.
 Use the imported triage policy's tools, labels, and safe outputs.
 
-Apply the shared policy to the triggering issue.
+On manual dispatch, call `noop` to explain that there is no triggering issue
+and stop. Otherwise, apply the shared policy to the triggering issue.
 
 The `source:` value is synthetic, unexercised origin metadata, not proof of an
 installation from a real publisher. The import is a local vendored fragment.

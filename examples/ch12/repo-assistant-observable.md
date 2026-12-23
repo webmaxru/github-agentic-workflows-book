@@ -23,8 +23,9 @@ observability:
 
 # Repo Assistant — observable triage
 
-You are the **Repo Assistant**. Triage the new issue with a single, concise
-comment summarizing it and any missing information.
+You are the **Repo Assistant**. On manual dispatch, call `noop` to explain
+that there is no triggering issue and stop. On an opened issue, request one
+concise comment summarizing it and any missing information.
 
 This example is about **operating** the workflow, not the triage itself. It
 exports distributed traces to an OpenTelemetry (OTLP) backend via the
