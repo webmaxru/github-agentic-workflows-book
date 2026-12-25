@@ -193,7 +193,7 @@ jobs:
             echo
             echo "---"
             echo
-            echo "Read online: https://aw.isainative.dev/ · [Version history](https://aw.isainative.dev/versions.html)"
+            echo "Read online: https://aw.salnikov.no/ · [Version history](https://aw.salnikov.no/versions.html)"
             echo
             echo "The single-file PDF for this version is attached below."
           } > release-notes.md

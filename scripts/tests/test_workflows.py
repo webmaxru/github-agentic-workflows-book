@@ -340,6 +340,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('build --commit "$DEPLOY_SHA"', run)
         self.assertIn("gh-aw-book.pdf", run)
         self.assertIn("deploy_gate.py smoke", run)
+        self.assertLess(run.index("cp site/CNAME artifact/site/CNAME"), run.index("cd artifact/site"))
         self.assertLess(run.index("gh-aw-book.pdf"), run.index("git push"))
 
     def test_contract_pins_are_applied_to_every_contract_workflow(self):

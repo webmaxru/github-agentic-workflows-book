@@ -137,6 +137,8 @@ jobs:
       - name: Publish the validated site to gh-pages
         run: |
           GH_TOKEN="$GITHUB_TOKEN" python scripts/publish_pages.py check
+          # A rollback restores the book edition, not its former custom domain.
+          cp site/CNAME artifact/site/CNAME
           cd artifact/site
           touch .nojekyll
           git init -q -b gh-pages

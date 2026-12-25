@@ -246,7 +246,9 @@ class SiteMetadataTests(unittest.TestCase):
                         discovery,
                     )
                     self.assertNotIn("/releases/latest", discovery)
-                self.assertEqual((self.output / "CNAME").read_text().strip(), "aw.isainative.dev")
+                domain = (self.output / "CNAME").read_text().strip()
+                self.assertEqual(domain, "aw.salnikov.no")
+                self.assertEqual(domain, (ROOT / "site" / "CNAME").read_text().strip())
 
     def test_temporary_build_preserves_fragments_navigation_and_chrome(self):
         generator = self.generator()
@@ -276,7 +278,7 @@ class SiteMetadataTests(unittest.TestCase):
             self.assertIn('<script defer src="../assets/analytics.js"></script>', page)
             self.assertIn('window.__APPINSIGHTS_CONNECTION_STRING__="metadata-test"', page)
             self.assertIn(
-                f'<link rel="canonical" href="https://aw.isainative.dev/chapters/{slug}.html">', page
+                f'<link rel="canonical" href="https://aw.salnikov.no/chapters/{slug}.html">', page
             )
             direction, neighbor = (
                 ("next", "capabilities") if slug == "foundations" else ("prev", "foundations")
