@@ -134,6 +134,12 @@ jobs:
       - name: Remove the gated PDF from the public site
         run: rm -f artifact/site/gh-aw-book.pdf
 
+      - name: Add Cloudflare Web Analytics to published HTML
+        if: vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN != ''
+        env:
+          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
+        run: python scripts/cloudflare_analytics.py artifact/site
+
       - name: Publish the validated site to gh-pages
         run: |
           GH_TOKEN="$GITHUB_TOKEN" python scripts/publish_pages.py check
