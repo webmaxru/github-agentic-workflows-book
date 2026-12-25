@@ -16,7 +16,7 @@ import {
 } from '@webmaxru/cookieless-insights';
 
 // ─────────────────────────────────────────────────────────────────────────
-// KILL SWITCH: set to false to disable ALL telemetry (no beacon, no events).
+// KILL SWITCH: set to false to disable Application Insights (no beacon, no events).
 const ANALYTICS_ENABLED = true;
 // ─────────────────────────────────────────────────────────────────────────
 

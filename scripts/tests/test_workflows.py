@@ -1,4 +1,5 @@
 import re
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -8,6 +9,7 @@ import yaml
 from helpers import ROOT as SCRIPTS  # noqa: F401  (puts scripts/ on sys.path)
 
 import approved_book as policy
+from cloudflare_analytics import instrument
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT / ".github" / "workflows"
@@ -342,6 +344,31 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("deploy_gate.py smoke", run)
         self.assertLess(run.index("cp site/CNAME artifact/site/CNAME"), run.index("cd artifact/site"))
         self.assertLess(run.index("gh-aw-book.pdf"), run.index("git push"))
+
+    def test_cloudflare_instruments_only_staged_pages_once(self):
+        run = commands(load("deploy-pages.yml")["jobs"]["deploy"])
+        inject = run.index("python scripts/cloudflare_analytics.py artifact/site")
+        self.assertLess(run.index("gh-aw-book.pdf"), inject)
+        self.assertLess(inject, run.index("cd artifact/site"))
+        with tempfile.TemporaryDirectory() as folder:
+            site = Path(folder)
+            (site / "chapters").mkdir()
+            pages = [site / name for name in ("index.html", "book.html", "404.html", "chapters/a.html")]
+            source = '<body><script defer src="assets/analytics.js"></script></body>'
+            for page in pages:
+                page.write_text(source, encoding="utf-8")
+            token = "ab" * 16
+            with self.assertRaisesRegex(ValueError, "site token"):
+                instrument(site, "invalid")
+            instrument(site, token)
+            for page in pages:
+                html = page.read_text(encoding="utf-8")
+                self.assertEqual(html.count("data-cf-beacon="), 1)
+                self.assertIn("type='module' src='https://static.cloudflareinsights.com/beacon.min.js'", html)
+                self.assertIn(f"""data-cf-beacon='{{"token": "{token}"}}'""", html)
+                self.assertIn("assets/analytics.js", html)
+            with self.assertRaisesRegex(ValueError, "already present"):
+                instrument(site, token)
 
     def test_contract_pins_are_applied_to_every_contract_workflow(self):
         majors = {"actions/checkout": "7", "actions/setup-python": "7",

@@ -409,6 +409,14 @@ without the CLI override. Review fingerprints also cover non-Markdown example in
 
 ## Privacy-friendly analytics (cookieless RUM)
 
+**Cloudflare Web Analytics.** Set the repository Actions variable `CLOUDFLARE_WEB_ANALYTICS_TOKEN`
+to the public site token for `aw.salnikov.no` (not a Cloudflare API token). The Pages workflow
+adds one module script per HTML page after PDF generation, including `book.html` and `404.html`.
+Local builds and previews omit it. Remove the variable and redeploy to disable Cloudflare
+independently of Application Insights. Leave automatic beacon injection off to avoid double counting.
+
+**Application Insights**
+
 The published site is instrumented with **cookieless Real User Monitoring** via Azure Application
 Insights, using [`@webmaxru/cookieless-insights`](https://www.npmjs.com/package/@webmaxru/cookieless-insights).
 It uses **no cookies, no local/session storage, and no persistent identifier** — so there is **no
@@ -438,17 +446,17 @@ consent banner** — and stays inside Azure's **free tier** (workspace-based, 30
   env:
     APPINSIGHTS_CONNECTION_STRING: ${{ vars.APPINSIGHTS_CONNECTION_STRING }}
   ```
-  Until that env line is present, the published HTML carries an empty string and analytics stays a
+  Until that env line is present, the published HTML carries an empty string and Application Insights stays a
   safe no-op.
 
-**Kill switch (one line).** Flip the constant at the top of `analytics/analytics.entry.js` and
+**Application Insights kill switch.** Flip the constant at the top of `analytics/analytics.entry.js` and
 rebuild:
 
 ```js
-const ANALYTICS_ENABLED = false; // disables all telemetry
+const ANALYTICS_ENABLED = false; // disables Application Insights
 ```
 
-Clearing the `APPINSIGHTS_CONNECTION_STRING` repo variable (empty string) also disables tracking on
+Clearing the `APPINSIGHTS_CONNECTION_STRING` repo variable (empty string) also disables Application Insights on
 the next deploy — `init()` self-disables when the connection string is empty.
 
 **Engagement report & dashboard**
