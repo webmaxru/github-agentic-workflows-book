@@ -31,7 +31,8 @@ PLAYBOOK_INTRO = (
 
 # --- Site identity & discovery metadata --------------------------------------
 # Production origin (custom domain served by GitHub Pages at the root path).
-SITE_ORIGIN = "https://aw.isainative.dev"
+SITE_HOST = "aw.salnikov.no"
+SITE_ORIGIN = f"https://{SITE_HOST}"
 SITE_SHORT_NAME = "gh-aw Book"
 HOME_DESCRIPTION = (
     "Learn GitHub Agentic Workflows (gh-aw): write your repository's outer loop in "
@@ -1172,7 +1173,7 @@ def write_discovery_files(chapters: list[dict[str, Any]]) -> None:
     today = date.today().isoformat()
 
     # Custom domain for GitHub Pages.
-    (SITE / "CNAME").write_text("aw.isainative.dev\n", encoding="utf-8")
+    (SITE / "CNAME").write_text(f"{SITE_HOST}\n", encoding="utf-8")
 
     # Serve every file verbatim (skip Jekyll processing on GitHub Pages).
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

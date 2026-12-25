@@ -6,8 +6,10 @@ A release is a Git tag `content-vX.Y` on the squash-merge commit of an **owner-a
 /update-book ─► /release-content ─► content PR ─► Book CI: "Book release preflight" (green)
         ─► owner approval of the exact head ─► Release approved book: squash merge, dispatch
         ─► Release book: tag, draft release + PDF, publish
-        ─► Deploy book to GitHub Pages: aw.isainative.dev
+        ─► Deploy book to GitHub Pages: aw.salnikov.no
 ```
+
+Deployments use `site/CNAME` from `main`, even when rolling back to a historical tag. Keep it in sync with `SITE_HOST` in `site/generate.py`. Cloudflare redirects `aw.isainative.dev` to `https://aw.salnikov.no` with a permanent 301, preserving paths and queries for older links.
 
 This repository is one of four books that run the same release system, so the rules are written once as a [contract](#book-release-flow-contract-v1) and everything specific to this book is listed under [Per-book settings](#per-book-settings). [Scenarios](#scenarios-what-to-do-when) walks through the situations you will actually meet, with commands. The tooling behind this page is documented in [`scripts/README.md`](scripts/README.md): [version and evidence contracts](scripts/README.md#version-and-evidence-contracts), [prepare and validate an edition](scripts/README.md#prepare-and-validate-an-edition), [CI and publication boundary](scripts/README.md#ci-and-publication-boundary) and [resume an interrupted update](scripts/README.md#resume-an-interrupted-update).
 
@@ -45,7 +47,7 @@ These may differ between books and are documented in each repository: the format
 | Content allowlist | Defined once, in `scripts/approved_book.py` (`CONTENT_PATHSPECS`, `OWNER_FILES`, `OWNER_PREFIXES`, `SITE_FILES`): `content/` (`VERSION`, `FRAMEWORK_VERSION`, `CHANGELOG.md`, `release-review.json`, `toc.yml`, `outline.md`, `playbook-brief.md`, `chapters/`, `research/`), `examples/`, and the generated site files (`site/*.html`, `site/chapters/*.html`, `llms*.txt`, `sitemap.xml`, `robots.txt`, `site.webmanifest`). Anything else is tooling and goes in a separate PR with no version bump. |
 | Evidence rules | Exactly one nonempty `## [X.Y] - YYYY-MM-DD` section in `content/CHANGELOG.md`; `content/VERSION` strictly above the latest published `content-v*` release and above `main`; a real chapter or TOC change; `content/release-review.json`, written by `python scripts/release_content.py record-review` from an editorial report with a standalone `Verdict: ACCEPT` line and bound to a fingerprint of the chapters, TOC, framework version and examples. All checked by `release_content.py check` inside **Book release preflight**. |
 | Release artifacts | GitHub Release `content-vX.Y` with `gh-aw-book-vX.Y.pdf`. Latest only for the highest stable edition. |
-| Deploy target and domain | GitHub Pages from the `gh-pages` branch (legacy branch source), workflow `deploy-pages.yml`, custom domain [aw.isainative.dev](https://aw.isainative.dev/) (`site/CNAME`). The smoke test reads `<meta name="book-content-version">` from the live page. The PDF is not deployed. |
+| Deploy target and domain | GitHub Pages from the `gh-pages` branch (legacy branch source), workflow `deploy-pages.yml`, custom domain [aw.salnikov.no](https://aw.salnikov.no/) (`site/CNAME`). The smoke test reads `<meta name="book-content-version">` from the live page. The PDF is not deployed. |
 | `published-source` gate | `scripts/deploy_gate.py` compares `content/` and `examples/` at `HEAD` with the latest published release tag. The path list lives in `scripts/approved_book.py`, not in the workflow YAML. |
 | Rollback | `gh workflow run deploy-pages.yml -f ref=content-vX.Y` with a published tag (or the commit of one). Only editions that carry `content/VERSION` can be redeployed, so `content-v1.2` and later; the legacy tags `content-v1.0` and `content-v1.1` predate release metadata. |
 | Catch-up PR rules | A manual merge strands the edition on `main`. The catch-up PR needs a real chapter or TOC change and a **patch** bump above the stranded edition (`1.3` becomes `1.3.1`), with the stranded CHANGELOG entries moved under it. See [scenario 9](#9-a-manual-merge-by-mistake). |
@@ -101,7 +103,7 @@ A merge made with `GITHUB_TOKEN` does not trigger other workflows, so the contro
 1. **plans** read-only: it proves the merge is the approved PR's squash on `main` and the tag matches `content/VERSION`. A complete publication stops here; a partial publication fails here;
 2. **builds** exactly the merge commit (site, examples, PDF);
 3. creates a new **annotated tag** `content-vX.Y` there, creates a **draft**, uploads `gh-aw-book-vX.Y.pdf` and **publishes** the draft. It checks published stable editions immediately before publishing to decide Latest;
-4. **only if that publication succeeded and was marked Latest**, runs **Deploy book to GitHub Pages** for the tag. The release waits for that deployment and its live smoke test at [aw.isainative.dev](https://aw.isainative.dev/). The PDF stays off the website.
+4. **only if that publication succeeded and was marked Latest**, runs **Deploy book to GitHub Pages** for the tag. The release waits for that deployment and its live smoke test at [aw.salnikov.no](https://aw.salnikov.no/). The PDF stays off the website.
 
 The repository has no branch protection or ruleset, so nothing enforces this gate: **manual merges bypass it**.
 
@@ -354,7 +356,7 @@ Use [the recovery table](#recovery-and-corrections) to decide what to do. Retry 
 
 ### 12. Only the website deploy failed
 
-The release is published and complete but [aw.isainative.dev](https://aw.isainative.dev/) still shows the old edition. Redeploy the release, or `main`:
+The release is published and complete but [aw.salnikov.no](https://aw.salnikov.no/) still shows the old edition. Redeploy the release, or `main`:
 
 ```sh
 gh workflow run deploy-pages.yml -f ref=content-vX.Y

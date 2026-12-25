@@ -14,7 +14,7 @@ resources.
 
 **Path:** Add Components
 
-The site is a generated static site published to GitHub Pages at `aw.isainative.dev`. Azure is used
+The site is a generated static site published to GitHub Pages at `aw.salnikov.no`. Azure is used
 only for browser telemetry; the site does not need an Azure hosting resource for this change.
 
 ---

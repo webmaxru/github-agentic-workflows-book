@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://aw.isainative.dev/">
+  <a href="https://aw.salnikov.no/">
     <img src="assets/cover.png" alt="GitHub Agentic Workflows: An Interactive Book — Continuous AI for the repository's outer loop, written by the agentic fleet it teaches" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://aw.isainative.dev/"><strong>Read the book →</strong></a>
+  <a href="https://aw.salnikov.no/"><strong>Read the book →</strong></a>
 </p>
 
 # GitHub Agentic Workflows — An Interactive Book
@@ -56,7 +56,7 @@ stores human demo decisions outside committed source evidence.
 > 🧬 **Built on the foundation of [`microsoft-agent-framework-playbook-fleets-generated` by Valentina Alto](https://github.com/Valentina-Alto/microsoft-agent-framework-playbook-fleets-generated)** — this project adapts that repository's fleet-of-primitives methodology and site tooling from the **Microsoft Agent Framework** to **GitHub Agentic Workflows**.
 
 > 🛠️ **Build & preview locally:** the site is generated from `content/toc.yml` by `site/generate.py`
-> and served from `site/` (see [Run the book locally](#run-the-book-locally)). Published at <https://aw.isainative.dev/>.
+> and served from `site/` (see [Run the book locally](#run-the-book-locally)). Published at <https://aw.salnikov.no/>.
 
 ### Run the Canvas
 
@@ -350,7 +350,7 @@ changing research, framework/evidence metadata, build scripts, or styling does *
 
 **Where the version shows up.** `site/generate.py` surfaces `v<version>` across the online edition
 (a pill in the header, the cover "Edition" line, the chapter breadcrumbs and footers, and the
-single-page/PDF cover), and generates a dedicated **[Version history](https://aw.isainative.dev/versions.html)**
+single-page/PDF cover), and generates a dedicated **[Version history](https://aw.salnikov.no/versions.html)**
 page (`site/versions.html`) rendered from the changelog and linked to each GitHub Release. The PDF's
 running footer is stamped with the same version. Verified framework coverage is displayed
 separately from `content/FRAMEWORK_VERSION`; the current target is not attributed to older
