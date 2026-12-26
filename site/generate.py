@@ -491,29 +491,53 @@ def build_chapter_nav(grouped: list[dict[str, Any]], current_id: str | None = No
 
 
 
-# Trilogy cross-promo band (tooling-only; rendered on the homepage above the colophon).
+# Trilogy cross-promo band v2 (tooling-only; rendered on the homepage above the colophon).
 TRILOGY_BAND = '''
-<!-- Trilogy cross-promo band for aw — self-contained, no external assets -->
+<!-- Trilogy cross-promo band v2 for aw — self-contained, no external assets -->
 <style>
-.trilogy-band{font-family:system-ui,sans-serif;background:#111827;color:#f9fafb;padding:2rem 1rem;margin:3rem 0 0}
-.trilogy-band h2{margin:0 0 .25rem;font-size:1.4rem}.trilogy-band p{margin:0 0 1rem;color:#d1d5db}
-.trilogy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;max-width:960px}
-.trilogy-card{display:flex;flex-direction:column;gap:.35rem;background:#1f2937;color:inherit;text-decoration:none;padding:1rem;border-radius:.75rem;border:1px solid #374151}
-.trilogy-card:hover{border-color:#f59e0b}.trilogy-layer{color:#f59e0b;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
-.trilogy-cta{display:inline-block;margin-top:1rem;background:#f59e0b;color:#111827;font-weight:700;padding:.6rem 1rem;border-radius:.5rem;text-decoration:none}
+.trilogy-band{background:#070b16;color:#dbe4f5;padding:3rem 1.5rem;margin:3rem 0 0}
+.trilogy-inner{max-width:760px;margin:0 auto;text-align:left}
+.trilogy-band h2{font-size:26px;color:#fff;margin:0 0 6px}
+.trilogy-sub{color:#aebbd6;margin:0 0 24px;line-height:1.6}
+.trilogy-layers{list-style:none;margin:0;padding:0;position:relative}
+.trilogy-layers:before{content:"";position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:linear-gradient(#f5a623,#3b4a73)}
+.trilogy-layer{display:flex;gap:18px;padding:16px 18px 16px 0;border:1px solid #22304f;border-radius:14px;background:#0d1528;margin-bottom:12px;position:relative}
+.trilogy-num{flex:0 0 40px;height:40px;border-radius:50%;background:#16223f;border:2px solid #f5a623;color:#f5a623;font-family:system-ui,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:1}
+.trilogy-current{border-color:#f5a623;background:#141c33}
+.trilogy-kicker{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#f5a623}
+.trilogy-layer h3{margin:4px 0 6px;font-size:20px;color:#fff}
+.trilogy-layer h3 a{color:#fff;text-decoration:none}
+.trilogy-layer h3 a:hover{text-decoration:underline;text-decoration-color:#f5a623}
+.trilogy-layer p{margin:0;color:#aebbd6;line-height:1.6;font-size:16px}
+.trilogy-badge{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#f5a623;color:#1a1205;border-radius:999px;padding:3px 10px;margin-left:10px;vertical-align:2px}
+.trilogy-cta{display:block;text-align:center;margin-top:20px;background:#f5a623;color:#1a1205;font-family:system-ui,sans-serif;font-weight:700;font-size:16px;padding:16px 20px;border-radius:12px;text-decoration:none;transition:background .15s,color .15s}
+.trilogy-cta:hover,.trilogy-cta:focus-visible{background:#ffb63e;color:#1a1205}
+.trilogy-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:560px){.trilogy-layer{padding-right:14px}.trilogy-layer h3{font-size:18px}}
 </style>
 <section class="trilogy-band" aria-label="Agent-Ready trilogy">
-  <h2>Part of the Agent-Ready trilogy</h2>
-  <p>Three layers, three free-to-read books by Maxim Salnikov (Future Skills by Maxim Salnikov): context, automation, web surface.</p>
-  <div class="trilogy-grid">
-    <a class="trilogy-card" href="https://apm.salnikov.no/?utm_source=aw&utm_medium=cross-promo&utm_campaign=trilogy-jan4&utm_content=apm">
-      <span class="trilogy-layer">Layer 1 · Agent context</span><strong>The Missing Package Manager</strong><span>Declare skills, prompts and MCP servers in one manifest; restore the same context in every harness. Free to read.</span></a>
-    <a class="trilogy-card" href="https://webmcp.salnikov.no/?utm_source=aw&utm_medium=cross-promo&utm_campaign=trilogy-jan4&utm_content=webmcp">
-      <span class="trilogy-layer">Layer 3 · Web surface</span><strong>Tools, Not Clicks</strong><span>Building agent-ready websites with WebMCP. Free HTML; PDF+EPUB $39 launch price until 15 Jan 2027.</span></a>
-    <a class="trilogy-card" href="https://salnikov.gumroad.com/l/tools-not-clicks?utm_source=aw&utm_medium=cross-promo&utm_campaign=trilogy-jan4&utm_content=gumroad">
-      <span class="trilogy-layer">Layer 3 · Paid edition</span><strong>Tools, Not Clicks — PDF + EPUB</strong><span>648 pages, both WebMCP API shapes, v3.x updates included. $39 launch, $49 from 16 Jan. Code TRILOGY10 for trilogy readers.</span></a>
+  <div class="trilogy-inner">
+    <h2>Part of the Agent-Ready trilogy</h2>
+    <p class="trilogy-sub">Three layers, three free-to-read books by Maxim Salnikov (Future Skills by Maxim Salnikov): what your agent knows, what it does in your repo, and what it can do on your website.</p>
+    <ol class="trilogy-layers">
+      <li class="trilogy-layer"><span class="trilogy-num">1</span><div>
+        <div class="trilogy-kicker">Layer 1 · Agent context</div>
+        <h3><a href="https://apm.salnikov.no/?utm_source=aw&utm_medium=cross-promo&utm_campaign=trilogy-jan4&utm_content=apm">The Missing Package Manager</a></h3>
+        <p>Declare skills, prompts and MCP servers in one manifest; restore the same context in every harness. Free to read.</p>
+      </div></li>
+      <li class="trilogy-layer trilogy-current"><span class="trilogy-num">2</span><div>
+        <div class="trilogy-kicker">Layer 2 · Automation</div>
+        <h3>GitHub Agentic Workflows<span class="trilogy-badge">It’s this book</span></h3>
+        <p>Write your repository’s outer loop in plain Markdown; compile it to a hardened GitHub Actions workflow, reviewed by default. Free to read.</p>
+      </div></li>
+      <li class="trilogy-layer"><span class="trilogy-num">3</span><div>
+        <div class="trilogy-kicker">Layer 3 · Web surface</div>
+        <h3><a href="https://webmcp.salnikov.no/?utm_source=aw&utm_medium=cross-promo&utm_campaign=trilogy-jan4&utm_content=webmcp">Tools, Not Clicks</a></h3>
+        <p>Building agent-ready websites with WebMCP — your website exposes tools to agents instead of clicks. Free to read online; PDF + EPUB edition with updates as the spec moves.</p>
+      </div></li>
+    </ol>
+    <a class="trilogy-cta" href="https://isainative.substack.com/subscribe?utm_source=aw&utm_medium=cross-promo&utm_campaign=trilogy-jan4&utm_content=pdfs">Get the two free PDFs (APM + Agentic Workflows) + spec-change briefings — free</a>
   </div>
-  <a class="trilogy-cta" href="https://isainative.substack.com/subscribe?utm_source=aw&utm_medium=cross-promo&utm_campaign=trilogy-jan4&utm_content=pdfs">Get the two free PDFs (APM + Agentic Workflows) + spec-change briefings — free</a>
 </section>
 '''
 
