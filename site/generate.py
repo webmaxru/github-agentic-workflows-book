@@ -55,6 +55,10 @@ GH_AW_REPO = "https://github.com/github/gh-aw"
 BOOK_PAGE = "book.html"
 BOOK_DOWNLOAD_URL = "https://isainative.substack.com/p/free-agentic-workflows-book"
 BOOK_DOWNLOAD_LABEL = "Get the free PDF"
+# ISBNs for edition 1.3 (Future Skills by Maxim Salnikov, prefix 978-82-94368).
+ISBN_PDF = "978-82-94368-09-9"
+ISBN_EPUB = "978-82-94368-08-2"
+ISBN_LINE = f"ISBN {ISBN_PDF} (PDF) \u00b7 {ISBN_EPUB} (EPUB)"
 
 # Content edition version --------------------------------------------------------
 # The book is a living document: its prose (content/) is versioned independently of the
@@ -327,6 +331,11 @@ def home_json_ld(chapter_count: int) -> str:
         "author": {"@id": f"{SITE_ORIGIN}/#author"},
         "inLanguage": "en",
         "bookFormat": "https://schema.org/EBook",
+        "isbn": [ISBN_PDF, ISBN_EPUB],
+        "workExample": [
+            {"@type": "Book", "name": f"{PLAYBOOK_TITLE} (PDF)", "bookFormat": "https://schema.org/EBook", "isbn": ISBN_PDF},
+            {"@type": "Book", "name": f"{PLAYBOOK_TITLE} (EPUB)", "bookFormat": "https://schema.org/EBook", "isbn": ISBN_EPUB},
+        ],
         "bookEdition": CONTENT_VERSION,
         "genre": "Software engineering",
         "about": framework_node(),
@@ -688,6 +697,7 @@ def render_index(grouped: list[dict[str, Any]]) -> str:
     <div class="colophon-inner">
       <p class="colophon-author">By <strong>Maxim Salnikov</strong> \u00b7 Microsoft</p>
       <p class="colophon-meta"><a href="{VERSIONS_PAGE}">Content edition v{esc(CONTENT_VERSION)}</a> \u00b7 {framework_link()} \u00b7 {book_download_link()} \u00b7 <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> \u00b7 <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub \u2197</a></p>
+      <p class="colophon-meta">{ISBN_LINE}</p>
     </div>
   </footer>
 </body>
@@ -832,6 +842,7 @@ def render_chapter(
 
       <footer class="site-footer chapter-footer">
         <p>By <strong>Maxim Salnikov</strong> \u00b7 Microsoft \u00b7 <a href="https://www.linkedin.com/in/webmax/" target="_blank" rel="noopener">LinkedIn</a> \u00b7 <a href="https://github.com/webmaxru/github-agentic-workflows-book" target="_blank" rel="noopener">Book repository on GitHub \u2197</a> \u00b7 {book_download_link()} \u00b7 <a href="../{VERSIONS_PAGE}">Content edition v{esc(CONTENT_VERSION)}</a> \u00b7 {framework_link()}</p>
+        <p>{ISBN_LINE}</p>
       </footer>
     </div>
   </div>
@@ -1060,6 +1071,7 @@ def render_book(
     <p>By <strong>{esc(AUTHOR_NAME)}</strong> \u00b7 Microsoft \u00b7 <a href="{esc(AUTHOR_URL)}">LinkedIn</a> \u00b7 <a href="{esc(REPO_URL)}">Book repository</a></p>
     <p>{esc(PLAYBOOK_TITLE)} \u00b7 Content edition v{esc(CONTENT_VERSION)} \u00b7 {esc(SITE_ORIGIN)}</p>
     <p>{framework_link()}</p>
+    <p>{ISBN_LINE}</p>
   </footer>
 </body>
 </html>
@@ -1177,6 +1189,7 @@ def render_versions() -> str:
     <div class="colophon-inner">
       <p class="colophon-author">By <strong>{esc(AUTHOR_NAME)}</strong> \u00b7 Microsoft</p>
       <p class="colophon-meta"><a href="{VERSIONS_PAGE}">Content edition v{esc(CONTENT_VERSION)}</a> \u00b7 {framework_link()} \u00b7 <a href="index.html">Back to the book</a> \u00b7 <a href="{esc(RELEASES_URL)}" target="_blank" rel="noopener">All releases on GitHub \u2197</a> \u00b7 {book_download_link()}</p>
+      <p class="colophon-meta">{ISBN_LINE}</p>
     </div>
   </footer>
 </body>
@@ -1286,7 +1299,7 @@ def write_discovery_files(chapters: list[dict[str, Any]]) -> None:
              f"Written by {AUTHOR_NAME}."),
             "",
             f"Content edition v{CONTENT_VERSION}. "
-            f"[Verified with gh-aw {FRAMEWORK_VERSION}]({FRAMEWORK_RELEASE_URL}).",
+            f"[Verified with gh-aw {FRAMEWORK_VERSION}]({FRAMEWORK_RELEASE_URL}). {ISBN_LINE}.",
             "",
             "## Start here",
             f"- [Home & table of contents]({abs_url()}): Overview, reading guide, and the full chapter list.",

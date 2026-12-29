@@ -211,6 +211,16 @@ class SiteMetadataTests(unittest.TestCase):
                 self.assertIn('class="pageNumber"', pdf.FOOTER_TEMPLATE)
                 self.assertIn('class="totalPages"', pdf.FOOTER_TEMPLATE)
 
+    def test_isbn_in_footer_and_book_json_ld(self):
+        generator = self.generator()
+        grouped = generator.group_parts(self.chapters, self.parts)
+        markup = generator.render_index(grouped)
+        self.assertIn("ISBN 978-82-94368-09-9 (PDF)", markup)
+        self.assertIn("978-82-94368-08-2 (EPUB)", markup)
+        book = next(n for n in ParsedHTML(markup).graph if n["@type"] == "Book")
+        self.assertEqual(book["isbn"], ["978-82-94368-09-9", "978-82-94368-08-2"])
+        self.assertEqual([w["isbn"] for w in book["workExample"]], book["isbn"])
+
     def test_history_keeps_current_coverage_out_of_release_cards(self):
         generator = self.generator()
         markup = generator.render_versions()
