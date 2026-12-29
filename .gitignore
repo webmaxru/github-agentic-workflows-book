@@ -19,6 +19,11 @@ build/
 # or published on the public website.
 site/gh-aw-book.pdf
 
+# Free edition downloads: decoded at build time by site/generate.py from the
+# committed site/downloads/*.b64 sources (SHA-256 verified); not committed.
+site/downloads/*.pdf
+site/downloads/*.epub
+
 # Playwright browser-download marker (browsers install to a shared cache, not here)
 .playwright/
 
