@@ -1,6 +1,8 @@
 """Generate the static GitHub Agentic Workflows book site from content/toc.yml."""
 from __future__ import annotations
 
+import base64
+import hashlib
 import html
 import json
 import os
@@ -51,7 +53,8 @@ GH_AW_REPO = "https://github.com/github/gh-aw"
 
 # Book editions ---------------------------------------------------------------
 # book.html is the single-page "print edition" (all chapters on one page), emitted
-# by render_book(). The downloadable PDF is gated through Substack.
+# by render_book(). Edition 1.3 is also published here as free direct PDF/EPUB
+# downloads (below); the Substack page remains the email-capture route.
 BOOK_PAGE = "book.html"
 BOOK_DOWNLOAD_URL = "https://isainative.substack.com/p/free-agentic-workflows-book"
 BOOK_DOWNLOAD_LABEL = "Get the free PDF"
@@ -59,6 +62,20 @@ BOOK_DOWNLOAD_LABEL = "Get the free PDF"
 ISBN_PDF = "978-82-94368-09-9"
 ISBN_EPUB = "978-82-94368-08-2"
 ISBN_LINE = f"ISBN {ISBN_PDF} (PDF) \u00b7 {ISBN_EPUB} (EPUB)"
+# Free edition-1.3 downloads. The binaries ship in the repo as base64 text
+# (site/downloads/<filename>.b64) and write_downloads() decodes them at build
+# time into site/downloads/<filename>, verifying SHA-256, so the published
+# files are byte-identical to the legal-deposit edition. The decoded files
+# are gitignored build outputs, like site/gh-aw-book.pdf.
+DOWNLOAD_PDF = "GitHub-Agentic-Workflows-Maxim-Salnikov-edition-1.3.pdf"
+DOWNLOAD_EPUB = "GitHub-Agentic-Workflows-Maxim-Salnikov-edition-1.3.epub"
+DOWNLOADS = (
+    (DOWNLOAD_PDF, "75b815b331081b4b7eed831771407f87220ddb984d496ccb1231244a1fec1b5b"),
+    (DOWNLOAD_EPUB, "30415e8826f49480b0e4128204f9eef002d99a1c2aacd10a169fee9d595bf038"),
+)
+# Encoded sources live beside this generator; the decoded output goes to
+# SITE / "downloads" (tests redirect SITE to a temporary output directory).
+DOWNLOADS_SOURCE_DIR = SITE / "downloads"
 
 # Content edition version --------------------------------------------------------
 # The book is a living document: its prose (content/) is versioned independently of the
@@ -234,12 +251,39 @@ def framework_link(css_class: str = "") -> str:
 
 
 def book_download_link(css_class: str = "") -> str:
-    """Link readers to the gated PDF download page."""
+    """Link readers to the Substack PDF download page."""
     class_attr = f' class="{esc(css_class)}"' if css_class else ""
     return (
         f'<a{class_attr} href="{esc(BOOK_DOWNLOAD_URL)}" target="_blank" '
         f'rel="noopener">{esc(BOOK_DOWNLOAD_LABEL)}</a>'
     )
+
+
+def download_links(css_class: str = "btn btn-quiet") -> str:
+    """Visible homepage links to the free edition-1.3 PDF/EPUB downloads."""
+    return (
+        f'<a class="{esc(css_class)}" href="downloads/{esc(DOWNLOAD_PDF)}" '
+        f'download title="Free PDF, edition 1.3, ISBN {esc(ISBN_PDF)}">'
+        f'Download free PDF (edition 1.3)</a>\n'
+        f'          <a class="{esc(css_class)}" href="downloads/{esc(DOWNLOAD_EPUB)}" '
+        f'download title="Free EPUB, edition 1.3, ISBN {esc(ISBN_EPUB)}">'
+        f'Download free EPUB</a>'
+    )
+
+
+def write_downloads() -> None:
+    """Decode the committed base64 downloads into site/downloads/ (SHA-256 checked)."""
+    downloads_dir = SITE / "downloads"
+    downloads_dir.mkdir(parents=True, exist_ok=True)
+    for filename, expected_sha256 in DOWNLOADS:
+        encoded = (DOWNLOADS_SOURCE_DIR / f"{filename}.b64").read_text(encoding="utf-8")
+        data = base64.b64decode("".join(encoded.split()), validate=True)
+        actual_sha256 = hashlib.sha256(data).hexdigest()
+        if actual_sha256 != expected_sha256:
+            raise ValueError(
+                f"{filename}: SHA-256 mismatch (expected {expected_sha256}, got {actual_sha256})"
+            )
+        (downloads_dir / filename).write_bytes(data)
 
 
 def version_meta() -> str:
@@ -333,8 +377,8 @@ def home_json_ld(chapter_count: int) -> str:
         "bookFormat": "https://schema.org/EBook",
         "isbn": [ISBN_PDF, ISBN_EPUB],
         "workExample": [
-            {"@type": "Book", "name": f"{PLAYBOOK_TITLE} (PDF)", "bookFormat": "https://schema.org/EBook", "isbn": ISBN_PDF},
-            {"@type": "Book", "name": f"{PLAYBOOK_TITLE} (EPUB)", "bookFormat": "https://schema.org/EBook", "isbn": ISBN_EPUB},
+            {"@type": "Book", "name": f"{PLAYBOOK_TITLE} (PDF)", "bookFormat": "https://schema.org/EBook", "isbn": ISBN_PDF, "url": f"{SITE_ORIGIN}/downloads/{DOWNLOAD_PDF}"},
+            {"@type": "Book", "name": f"{PLAYBOOK_TITLE} (EPUB)", "bookFormat": "https://schema.org/EBook", "isbn": ISBN_EPUB, "url": f"{SITE_ORIGIN}/downloads/{DOWNLOAD_EPUB}"},
         ],
         "bookEdition": CONTENT_VERSION,
         "genre": "Software engineering",
@@ -646,7 +690,7 @@ def render_index(grouped: list[dict[str, Any]]) -> str:
         <div class="cover-actions">
           <a class="btn btn-primary" href="{esc(start_href)}">Start reading</a>
           <a class="btn btn-quiet" href="#contents">Browse the contents</a>
-          {book_download_link("btn btn-quiet")}
+          {download_links()}
         </div>
         <dl class="cover-meta">
           <div class="cover-meta-item">
@@ -1303,6 +1347,8 @@ def write_discovery_files(chapters: list[dict[str, Any]]) -> None:
             "",
             "## Start here",
             f"- [Home & table of contents]({abs_url()}): Overview, reading guide, and the full chapter list.",
+            f"- [Download free PDF (edition 1.3)]({abs_url('downloads/' + DOWNLOAD_PDF)}): Complete book, free PDF (ISBN {ISBN_PDF}).",
+            f"- [Download free EPUB]({abs_url('downloads/' + DOWNLOAD_EPUB)}): Complete book, free EPUB (ISBN {ISBN_EPUB}).",
             f"- [{BOOK_DOWNLOAD_LABEL}]({BOOK_DOWNLOAD_URL}): Get the complete book PDF through Substack.",
             f"- [Version history]({abs_url(VERSIONS_PAGE)}): Content edition v{CONTENT_VERSION}; every version is a GitHub Release with a PDF.",
             "",
@@ -1405,6 +1451,7 @@ def main() -> None:
     (SITE / VERSIONS_PAGE).write_text(render_versions(), encoding="utf-8")
 
     write_discovery_files(chapters)
+    write_downloads()
     print_report(reports)
 
 

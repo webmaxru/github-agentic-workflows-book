@@ -221,6 +221,25 @@ class SiteMetadataTests(unittest.TestCase):
         self.assertEqual(book["isbn"], ["978-82-94368-09-9", "978-82-94368-08-2"])
         self.assertEqual([w["isbn"] for w in book["workExample"]], book["isbn"])
 
+    def test_free_download_links_and_decoded_files(self):
+        generator = self.generator()
+        grouped = generator.group_parts(self.chapters, self.parts)
+        markup = generator.render_index(grouped)
+        self.assertIn(
+            (f"downloads/{generator.DOWNLOAD_PDF}", "Download free PDF (edition 1.3)"),
+            ParsedHTML(markup).links,
+        )
+        self.assertIn(
+            (f"downloads/{generator.DOWNLOAD_EPUB}", "Download free EPUB"),
+            ParsedHTML(markup).links,
+        )
+        generator.write_downloads()
+        import hashlib
+
+        for filename, expected_sha256 in generator.DOWNLOADS:
+            data = (self.output / "downloads" / filename).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), expected_sha256)
+
     def test_history_keeps_current_coverage_out_of_release_cards(self):
         generator = self.generator()
         markup = generator.render_versions()
