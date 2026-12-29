@@ -73,6 +73,9 @@ DOWNLOADS = (
     (DOWNLOAD_PDF, "75b815b331081b4b7eed831771407f87220ddb984d496ccb1231244a1fec1b5b"),
     (DOWNLOAD_EPUB, "30415e8826f49480b0e4128204f9eef002d99a1c2aacd10a169fee9d595bf038"),
 )
+# Encoded sources live beside this generator; the decoded output goes to
+# SITE / "downloads" (tests redirect SITE to a temporary output directory).
+DOWNLOADS_SOURCE_DIR = SITE / "downloads"
 
 # Content edition version --------------------------------------------------------
 # The book is a living document: its prose (content/) is versioned independently of the
@@ -273,7 +276,7 @@ def write_downloads() -> None:
     downloads_dir = SITE / "downloads"
     downloads_dir.mkdir(parents=True, exist_ok=True)
     for filename, expected_sha256 in DOWNLOADS:
-        encoded = (downloads_dir / f"{filename}.b64").read_text(encoding="utf-8")
+        encoded = (DOWNLOADS_SOURCE_DIR / f"{filename}.b64").read_text(encoding="utf-8")
         data = base64.b64decode("".join(encoded.split()), validate=True)
         actual_sha256 = hashlib.sha256(data).hexdigest()
         if actual_sha256 != expected_sha256:
